@@ -3,104 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
-  <title>Caption Pace · Subtitle review</title>
-  <style>
-    :root { color-scheme: light; font-family: system-ui, sans-serif; background:#f6f5ee; color:#202b25; }
-    * { box-sizing:border-box; }
-    body { margin:0 auto; max-width:72rem; padding:2rem clamp(1rem,4vw,4rem) 4rem; }
-    h1 { margin:0; font:500 clamp(2.5rem,8vw,5rem)/1 Georgia,serif; letter-spacing:-.055em; }
-    h2 { margin:0; font-size:1.35rem; overflow-wrap:anywhere; }
-    h3 { margin:1.25rem 0 .5rem; font-size:.9rem; }
-    p { margin:.4rem 0; color:#526158; }
-    .page-intro { padding:1rem 0 1.5rem; border-bottom:2px solid #324b3d; }
-    .track { margin-top:2rem; }
-    .track header { display:flex; align-items:baseline; flex-wrap:wrap; gap:.4rem 1.25rem; }
-    .timeline { display:grid; grid-template-columns:repeat(auto-fit,minmax(6rem,1fr)); gap:.45rem; margin:.5rem 0 1rem; }
-    button,input,select { font:inherit; border:1px solid #8d9b90; border-radius:.35rem; padding:.45rem .65rem; background:#fffdfa; color:#202b25; }
-    button { cursor:pointer; }
-    button:hover { border-color:#263e30; background:#eef3e6; }
-    button[aria-pressed="true"] { background:#263e30; color:white; }
-    .timeline button { display:flex; align-items:baseline; justify-content:space-between; gap:.45rem; font:.77rem ui-monospace,monospace; }
-    .timeline strong { font-size:1rem; }
-    .filters { display:flex; align-items:flex-end; flex-wrap:wrap; gap:.65rem; margin:1rem 0; }
-    [hidden] { display:none !important; }
-    label { display:grid; gap:.3rem; font-size:.85rem; }
-    output { align-self:center; font-size:.85rem; }
-    .cue-list { list-style:none; margin:0; padding:0; border-top:1px solid #adb4a6; }
-    .cue { display:grid; grid-template-columns:10rem 1fr 5.5rem; align-items:start; gap:1rem; padding:.9rem .25rem; border-bottom:1px solid #d1d7c8; }
-    .timing { display:grid; gap:.15rem; font-size:.79rem; overflow-wrap:anywhere; }
-    .timing strong { font:600 .92rem ui-monospace,monospace; }
-    .timing span,.pace span { color:#526158; }
-    .pace { text-align:right; font:600 .86rem ui-monospace,monospace; }
-    .pace span { font-size:.72rem; }
-    .cue-copy { white-space:pre-wrap; overflow-wrap:anywhere; }
-    ul { display:grid; gap:.35rem; list-style:none; padding:0; margin:.65rem 0 0; font-size:.85rem; }
-    .tag { border-radius:.25rem; background:#e9d9be; color:#493514; padding:.07rem .27rem; font:.8em ui-monospace,monospace; }
-    .parse-issue { border-left:3px solid #a36d28; padding:.45rem .75rem; margin:.5rem 0; }
-    @media (max-width:620px) {
-      .cue { grid-template-columns:1fr 5.5rem; gap:.5rem; }
-      .timing { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:.4rem; }
-      .filters input { max-width:75vw; }
-    }
-    @media print {
-      body { padding:0; }
-      .filters,.timeline,.timeline + h3, .track > h3 { display:none; }
-      .cue { break-inside:avoid; }
-      .cue[hidden] { display:grid !important; }
-    }
-  </style>
+  <meta name="description" content="Check SRT and WebVTT readability, overlaps, timing gaps and long lines in your browser. The files stay on your device.">
+  <meta name="theme-color" content="#0e1524">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Caption Pace — Subtitle checker for SRT and WebVTT</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
 </head>
 <body>
-  <header class="page-intro">
-    <h1>Caption Pace</h1>
-    <p>Subtitle review</p>
-    <p>18 CPS maximum · 650 ms minimum duration · 80 ms minimum nonzero gap · 42 characters per line</p>
-    <p><strong>Interactive sample</strong> · Choose <strong>overlap</strong> in the finding filter to see where simultaneous cues occur.</p>
-    <p><a style="color:#5ddcc5" href="https://github.com/jsksjosk199-lang/caption-pace">Get the CLI on GitHub</a> · <a style="color:#5ddcc5" href="https://github.com/jsksjosk199-lang/caption-pace/releases/tag/v0.1.0">Download the offline report</a></p>
+  <a class="skip" href="#workspace">Skip to the checker</a>
+  <header class="topbar">
+    <a href="./" class="brand">Caption Pace</a>
+    <a href="https://github.com/jsksjosk199-lang/caption-pace">GitHub ↗</a>
   </header>
-  <main><section class="track" data-track><header><h2>examples/field-notes.srt</h2><p>4 cues · 5 findings</p></header><h3>Findings by cue start time</h3><div class="timeline" aria-label="Filter by cue start time"><button type="button" data-first="0" data-last="1000" aria-pressed="false"><span>00:00:00</span><strong>0</strong></button><button type="button" data-first="2000" data-last="3000" aria-pressed="false"><span>00:00:02</span><strong>5</strong></button><button type="button" data-first="6000" data-last="7000" aria-pressed="false"><span>00:00:06</span><strong>0</strong></button></div><div class="filters" hidden><label>Search cue text<input data-search type="search"></label><label>Finding<select data-kind><option value="">All cues</option><option value="*">Any finding</option><option>fast-reading</option><option>long-line</option><option>overlap</option><option>short-duration</option><option>short-gap</option></select></label><button type="button" data-reset>Clear filters</button><output data-results aria-live="polite"></output></div><ol class="cue-list"><li class="cue" data-cue data-start="500" data-codes=""><div class="timing"><strong>00:00:00.500</strong><span>to 00:00:02.400</span><span>Cue 1 · line 2</span></div><div><div class="cue-copy" dir="auto">The lights come on at dusk.</div></div><div class="pace">11.58 <span>CPS</span></div></li><li class="cue" data-cue data-start="2455" data-codes="fast-reading long-line short-duration short-gap"><div class="timing"><strong>00:00:02.455</strong><span>to 00:00:03.060</span><span>Cue 2 · line 6</span></div><div><div class="cue-copy" dir="auto">We follow the narrow stone path behind the greenhouse to the recording booth.</div><ul><li><span class="tag">fast-reading</span> 107.44 chars/s. Add 3007 ms or shorten the text.</li><li><span class="tag">long-line</span> Display line 1 has 65 counted characters.</li><li><span class="tag">short-duration</span> Cue is displayed for only 605 ms.</li><li><span class="tag">short-gap</span> Only 55 ms of blank screen after cue 1.</li></ul></div><div class="pace">107.44 <span>CPS</span></div></li><li class="cue" data-cue data-start="2920" data-codes="overlap"><div class="timing"><strong>00:00:02.920</strong><span>to 00:00:04.200</span><span>Cue 3 · line 10</span></div><div><div class="cue-copy" dir="auto">Wait for the second bell.</div><ul><li><span class="tag">overlap</span> Cues 2 and 3 share 140 ms.</li></ul></div><div class="pace">16.41 <span>CPS</span></div></li><li class="cue" data-cue data-start="6000" data-codes=""><div class="timing"><strong>00:00:06.000</strong><span>to 00:00:08.500</span><span>Cue 4 · line 14</span></div><div><div class="cue-copy" dir="auto">Then start the field recorder.</div></div><div class="pace">10.40 <span>CPS</span></div></li></ol></section><section class="track" data-track><header><h2>examples/field-notes.vtt</h2><p>4 cues · 4 findings</p></header><h3>Findings by cue start time</h3><div class="timeline" aria-label="Filter by cue start time"><button type="button" data-first="0" data-last="1000" aria-pressed="false"><span>00:00:00</span><strong>0</strong></button><button type="button" data-first="2000" data-last="3000" aria-pressed="false"><span>00:00:02</span><strong>4</strong></button><button type="button" data-first="6000" data-last="7000" aria-pressed="false"><span>00:00:06</span><strong>0</strong></button></div><div class="filters" hidden><label>Search cue text<input data-search type="search"></label><label>Finding<select data-kind><option value="">All cues</option><option value="*">Any finding</option><option>fast-reading</option><option>overlap</option><option>short-duration</option><option>short-gap</option></select></label><button type="button" data-reset>Clear filters</button><output data-results aria-live="polite"></output></div><ol class="cue-list"><li class="cue" data-cue data-start="500" data-codes=""><div class="timing"><strong>00:00:00.500</strong><span>to 00:00:02.400</span><span>Cue 1 · line 7</span><span class="identifier">ID arrival</span></div><div><div class="cue-copy" dir="auto">天黑的时候，灯就亮了。</div></div><div class="pace">5.79 <span>CPS</span></div></li><li class="cue" data-cue data-start="2455" data-codes="fast-reading short-duration short-gap"><div class="timing"><strong>00:00:02.455</strong><span>to 00:00:03.060</span><span>Cue 2 · line 11</span><span class="identifier">ID walk</span></div><div><div class="cue-copy" dir="auto">我们沿着温室后面的窄石板路，
-走到录音室。</div><ul><li><span class="tag">fast-reading</span> 33.06 chars/s. Add 507 ms or shorten the text.</li><li><span class="tag">short-duration</span> Cue is displayed for only 605 ms.</li><li><span class="tag">short-gap</span> Only 55 ms of blank screen after cue 1.</li></ul></div><div class="pace">33.06 <span>CPS</span></div></li><li class="cue" data-cue data-start="2920" data-codes="overlap"><div class="timing"><strong>00:00:02.920</strong><span>to 00:00:04.200</span><span>Cue 3 · line 15</span><span class="identifier">ID bell</span></div><div><div class="cue-copy" dir="auto">听到第二声铃再开始。</div><ul><li><span class="tag">overlap</span> Cues 2 and 3 share 140 ms.</li></ul></div><div class="pace">7.81 <span>CPS</span></div></li><li class="cue" data-cue data-start="6000" data-codes=""><div class="timing"><strong>00:00:06.000</strong><span>to 00:00:08.500</span><span>Cue 4 · line 19</span><span class="identifier">ID recorder</span></div><div><div class="cue-copy" dir="auto">然后打开便携录音机。</div></div><div class="pace">4.00 <span>CPS</span></div></li></ol></section></main>
-  <script>
-    for (const track of document.querySelectorAll("[data-track]")) {
-      const filters = track.querySelector(".filters");
-      if (!filters) continue;
-      filters.hidden = false;
-      const find = track.querySelector("[data-search]");
-      const kind = track.querySelector("[data-kind]");
-      const results = track.querySelector("[data-results]");
-      const rows = Array.from(track.querySelectorAll("[data-cue]"));
-      const bands = Array.from(track.querySelectorAll("[data-first]"));
-      let band = null;
-      function apply() {
-        const search = find.value.trim().toLocaleLowerCase();
-        let visible = 0;
-        for (const row of rows) {
-          const codes = row.dataset.codes;
-          const cueTime = Number(row.dataset.start);
-          const wantedKind = !kind.value || (kind.value === "*" ? Boolean(codes) : codes.split(" ").includes(kind.value));
-          const wantedTime = !band || (cueTime >= Number(band.dataset.first) && cueTime < Number(band.dataset.last));
-          const cueText = row.querySelector(".cue-copy").textContent.toLocaleLowerCase();
-          row.hidden = !wantedKind || !wantedTime || !cueText.includes(search);
-          if (!row.hidden) visible += 1;
-        }
-        for (const button of bands) button.setAttribute("aria-pressed", String(button === band));
-        results.textContent = "Showing " + visible + " of " + rows.length + " cues";
-      }
-      for (const button of bands) button.addEventListener("click", () => {
-        band = band === button ? null : button;
-        apply();
-      });
-      find.addEventListener("input", apply);
-      kind.addEventListener("change", apply);
-      track.querySelector("[data-reset]").addEventListener("click", () => {
-        find.value = "";
-        kind.value = "";
-        band = null;
-        apply();
-      });
-      apply();
-    }
-  </script>
+  <main id="workspace">
+    <div class="intro">
+      <h1>Check subtitles before they ship.</h1>
+      <p>Find fast-reading lines, overlaps, short gaps, and timing mistakes in SRT and WebVTT. Your files stay on this device.</p>
+    </div>
+    <section class="workspace" aria-labelledby="input-title">
+      <div class="workbar">
+        <div>
+          <h2 id="input-title">Subtitle tracks</h2>
+          <p>UTF-8 SRT or VTT · up to 10 MiB per file</p>
+        </div>
+        <div class="buttons">
+          <button id="clear" type="button" class="secondary" hidden>Clear files</button>
+          <button id="sample" type="button" class="secondary">Try sample</button>
+          <button id="choose" type="button" class="primary">Choose files</button>
+          <input id="files" type="file" accept=".srt,.vtt" multiple hidden>
+        </div>
+      </div>
+      <div id="drop-zone" class="drop" aria-hidden="true">Drop subtitle files here</div>
+      <details id="settings">
+        <summary>Adjust thresholds</summary>
+        <form id="limits" novalidate>
+          <label>Review profile<select id="profile">
+            <option value="general">General</option>
+            <option value="en-us">US English</option>
+            <option value="zh-hans">Simplified Chinese</option>
+          </select></label>
+          <label>Max characters per second<input name="max_cps" type="number" min="0.1" max="1000" step="any" required></label>
+          <label>Min cue duration (ms)<input name="min_duration_ms" type="number" min="0" max="86400000" required></label>
+          <label>Min gap (ms)<input name="min_gap_ms" type="number" min="0" max="86400000" required></label>
+          <label>Max characters per line<input name="max_line_chars" type="number" min="1" max="10000" required></label>
+          <button class="secondary" type="submit">Recheck</button>
+        </form>
+      </details>
+      <p id="status" class="status" role="status">Choose your subtitles or try the sample.</p>
+    </section>
+    <section id="results" class="results" hidden aria-labelledby="review-title">
+      <div class="workbar results-heading">
+        <div><h2 id="review-title">Review</h2><p id="summary-count"></p></div>
+        <button id="download" class="secondary" type="button">Download JSON</button>
+      </div>
+      <div class="filterbar">
+        <label>Track<select id="track"></select></label>
+        <label>Finding<select id="kind"></select></label>
+        <label class="query">Search cues<input type="search" id="query" placeholder="Text or line number"></label>
+      </div>
+      <p id="row-count" aria-live="polite"></p>
+      <ul id="findings" class="findings"></ul>
+      <div id="pages" class="pages">
+        <button id="prev" class="secondary" type="button">Previous</button>
+        <span id="page-indicator"></span>
+        <button id="next" class="secondary" type="button">Next</button>
+      </div>
+    </section>
+    <footer>Reading pace is a heuristic and some overlaps are intentional. Downloaded JSON includes cue text.
+      <a href="https://github.com/jsksjosk199-lang/caption-pace#automation">Use in CI ↗</a>
+    </footer>
+  </main>
 </body>
 </html>
