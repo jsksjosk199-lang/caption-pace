@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+license = "MIT"
+license-files = ["LICENSE"]
+name = "caption-pace"
+version = "0.1.0"
+description = "Offline SRT and WebVTT readability review with a portable HTML report"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+caption-pace = "caption_pace.cli:main"
+
+[tool.setuptools]
+packages = ["caption_pace"]
+
+[tool.setuptools.package-data]
+caption_pace = ["report.html"]

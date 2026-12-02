@@ -1,0 +1,96 @@
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from dataclasses import asdict
+from pathlib import Path
+
+from caption_pace.audit import Limits, analyze
+from caption_pace.report import html_report
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class AuditTests(unittest.TestCase):
+    def run_audit(self, text, file_format="srt"):
+        return analyze(text, file_format, "example." + file_format, Limits())
+
+    def test_demo_codes_and_short_gap(self):
+        example = (ROOT / "examples" / "field-notes.srt").read_text(encoding="utf-8")
+        report = self.run_audit(example)
+        self.assertEqual(report["cue_count"], 4)
+        self.assertEqual(set(report["finding_counts"]),
+                         {"fast-reading", "long-line", "overlap", "short-duration", "short-gap"})
+        issue = next(issue for issue in report["findings"] if issue["code"] == "short-gap")
+        self.assertEqual(issue["line"], 6)
+        self.assertEqual(issue["evidence"]["gap_ms"], 55)
+
+    def test_vtt_supports_bom_notes_cue_settings_and_cjk(self):
+        payload = "\ufeffWEBVTT Review\r\n\r\nNOTE text\r\nignored\r\n\r\nmarker\r\n"
+        payload += "00:00:00.010 --> 00:03.010 align:start\r\n<v Guide>你 好&amp; café<br />e\u0301"
+        report = self.run_audit(payload, "vtt")
+        self.assertFalse(report["findings"])
+        cue = report["cues"][0]
+        self.assertEqual(cue["identifier"], "marker")
+        self.assertEqual(cue["text"], "你 好& café\ne\u0301")
+        self.assertEqual(cue["characters"], 8)
+        self.assertEqual(cue["duration_ms"], 3000)
+        self.assertEqual(cue["cps"], 2.667)
+
+    def test_nested_and_unsorted_cues_use_real_intersection(self):
+        payload = (
+            "1\n00:00:00,000 --> 00:00:10,000\nOne\n\n"
+            "2\n00:00:05,000 --> 00:00:06,000\nTwo\n\n"
+            "3\n00:00:02,000 --> 00:00:04,000\nThree\n\n"
+            "4\n00:00:10,000 --> 00:00:11,000\nTouch"
+        )
+        report = self.run_audit(payload)
+        evidence = {issue["cue"]: issue["evidence"] for issue in report["findings"]
+                    if issue["code"] == "overlap"}
+        self.assertEqual(evidence, {
+            2: {"other_cue": 1, "overlap_ms": 1000},
+            3: {"other_cue": 1, "overlap_ms": 2000},
+        })
+        self.assertEqual(report["finding_counts"], {"out-of-order": 1, "overlap": 2})
+
+    def test_reports_bad_and_nonpositive_timing(self):
+        payload = "1\n00:60:00,000 --> 00:00:10,000\nBad\n\n2\n00:00:03,010 --> 00:00:02,010\nEnd"
+        report = self.run_audit(payload)
+        self.assertEqual(report["finding_counts"], {"invalid-timing": 1, "nonpositive-duration": 1})
+        self.assertEqual(report["cues"][0]["number"], 2)
+        self.assertIsNone(report["cues"][0]["cps"])
+
+    def test_html_escapes_markup_and_keeps_template_like_text(self):
+        cue = self.run_audit("00:00:00,000 --> 00:00:08,000\n<script>alert(1)</script> $tracks")
+        cue["file"] = '<example title="a">'
+        report = html_report({"limits": asdict(Limits()), "files": [cue]})
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt; $tracks", report)
+        self.assertIn("&lt;example title=&quot;a&quot;&gt;", report)
+        self.assertIn('data-start="0"', report)
+        self.assertNotIn("<script>alert(1)", report)
+
+
+class CliTests(unittest.TestCase):
+    def call(self, *args):
+        return subprocess.run([sys.executable, "-m", "caption_pace", *args], cwd=ROOT,
+                              capture_output=True, text=True, encoding="utf-8", check=False)
+
+    def test_json_and_statuses(self):
+        report = self.call("examples/field-notes.vtt", "--format", "json")
+        self.assertEqual(report.returncode, 1, report.stderr)
+        self.assertEqual(json.loads(report.stdout)["schema_version"], 1)
+        self.assertEqual(self.call("not-there.srt").returncode, 2)
+        self.assertEqual(self.call("examples/field-notes.srt", "--max-cps", "inf").returncode, 2)
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "clean.srt"
+            source.write_text("00:00:00,000 --> 00:00:01,000\nHi", encoding="utf-8")
+            output = Path(folder) / "review.html"
+            result = self.call(str(source), "--format", "html", "-o", str(output))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertIn("0 findings", output.read_text(encoding="utf-8"))
+            self.assertEqual(self.call(str(source), "-o", str(source)).returncode, 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

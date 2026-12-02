@@ -1,0 +1,15 @@
+1
+00:00:00,500 --> 00:00:02,400
+The lights come on at dusk.
+
+2
+00:00:02,455 --> 00:00:03,060
+We follow the narrow stone path behind the greenhouse to the recording booth.
+
+3
+00:00:02,920 --> 00:00:04,200
+Wait for the second bell.
+
+4
+00:00:06,000 --> 00:00:08,500
+Then start the field recorder.

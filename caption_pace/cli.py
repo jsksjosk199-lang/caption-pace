@@ -1,0 +1,92 @@
+import argparse
+import json
+import math
+import os
+import sys
+from dataclasses import asdict
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
+from . import __version__
+from .audit import Limits, analyze
+from .report import html_report, text_report
+
+MAX_FILE_BYTES = 10 * 1024 * 1024
+
+
+def _read(path: Path) -> str:
+    if not path.is_file():
+        raise ValueError("Expected a regular subtitle file.")
+    with path.open("rb") as stream:
+        data = stream.read(MAX_FILE_BYTES + 1)
+    if len(data) > MAX_FILE_BYTES:
+        raise ValueError("Subtitle input exceeds the 10 MiB limit.")
+    return data.decode("utf-8-sig")
+
+
+def _write(path: Path, content: str) -> None:
+    scratch = None
+    try:
+        with NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n", dir=path.parent, delete=False) as stream:
+            scratch = Path(stream.name)
+            stream.write(content)
+        os.replace(scratch, path)
+    finally:
+        if scratch is not None:
+            scratch.unlink(missing_ok=True)
+
+
+def _parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Review timing and reading pace in SRT and WebVTT subtitles.")
+    parser.add_argument("--version", action="version", version=f"caption-pace {__version__}")
+    parser.add_argument("files", type=Path, nargs="+", help="UTF-8 .srt and .vtt files")
+    parser.add_argument("--format", choices=("text", "json", "html"), default="text")
+    parser.add_argument("-o", "--output", type=Path, help="write UTF-8 report to this file")
+    parser.add_argument("--max-cps", type=float, default=18, help="maximum counted characters per second")
+    parser.add_argument("--min-duration-ms", type=int, default=650)
+    parser.add_argument("--min-gap-ms", type=int, default=80, help="minimum nonzero gap between cues")
+    parser.add_argument("--max-line-chars", type=int, default=42)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = _parser()
+    args = parser.parse_args(argv)
+    if not math.isfinite(args.max_cps) or args.max_cps <= 0:
+        parser.error("--max-cps must be finite and positive")
+    if args.min_duration_ms < 0 or args.min_gap_ms < 0 or args.max_line_chars < 1:
+        parser.error("duration and gap must be nonnegative, and line length must be positive")
+    limits = Limits(args.max_cps, args.min_duration_ms, args.min_gap_ms, args.max_line_chars)
+    output = args.output
+    files = []
+    try:
+        if output is not None:
+            if output.suffix.lower() in {".srt", ".vtt"}:
+                raise ValueError("Use a report extension such as .html, .json, or .txt.")
+            if any(output.resolve() == file.resolve() for file in args.files):
+                raise ValueError("The report destination matches a subtitle input.")
+        for file in args.files:
+            file_format = file.suffix.lower().removeprefix(".")
+            try:
+                if file_format not in {"srt", "vtt"}:
+                    raise ValueError("Use an .srt or .vtt input.")
+                files.append(analyze(_read(file), file_format, file.as_posix(), limits))
+            except (OSError, ValueError) as error:
+                raise ValueError(f"{file}: {error}") from error
+        report = {"schema_version": 1, "limits": asdict(limits), "files": files}
+        if args.format == "json":
+            content = json.dumps(report, ensure_ascii=False, allow_nan=False, indent=2) + "\n"
+        elif args.format == "html":
+            content = html_report(report)
+        else:
+            content = text_report(report)
+        if output is None:
+            if hasattr(sys.stdout, "reconfigure"):
+                sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
+            sys.stdout.write(content)
+        else:
+            _write(output, content)
+    except (OSError, ValueError) as error:
+        print(f"caption-pace: {error}", file=sys.stderr)
+        return 2
+    return int(any(file["findings"] for file in files))
