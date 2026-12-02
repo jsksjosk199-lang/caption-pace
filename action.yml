@@ -1,0 +1,56 @@
+name: 'Caption Pace'
+description: 'Check SRT and WebVTT subtitle timing and reading pace, then write a local JSON report.'
+branding:
+  icon: 'message-square'
+  color: 'blue'
+
+inputs:
+  path:
+    description: 'One repository-relative subtitle path or glob using forward slashes.'
+    required: true
+  profile:
+    description: 'Review thresholds: general, en-us, or zh-hans.'
+    required: false
+    default: 'general'
+  fail-on-findings:
+    description: 'Fail the step if any subtitle findings are reported.'
+    required: false
+    default: 'true'
+  output:
+    description: 'Repository-relative JSON report path.'
+    required: false
+    default: 'caption-pace-report.json'
+
+outputs:
+  report:
+    description: 'Repository-relative path of the generated JSON report.'
+    value: ${{ steps.scan.outputs.report }}
+  files:
+    description: 'Number of subtitle files checked.'
+    value: ${{ steps.scan.outputs.files }}
+  findings:
+    description: 'Number of findings across subtitle files.'
+    value: ${{ steps.scan.outputs.findings }}
+  exit-code:
+    description: 'Audit result: 0 for clean, 1 for findings, 2 for an input or output error.'
+    value: ${{ steps.scan.outputs.exit-code }}
+
+runs:
+  using: 'composite'
+  steps:
+    - id: scan
+      name: Audit subtitles
+      shell: 'python -I -B {0}'
+      env:
+        CAPTION_PACE_ACTION_PATH: ${{ github.action_path }}
+        CAPTION_PACE_PATH: ${{ inputs.path }}
+        CAPTION_PACE_PROFILE: ${{ inputs.profile }}
+        CAPTION_PACE_FAIL: ${{ inputs.fail-on-findings }}
+        CAPTION_PACE_OUTPUT: ${{ inputs.output }}
+      run: |
+        import os
+        from pathlib import Path
+        import runpy
+
+        entry = Path(os.environ["CAPTION_PACE_ACTION_PATH"]) / ".github" / "action" / "scan.py"
+        runpy.run_path(str(entry), run_name="__main__")

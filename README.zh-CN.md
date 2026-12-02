@@ -2,6 +2,8 @@
 
 在发布视频前，快速检查 SRT 和 WebVTT 字幕的读速、重叠、短间隙、短显示时间和长行。
 
+[**接入 GitHub Actions**](docs/github-actions.md)。可先只生成报告，也可让有发现的检查阻止合并。
+
 **[打开字幕检查器](https://jsksjosk199-lang.github.io/caption-pace/)**。选择你自己的字幕，或点 **Try sample** 试用英中双语的合成样例。字幕在当前浏览器标签页里读取，网页不会上传文件。结果可按字幕轨道、问题类型和内容筛选，并下载 JSON。
 
 ![Caption Pace 浏览器检查器](docs/browser-checker.png)

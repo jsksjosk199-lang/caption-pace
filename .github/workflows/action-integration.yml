@@ -1,0 +1,51 @@
+name: Action integration
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12'
+      - id: reporting
+        uses: ./
+        with:
+          path: 'examples/field-notes.*'
+          fail-on-findings: 'false'
+          output: 'caption-smoke-report.json'
+      - id: gating
+        uses: ./
+        continue-on-error: true
+        with:
+          path: 'examples/field-notes.srt'
+          output: 'caption-smoke-gate.json'
+      - id: nonexistent
+        uses: ./
+        continue-on-error: true
+        with:
+          path: 'examples/not-present.srt'
+          output: 'caption-smoke-invalid.json'
+      - name: Verify results and gating
+        shell: bash
+        env:
+          CAPTION_FILES: ${{ steps.reporting.outputs.files }}
+          CAPTION_FINDINGS: ${{ steps.reporting.outputs.findings }}
+          CAPTION_AUDIT_STATUS: ${{ steps.reporting.outputs.exit-code }}
+          CAPTION_REPORT: ${{ steps.reporting.outputs.report }}
+          GATE_OUTCOME: ${{ steps.gating.outcome }}
+          INVALID_OUTCOME: ${{ steps.nonexistent.outcome }}
+        run: python .github/tests/verify_action.py
