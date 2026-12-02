@@ -1,0 +1,34 @@
+name: Report a caption check
+description: Share a small synthetic subtitle snippet that reproduces a missing or unexpected finding.
+title: "[Caption check] "
+body:
+  - type: dropdown
+    id: product
+    attributes:
+      label: Checker
+      options:
+        - Browser
+        - Python CLI
+        - Both
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual result
+      description: Include the finding type, timing or threshold you expected to see.
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Synthetic SRT or VTT snippet
+      description: Include a short example you can share publicly. Use made-up dialogue.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Version or browser
+      placeholder: Caption Pace 0.2.0 / Chrome

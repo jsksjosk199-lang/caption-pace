@@ -12,6 +12,11 @@ from .audit import Limits, analyze
 from .report import html_report, text_report
 
 MAX_FILE_BYTES = 10 * 1024 * 1024
+PROFILES = {
+    "general": Limits(),
+    "en-us": Limits(max_cps=20),
+    "zh-hans": Limits(max_cps=9, max_line_chars=16),
+}
 
 
 def _read(path: Path) -> str:
@@ -42,21 +47,28 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("files", type=Path, nargs="+", help="UTF-8 .srt and .vtt files")
     parser.add_argument("--format", choices=("text", "json", "html"), default="text")
     parser.add_argument("-o", "--output", type=Path, help="write UTF-8 report to this file")
-    parser.add_argument("--max-cps", type=float, default=18, help="maximum counted characters per second")
-    parser.add_argument("--min-duration-ms", type=int, default=650)
-    parser.add_argument("--min-gap-ms", type=int, default=80, help="minimum nonzero gap between cues")
-    parser.add_argument("--max-line-chars", type=int, default=42)
+    parser.add_argument("--profile", type=str.lower, choices=tuple(PROFILES), default="general",
+                        help="review thresholds for all input tracks (default: general)")
+    parser.add_argument("--max-cps", type=float, help="override the profile's counted characters per second")
+    parser.add_argument("--min-duration-ms", type=int, help="override minimum display duration")
+    parser.add_argument("--min-gap-ms", type=int, help="override minimum nonzero gap between cues")
+    parser.add_argument("--max-line-chars", type=int, help="override maximum counted characters per line")
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = _parser()
     args = parser.parse_args(argv)
-    if not math.isfinite(args.max_cps) or args.max_cps <= 0:
+    limit_values = asdict(PROFILES[args.profile])
+    for name in limit_values:
+        override = getattr(args, name)
+        if override is not None:
+            limit_values[name] = override
+    limits = Limits(**limit_values)
+    if not math.isfinite(limits.max_cps) or limits.max_cps <= 0:
         parser.error("--max-cps must be finite and positive")
-    if args.min_duration_ms < 0 or args.min_gap_ms < 0 or args.max_line_chars < 1:
+    if limits.min_duration_ms < 0 or limits.min_gap_ms < 0 or limits.max_line_chars < 1:
         parser.error("duration and gap must be nonnegative, and line length must be positive")
-    limits = Limits(args.max_cps, args.min_duration_ms, args.min_gap_ms, args.max_line_chars)
     output = args.output
     files = []
     try:

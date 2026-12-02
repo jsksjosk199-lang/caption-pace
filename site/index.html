@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check SRT and WebVTT readability, overlaps, timing gaps and long lines in your browser. The files stay on your device.">
+  <meta name="theme-color" content="#0e1524">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Caption Pace — Subtitle checker for SRT and WebVTT</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to the checker</a>
+  <header class="topbar">
+    <a href="./" class="brand">Caption Pace</a>
+    <a href="https://github.com/jsksjosk199-lang/caption-pace">GitHub ↗</a>
+  </header>
+  <main id="workspace">
+    <div class="intro">
+      <h1>Check subtitles before they ship.</h1>
+      <p>Find fast-reading lines, overlaps, short gaps, and timing mistakes in SRT and WebVTT. Your files stay on this device.</p>
+    </div>
+    <section class="workspace" aria-labelledby="input-title">
+      <div class="workbar">
+        <div>
+          <h2 id="input-title">Subtitle tracks</h2>
+          <p>UTF-8 SRT or VTT · up to 10 MiB per file</p>
+        </div>
+        <div class="buttons">
+          <button id="clear" type="button" class="secondary" hidden>Clear files</button>
+          <button id="sample" type="button" class="secondary">Try sample</button>
+          <button id="choose" type="button" class="primary">Choose files</button>
+          <input id="files" type="file" accept=".srt,.vtt" multiple hidden>
+        </div>
+      </div>
+      <div id="drop-zone" class="drop" aria-hidden="true">Drop subtitle files here</div>
+      <details id="settings">
+        <summary>Adjust thresholds</summary>
+        <form id="limits" novalidate>
+          <label>Review profile<select id="profile">
+            <option value="general">General</option>
+            <option value="en-us">US English</option>
+            <option value="zh-hans">Simplified Chinese</option>
+          </select></label>
+          <label>Max characters per second<input name="max_cps" type="number" min="0.1" max="1000" step="any" required></label>
+          <label>Min cue duration (ms)<input name="min_duration_ms" type="number" min="0" max="86400000" required></label>
+          <label>Min gap (ms)<input name="min_gap_ms" type="number" min="0" max="86400000" required></label>
+          <label>Max characters per line<input name="max_line_chars" type="number" min="1" max="10000" required></label>
+          <button class="secondary" type="submit">Recheck</button>
+        </form>
+      </details>
+      <p id="status" class="status" role="status">Choose your subtitles or try the sample.</p>
+    </section>
+    <section id="results" class="results" hidden aria-labelledby="review-title">
+      <div class="workbar results-heading">
+        <div><h2 id="review-title">Review</h2><p id="summary-count"></p></div>
+        <button id="download" class="secondary" type="button">Download JSON</button>
+      </div>
+      <div class="filterbar">
+        <label>Track<select id="track"></select></label>
+        <label>Finding<select id="kind"></select></label>
+        <label class="query">Search cues<input type="search" id="query" placeholder="Text or line number"></label>
+      </div>
+      <p id="row-count" aria-live="polite"></p>
+      <ul id="findings" class="findings"></ul>
+      <div id="pages" class="pages">
+        <button id="prev" class="secondary" type="button">Previous</button>
+        <span id="page-indicator"></span>
+        <button id="next" class="secondary" type="button">Next</button>
+      </div>
+    </section>
+    <footer>Reading pace is a heuristic and some overlaps are intentional. Downloaded JSON includes cue text.
+      <a href="https://github.com/jsksjosk199-lang/caption-pace#automation">Use in CI ↗</a>
+    </footer>
+  </main>
+</body>
+</html>

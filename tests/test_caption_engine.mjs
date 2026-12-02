@@ -1,0 +1,100 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import test from "node:test";
+
+import { DEFAULTS, analyze, audit, parse, visibleText } from "../site/caption-engine.js";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const fixtureRoot = resolve(here, "..");
+
+for (const extension of ["srt", "vtt"]) {
+  test("bundled " + extension.toUpperCase() + " compares with Python's output", () => {
+    const fixture = "examples/field-notes." + extension;
+    const python = process.env.PYTHON ?? (process.platform === "win32" ? "python" : "python3");
+    const cli = spawnSync(python, ["-m", "caption_pace", fixture, "--format", "json"],
+      { cwd: fixtureRoot, encoding: "utf8" });
+    assert.ifError(cli.error);
+    assert.equal(cli.status, 1, cli.stderr);
+    const expected = JSON.parse(cli.stdout);
+    assert.deepEqual({ ...DEFAULTS }, expected.limits);
+    assert.deepEqual(audit(fixture, readFileSync(resolve(fixtureRoot, fixture), "utf8")), expected.files[0]);
+  });
+}
+
+test("short/long VTT timestamps, BOM, CRLF, markup, Unicode, and cue settings", () => {
+  const result = audit("review.VTT",
+    "\ufeffWEBVTT Review\r\n\r\nNOTE text\r\nignored\r\n\r\nmarker\r\n" +
+    "00:00:00.010 --> 00:03.010 align:start\r\n<v Guide>你 好&amp; café<br />e\u0301&#x1F600;");
+  assert.equal(result.format, "vtt");
+  assert.deepEqual(result.findings, []);
+  assert.deepEqual(result.cues, [{
+    number: 1, line: 7, identifier: "marker", start_ms: 10, end_ms: 3010,
+    text: "你 好& café\ne\u0301😀", characters: 9, duration_ms: 3000, cps: 3,
+  }]);
+  assert.equal(visibleText("&lt;example&gt;&lrm;\u001c"), "<example>\u200e\u001c");
+  assert.equal(visibleText("&#128; &#xD800; &#x10FFFF;"), "€ \uFFFD ");
+});
+
+test("reports structural problems and preserves source lines", () => {
+  const bad = audit("bad.srt",
+    "1\n00:60:00,000 --> 00:00:10,000\nBad\n\n2\n00:00:03,010 --> 00:00:02,010\nEnd");
+  assert.deepEqual(bad.findings.map(issue => [issue.code, issue.line, issue.cue]), [
+    ["invalid-timing", 2, null], ["nonpositive-duration", 6, 2],
+  ]);
+  assert.equal(bad.cues[0].cps, null);
+  assert.deepEqual(audit("empty.vtt", "WEBVTT\n\nNOTE no content").finding_counts, { "no-cues": 1 });
+
+  const missing = audit("bad.vtt",
+    "WEBVTT\ncue-id\n00:00.000 --> 00:02.000\nFirst cue\n\nSTYLE\n::cue { color: red }");
+  assert.equal(missing.cues[0].identifier, "cue-id");
+  assert.deepEqual(missing.findings.map(issue => [issue.code, issue.line]), [
+    ["invalid-header", 3], ["invalid-block", 6],
+  ]);
+});
+
+test("analyzes nested and unsorted cues without mutating the parsed report", () => {
+  const sample = parse("nested.srt",
+    "1\n00:00:00,000 --> 00:00:10,000\nOne\n\n" +
+    "2\n00:00:05,000 --> 00:00:06,000\nTwo\n\n" +
+    "3\n00:00:02,000 --> 00:00:04,000\nThree\n\n" +
+    "4\n00:00:10,000 --> 00:00:11,000\nTouch");
+  const original = JSON.stringify(sample);
+  const result = analyze(sample);
+  assert.equal(JSON.stringify(sample), original);
+  assert.deepEqual(result.finding_counts, { "out-of-order": 1, overlap: 2 });
+  assert.deepEqual(result.findings.filter(item => item.code === "overlap")
+    .map(item => [item.cue, item.evidence.other_cue, item.evidence.overlap_ms]),
+  [[2, 1, 1000], [3, 1, 2000]]);
+});
+
+test("overrides thresholds without changing shared defaults", () => {
+  assert.throws(() => parse("sample.ass", ""), /srt or .vtt/);
+  assert.throws(() => parse("sample.srt", null), TypeError);
+  assert.throws(() => parse("sample.srt\n", ""), /srt or .vtt/);
+  assert.throws(() => audit("sample.srt", "", { max_cps: Infinity }), RangeError);
+  assert.throws(() => audit("sample.srt", "", { min_gap_ms: 0.5 }), RangeError);
+  assert.throws(() => audit("sample.srt", "", { max_line_chars: 0 }), RangeError);
+  assert.throws(() => audit("sample.srt", "", null), TypeError);
+  const caption = "00:00:00,000 --> 00:00:01,000\nHello world";
+  assert.deepEqual(audit("sample.srt", caption).finding_counts, {});
+  assert.deepEqual(audit("sample.srt", caption, { max_cps: 9, max_line_chars: 9 }).finding_counts,
+    { "fast-reading": 1, "long-line": 1 });
+  assert.equal(DEFAULTS.max_cps, 18);
+});
+
+test("preserves escaped markup as data and matches rounding of binary halves", () => {
+  const marker = "<custom data-role=\"preview\">Text</custom>";
+  assert.equal(audit("sample.srt", "00:00:00,000 --> 00:00:10,000\n" + marker).cues[0].text, marker);
+  const cue = "00:00:00,000 --> 00:00:16,000\n12345678901234567";
+  assert.equal(audit("sample.srt", cue).cues[0].cps, 1.062);
+  const halfway = "00:00:00,000 --> 00:00:08,000\n123456789012345678901";
+  assert.match(audit("sample.srt", halfway, { max_cps: 2 }).findings[0].message, /^2\.62 chars\/s/);
+});
+
+test("malformed styling is retained when no closing delimiter appears", () => {
+  const code = "<v speaker ".repeat(20000) + "{\\region ".repeat(20000);
+  assert.equal(visibleText(code), code);
+});

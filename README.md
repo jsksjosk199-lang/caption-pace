@@ -1,12 +1,16 @@
 # Caption Pace
 
+**[Open the browser checker](https://jsksjosk199-lang.github.io/caption-pace/)** · [中文说明](README.zh-CN.md)
+
+Check SRT and WebVTT for fast reading, overlaps, short gaps, and timing problems. Open your own subtitles or try the sample in a browser. File processing happens in the tab, with no subtitle upload. Filter findings by track, issue or cue text, then download JSON.
+
 Send a subtitle readability review as one HTML file. Caption Pace audits SRT and WebVTT tracks locally, then shows the flagged cues, their source lines, and the time ranges where problems cluster. The recipient opens the report in a browser and can search or filter without video, a Python installation, or a web server.
 
 Use it on editor exports, translated tracks, or caption files in a pull request. The same checks produce JSON and a CI exit status.
 
-![Caption Pace review showing reading pace and overlap findings](docs/review-preview.png)
+![Caption Pace browser checker showing subtitle findings](docs/browser-checker.png)
 
-## Try it
+## CLI and offline HTML report
 
 From a checkout with Python 3.10 or newer:
 
@@ -20,7 +24,7 @@ Install the command from a checkout with `python -m pip install .`. Then run:
 
 ~~~sh
 caption-pace episode.srt --max-cps 16 --min-gap-ms 100
-caption-pace en.srt zh-Hans.vtt --format json -o caption-report.json
+caption-pace zh-Hans.vtt --profile zh-hans --format json -o caption-report.json
 ~~~
 
 ## Checks and defaults
@@ -35,6 +39,8 @@ caption-pace en.srt zh-Hans.vtt --format json -o caption-report.json
 | Timing structure | Flag invalid timing lines, out-of-order cues, and nonpositive durations |
 
 Use `--max-cps`, `--min-duration-ms`, `--min-gap-ms`, and `--max-line-chars` to set your delivery thresholds. A gap of exactly zero is a direct cut between cues and is accepted. If multiple cues overlap, the report identifies the earlier cue with the farthest end time. A deliberate overlap for simultaneous speakers can still be useful review evidence.
+
+Use the General (18 CPS, 42 per line), US English (20 CPS, 42 per line) or Simplified Chinese (9 CPS, 16 per line) review profile in the browser or CLI. Explicit thresholds override that profile. The language-specific pace and line values are starting points inspired by the [US English timed-text guide](https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-USA-Timed-Text-Style-Guide) and [Simplified Chinese timed-text guide](https://partnerhelp.netflixstudios.com/hc/en-us/articles/215986007-Chinese-Simplified-Timed-Text-Style-Guide). Formal delivery rules depend on your project and profile.
 
 The count excludes spaces, combining marks, format controls, and common inline caption tags. It includes punctuation. This is a documented heuristic for review, with support for common CJK text. Rendering width, language-specific reading speed, caption placement, and sync against audio need separate review.
 
@@ -51,3 +57,13 @@ Text goes to stdout by default. `--format json` emits schema version `1` with th
 | `2` | Bad arguments, unreadable input, or output failure |
 
 Run the test suite with `python -m unittest discover -s tests`.
+
+Run the JavaScript checker's parity tests with Node.js 22 or later and Python available:
+
+~~~sh
+node --test tests/test_caption_engine.mjs
+~~~
+
+To try your local copy of the web checker, run python -m http.server --directory site 8000 and open http://localhost:8000.
+
+If a check flags something unexpectedly, open a [caption check issue](https://github.com/jsksjosk199-lang/caption-pace/issues/new/choose) with a short synthetic snippet and your expected result.

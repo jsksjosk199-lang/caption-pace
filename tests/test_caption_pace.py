@@ -91,6 +91,41 @@ class CliTests(unittest.TestCase):
             self.assertIn("0 findings", output.read_text(encoding="utf-8"))
             self.assertEqual(self.call(str(source), "-o", str(source)).returncode, 2)
 
+    def test_profiles_and_explicit_overrides(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "simplified-chinese.srt"
+            source.write_text(
+                "1\n00:00:00,000 --> 00:00:01,000\n春夏秋冬山河风雨日月\n\n"
+                "2\n00:00:01,000 --> 00:00:03,000\n春夏秋冬山河风雨日月花草树木星辰云\n",
+                encoding="utf-8",
+            )
+            baseline = self.call(str(source), "--format", "json")
+            self.assertEqual(baseline.returncode, 0, baseline.stderr)
+            self.assertEqual(json.loads(baseline.stdout)["limits"], asdict(Limits()))
+            profile = self.call(str(source), "--format", "json", "--profile", "zh-hans")
+            self.assertEqual(profile.returncode, 1, profile.stderr)
+            data = json.loads(profile.stdout)
+            self.assertEqual(data["schema_version"], 1)
+            self.assertEqual(data["limits"], asdict(Limits(max_cps=9, max_line_chars=16)))
+            self.assertEqual(data["files"][0]["finding_counts"], {"fast-reading": 1, "long-line": 1})
+            custom = self.call(str(source), "--format", "json", "--profile", "zh-hans",
+                               "--max-cps", "10", "--max-line-chars", "17", "--min-gap-ms", "0")
+            self.assertEqual(custom.returncode, 0, custom.stderr)
+            self.assertEqual(json.loads(custom.stdout)["limits"],
+                             asdict(Limits(max_cps=10, min_gap_ms=0, max_line_chars=17)))
+
+    def test_english_profile_uses_20_cps(self):
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "english.srt"
+            source.write_text("00:00:00,000 --> 00:00:01,000\nThis field note helps!", encoding="utf-8")
+            baseline = self.call(str(source), "--format", "json")
+            self.assertEqual(baseline.returncode, 1, baseline.stderr)
+            self.assertEqual(json.loads(baseline.stdout)["files"][0]["finding_counts"], {"fast-reading": 1})
+            profile = self.call(str(source), "--format", "json", "--profile", "en-US")
+            self.assertEqual(profile.returncode, 0, profile.stderr)
+            self.assertEqual(json.loads(profile.stdout)["limits"], asdict(Limits(max_cps=20)))
+            self.assertEqual(self.call(str(source), "--profile", "unspecified").returncode, 2)
+
 
 if __name__ == "__main__":
     unittest.main()

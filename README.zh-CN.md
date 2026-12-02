@@ -1,0 +1,23 @@
+# Caption Pace
+
+在发布视频前，快速检查 SRT 和 WebVTT 字幕的读速、重叠、短间隙、短显示时间和长行。
+
+**[打开字幕检查器](https://jsksjosk199-lang.github.io/caption-pace/)**。选择你自己的字幕，或点 **Try sample** 试用英中双语的合成样例。字幕在当前浏览器标签页里读取，网页不会上传文件。结果可按字幕轨道、问题类型和内容筛选，并下载 JSON。
+
+![Caption Pace 浏览器检查器](docs/browser-checker.png)
+
+## 检查本地文件
+
+下面的命令从仓库根目录运行，需要 Python 3.10 或更新版本。样例故意保留了问题，因此生成报告后返回退出码 1。
+
+~~~sh
+python -m caption_pace examples/field-notes.vtt --profile zh-hans --format html -o review.html
+~~~
+
+用浏览器打开生成的 `review.html`。如果需要在 CI 里自动检查，改用 `--format json`。
+
+`general`、`en-us` 和 `zh-hans` 提供三套初始读速与行长阈值。你可以用 `--max-cps`、`--max-line-chars` 等参数改单项。它们用于提示可能需要人工复查的字幕。不同交付方可能有自己的标准，同屏对白也可能需要保留重叠。
+
+如果遇到误报，请提交最小的合成字幕例子，并写明使用的阈值和预期结果。JSON 与 HTML 报告可能包含完整字幕文字。
+
+[英文说明](README.md) · [提交问题](https://github.com/jsksjosk199-lang/caption-pace/issues/new/choose) · [版本发布](https://github.com/jsksjosk199-lang/caption-pace/releases)
