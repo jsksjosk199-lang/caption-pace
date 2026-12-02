@@ -1,8 +1,9 @@
 # Caption Pace
 
-> Caption Pace is an open-source SRT and WebVTT review tool. The browser checker reads subtitle files on the device. The Python CLI exports JSON and searchable offline HTML.
+> Caption Pace is an open-source SRT and WebVTT review tool. The English and Chinese browser checkers read subtitle files on the device and export JSON and searchable offline HTML. The Python CLI can also export reports.
 
 - [Browser checker](https://jsksjosk199-lang.github.io/caption-pace/)
+- [中文版字幕检查器](https://jsksjosk199-lang.github.io/caption-pace/zh/)
 - [Find subtitle overlaps](https://jsksjosk199-lang.github.io/caption-pace/guides/subtitle-overlap/)
 - [字幕时间重叠教程](https://jsksjosk199-lang.github.io/caption-pace/zh/guides/subtitle-overlap/)
 - [Source, license and usage](https://github.com/jsksjosk199-lang/caption-pace)
