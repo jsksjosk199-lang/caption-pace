@@ -172,7 +172,7 @@ function validatedLimits(overrides) {
   return limits;
 }
 
-function formatPace(value, precision) {
+export function formatPace(value, precision) {
   // Match Python's even-digit rule for exact decimal halfway values.
   const scale = 10 ** precision;
   const scaled = value * scale;

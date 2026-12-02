@@ -1,5 +1,6 @@
 import { DEFAULTS, audit } from "./caption-engine.js";
 import { SAMPLE_TRACKS } from "./samples.js";
+import { displayTime, htmlReport } from "./report.js";
 
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
 const MAX_BATCH_BYTES = 25 * 1024 * 1024;
@@ -29,7 +30,7 @@ const RULE_LABELS = {
 const byId = (id) => document.getElementById(id);
 const elements = Object.fromEntries([
   "files", "sample", "choose", "drop-zone", "limits", "status", "results", "summary-count", "download",
-  "track", "kind", "query", "row-count", "findings", "pages", "prev", "next", "page-indicator", "profile", "clear",
+  "download-html", "track", "kind", "query", "row-count", "findings", "pages", "prev", "next", "page-indicator", "profile", "clear",
 ].map((name) => [name, byId(name)]));
 
 let inputTracks = [];
@@ -64,16 +65,6 @@ function readLimits() {
   return Object.fromEntries(Object.keys(DEFAULTS).map((key) => [
     key, elements.limits.elements.namedItem(key).valueAsNumber,
   ]));
-}
-
-function displayTime(ms) {
-  let seconds = Math.floor(ms / 1000);
-  const milliseconds = ms % 1000;
-  const minutes = Math.floor(seconds / 60) % 60;
-  const hours = Math.floor(seconds / 3600);
-  seconds %= 60;
-  return [hours, minutes, seconds].map((field) => String(field).padStart(2, "0")).join(":") +
-    "." + String(milliseconds).padStart(3, "0");
 }
 
 function selectOptions(select, entries, empty) {
@@ -213,17 +204,19 @@ function clear() {
   status("Files cleared from the checker.");
 }
 
-function download() {
+function download(format) {
   const report = {
     schema_version: 1,
     limits: effectiveLimits,
     files: current.map(({rows, ...file}) => file),
   };
-  const blob = new Blob([JSON.stringify(report, null, 2) + "\n"], {type: "application/json"});
-  const url = URL.createObjectURL(blob);
+  const asHtml = format === "html";
+  const contents = asHtml ? htmlReport(report) : JSON.stringify(report, null, 2) + "\n";
+  const type = asHtml ? "text/html;charset=utf-8" : "application/json";
+  const url = URL.createObjectURL(new Blob([contents], {type}));
   const link = document.createElement("a");
   link.href = url;
-  link.download = "caption-pace-report.json";
+  link.download = "caption-pace-report." + format;
   document.body.append(link);
   link.click();
   link.remove();
@@ -267,4 +260,5 @@ for (const [element, event] of [[elements.kind, "change"], [elements.track, "cha
 }
 elements.prev.addEventListener("click", () => { page -= 1; render(); });
 elements.next.addEventListener("click", () => { page += 1; render(); });
-elements.download.addEventListener("click", download);
+elements.download.addEventListener("click", () => download("json"));
+elements["download-html"].addEventListener("click", () => download("html"));

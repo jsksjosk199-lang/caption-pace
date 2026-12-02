@@ -4,7 +4,7 @@
 
 [**Check captions in GitHub Actions**](docs/github-actions.md). Run a report-only audit or block a pull request based on the findings.
 
-Check SRT and WebVTT for fast reading, overlaps, short gaps, and timing problems. Open your own subtitles or try the sample in a browser. File processing happens in the tab, with no subtitle upload. Filter findings by track, issue or cue text, then download JSON.
+Check SRT and WebVTT for fast reading, overlaps, short gaps, and timing problems. Open your own subtitles or try the sample in a browser. File processing happens in the tab, with no subtitle upload. Filter findings by track, issue or cue text. Download JSON for automation or a self-contained HTML review to send to a colleague. Both exports include cue text.
 
 Send a subtitle readability review as one HTML file. Caption Pace audits SRT and WebVTT tracks locally, then shows the flagged cues, their source lines, and the time ranges where problems cluster. The recipient opens the report in a browser and can search or filter without video, a Python installation, or a web server.
 

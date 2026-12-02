@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 import { DEFAULTS, analyze, audit, parse, visibleText } from "../site/caption-engine.js";
+import { htmlReport } from "../site/report.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fixtureRoot = resolve(here, "..");
@@ -97,4 +98,31 @@ test("preserves escaped markup as data and matches rounding of binary halves", (
 test("malformed styling is retained when no closing delimiter appears", () => {
   const code = "<v speaker ".repeat(20000) + "{\\region ".repeat(20000);
   assert.equal(visibleText(code), code);
+});
+
+test("browser HTML contains the same standalone report as the CLI for both formats", () => {
+  const fixtures = ["examples/field-notes.srt", "examples/field-notes.vtt"];
+  const python = process.env.PYTHON ?? (process.platform === "win32" ? "python" : "python3");
+  const cli = spawnSync(python, ["-m", "caption_pace", ...fixtures, "--format", "html"],
+    { cwd: fixtureRoot, encoding: "utf8" });
+  assert.ifError(cli.error);
+  assert.equal(cli.status, 1, cli.stderr);
+  const files = fixtures.map((path) => audit(path, readFileSync(resolve(fixtureRoot, path), "utf8")));
+  assert.equal(htmlReport({ limits: DEFAULTS, files }), cli.stdout.replace(/\r\n/g, "\n"));
+});
+
+test("downloaded reports display markup, template tokens, and parse warnings as text", () => {
+  const title = 'unsafe <img src="https://example.invalid/filename"> & $defaults.vtt';
+  const cueText = '</script><img src="https://example.invalid/pixel"> & $tracks';
+  const files = [
+    audit(title, "WEBVTT\n\n00:00.000 --> 00:05.000\n" + cueText),
+    audit("empty.srt", ""),
+  ];
+  const html = htmlReport({ limits: DEFAULTS, files });
+  assert.ok(html.includes('<h2>unsafe &lt;img src=&quot;https://example.invalid/filename&quot;&gt; &amp; $defaults.vtt</h2>'));
+  assert.ok(html.includes('&lt;/script&gt;&lt;img src=&quot;https://example.invalid/pixel&quot;&gt; &amp; $tracks'));
+  assert.ok(html.includes('<strong>Line 1</strong><ul><li><span class="tag">no-cues</span>'));
+  assert.ok(html.includes('<p>No readable cues.</p>'));
+  assert.doesNotMatch(html, /<img[\s>]|<script[^>]+src=|<link[\s>]/);
+  assert.equal(html.match(/<script>/g)?.length, 1);
 });

@@ -4,7 +4,7 @@
 
 [**接入 GitHub Actions**](docs/github-actions.md)。可先只生成报告，也可让有发现的检查阻止合并。
 
-**[打开字幕检查器](https://jsksjosk199-lang.github.io/caption-pace/)**。选择你自己的字幕，或点 **Try sample** 试用英中双语的合成样例。字幕在当前浏览器标签页里读取，网页不会上传文件。结果可按字幕轨道、问题类型和内容筛选，并下载 JSON。
+**[打开字幕检查器](https://jsksjosk199-lang.github.io/caption-pace/)**。选择你自己的字幕，或点 **Try sample** 试用英中双语的合成样例。字幕在当前浏览器标签页里读取，网页不会上传文件。结果可按字幕轨道、问题类型和内容筛选，并下载 JSON 或独立的 HTML 报告。两种报告都包含原始字幕文字。
 
 ![Caption Pace 浏览器检查器](docs/browser-checker.png)
 
