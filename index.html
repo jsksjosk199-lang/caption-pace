@@ -56,7 +56,10 @@
     <section id="results" class="results" hidden aria-labelledby="review-title">
       <div class="workbar results-heading">
         <div><h2 id="review-title">Review</h2><p id="summary-count"></p></div>
-        <button id="download" class="secondary" type="button">Download JSON</button>
+        <div class="buttons">
+          <button id="download-html" class="secondary" type="button">Download HTML</button>
+          <button id="download" class="secondary" type="button">Download JSON</button>
+        </div>
       </div>
       <div class="filterbar">
         <label>Track<select id="track"></select></label>
@@ -71,7 +74,7 @@
         <button id="next" class="secondary" type="button">Next</button>
       </div>
     </section>
-    <footer>Reading pace is a heuristic and some overlaps are intentional. Downloaded JSON includes cue text.
+    <footer>Reading pace is a heuristic and some overlaps are intentional. Downloaded HTML and JSON include cue text.
       <a href="guides/subtitle-overlap/">Check for overlapping subtitles</a>
       <a href="zh/guides/subtitle-overlap/" lang="zh-CN">中文教程</a>
       <a href="https://github.com/jsksjosk199-lang/caption-pace#automation">Use in CI ↗</a>
