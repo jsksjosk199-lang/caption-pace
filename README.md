@@ -1,6 +1,6 @@
 # Caption Pace
 
-**[Open the browser checker](https://jsksjosk199-lang.github.io/caption-pace/)** · [中文说明](README.zh-CN.md)
+**[Open the browser checker](https://jsksjosk199-lang.github.io/caption-pace/)** · [中文版工具](https://jsksjosk199-lang.github.io/caption-pace/zh/) · [中文说明](README.zh-CN.md)
 
 [**Check captions in GitHub Actions**](docs/github-actions.md). Run a report-only audit or block a pull request based on the findings.
 

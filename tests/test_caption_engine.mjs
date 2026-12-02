@@ -126,3 +126,25 @@ test("downloaded reports display markup, template tokens, and parse warnings as 
   assert.doesNotMatch(html, /<img[\s>]|<script[^>]+src=|<link[\s>]/);
   assert.equal(html.match(/<script>/g)?.length, 1);
 });
+
+test("Chinese offline reports translate controls and evidence without changing data or cue text", () => {
+  const path = '片段 & 合集.vtt';
+  const subtitle = 'WEBVTT\n\n00:00.000 --> 00:02.000\n字幕 &lt;保留&gt; $tracks\n\n' +
+    '00:01.860 --> 00:03.860\nEnglish subtitle.';
+  const files = [audit(path, subtitle), audit("empty.srt", "")];
+  const report = { limits: DEFAULTS, files };
+  const before = JSON.stringify(report);
+  const html = htmlReport(report, "zh-CN");
+  assert.match(html, /<html lang="zh-CN">/);
+  assert.ok(html.includes("<title>Caption Pace · 字幕检查报告</title>"));
+  assert.ok(html.includes("<h2>片段 &amp; 合集.vtt</h2>"));
+  assert.ok(html.includes("字幕 &lt;保留&gt; $tracks"));
+  assert.ok(html.includes("English subtitle."));
+  assert.ok(html.includes("第 1 条和第 2 条字幕重叠 140 毫秒。"));
+  assert.ok(html.includes('<option value="overlap">时间重叠</option>'));
+  assert.ok(html.includes('data-codes="overlap"'));
+  assert.ok(html.includes('results.textContent = "显示 " + visible + " 条字幕，共 " + rows.length + " 条"'));
+  assert.ok(html.includes("<p>没有可读取的字幕。</p>"));
+  assert.equal(JSON.stringify(report), before);
+  assert.equal(htmlReport(report, "en"), htmlReport(report));
+});

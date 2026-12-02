@@ -1,6 +1,7 @@
 import { DEFAULTS, audit } from "./caption-engine.js";
 import { SAMPLE_TRACKS } from "./samples.js";
 import { displayTime, htmlReport } from "./report.js";
+import { findingLabels as chineseLabels, findingMessage as chineseMessage, ui as chineseUI } from "./zh.js";
 
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
 const MAX_BATCH_BYTES = 25 * 1024 * 1024;
@@ -26,6 +27,32 @@ const RULE_LABELS = {
   "short-duration": "Short cue",
   "short-gap": "Short gap",
 };
+const englishUI = {
+  thresholdError: "Check the threshold fields.",
+  counts: (...totals) => totals.map((value, index) =>
+    value + " " + ["track", "cue", "finding"][index] + (value === 1 ? "" : "s")).join(" · "),
+  findingCount: (visible, total) => visible + " of " + total + (total === 1 ? " finding" : " findings"),
+  line: (line) => `Line ${line}`,
+  page: (page, total) => `Page ${page} of ${total}`,
+  allTracks: "All tracks",
+  allFindings: "All findings",
+  noFindings: "No issues found at these thresholds.",
+  sample: "Showing the synthetic English SRT and Chinese WebVTT samples.",
+  tooMany: (max) => `Choose no more than ${max} files at a time.`,
+  tooLarge: "Keep the combined input below 25 MiB.",
+  unsupported: (name) => `Unsupported type: ${name}`,
+  fileTooLarge: (name) => `This file exceeds 10 MiB: ${name}`,
+  reading: (count) => `Reading ${count} ${count === 1 ? "file" : "files"} on your device…`,
+  invalidEncoding: (name) => `Could not read this file as UTF-8: ${name}`,
+  local: "Files were read in this tab.",
+  cleared: "Files cleared from the checker.",
+  rechecked: "Rechecked using the current thresholds.",
+  ready: "Thresholds ready for your next check.",
+};
+const locale = document.documentElement.lang === "zh-CN" ? "zh-CN" : "en";
+const ui = locale === "zh-CN" ? chineseUI : englishUI;
+const labels = locale === "zh-CN" ? chineseLabels : RULE_LABELS;
+const findingMessage = locale === "zh-CN" ? chineseMessage : (finding) => finding.message;
 
 const byId = (id) => document.getElementById(id);
 const elements = Object.fromEntries([
@@ -60,7 +87,7 @@ function setLimits(limits) {
 function readLimits() {
   if (!elements.limits.checkValidity()) {
     elements.limits.reportValidity();
-    throw new Error("Check the threshold fields.");
+    throw new Error(ui.thresholdError);
   }
   return Object.fromEntries(Object.keys(DEFAULTS).map((key) => [
     key, elements.limits.elements.namedItem(key).valueAsNumber,
@@ -95,16 +122,16 @@ function render() {
   page = Math.max(0, Math.min(page, countPages - 1));
   const batch = rows.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
   const total = current.reduce((sum, item) => sum + item.findings.length, 0);
-  elements["row-count"].textContent = total === 0 ? "No issues found at these thresholds." :
-    rows.length + " of " + total + (total === 1 ? " finding" : " findings");
+  elements["row-count"].textContent = total === 0 ? ui.noFindings : ui.findingCount(rows.length, total);
   focusReviewIfNeeded();
-  elements.findings.replaceChildren(...batch.map(({finding, cue, filename}) => {
+  elements.findings.replaceChildren(...batch.map(({finding, cue, filename, detail}) => {
     const li = node("li", "");
-    const timing = cue ? displayTime(cue.start_ms) + "\nLine " + finding.line : "Line " + finding.line;
+    const line = ui.line(finding.line);
+    const timing = cue ? displayTime(cue.start_ms) + "\n" + line : line;
     const details = node("div", "");
     const caption = cue && cue.text ? node("p", cue.text, "cue-text") : null;
-    const title = RULE_LABELS[finding.code] || finding.code;
-    details.append(node("div", title, "finding-title"), node("p", finding.message, "finding-detail"));
+    const title = labels[finding.code] ?? finding.code;
+    details.append(node("div", title, "finding-title"), node("p", detail, "finding-detail"));
     if (caption) {
       caption.dir = "auto";
       details.append(caption);
@@ -116,7 +143,7 @@ function render() {
   elements.pages.hidden = countPages < 2;
   elements.prev.disabled = page <= 0;
   elements.next.disabled = page + 1 >= countPages;
-  elements["page-indicator"].textContent = countPages > 0 ? "Page " + (page + 1) + " of " + countPages : "";
+  elements["page-indicator"].textContent = countPages > 0 ? ui.page(page + 1, countPages) : "";
 }
 
 function check(subtitles) {
@@ -126,8 +153,9 @@ function check(subtitles) {
     const cues = new Map(report.cues.map((item) => [item.number, item]));
     const rows = report.findings.map((finding) => {
       const cue = cues.get(finding.cue);
-      const search = [cue?.text || "", finding.line, "line " + finding.line, finding.message].join("\n").toLocaleLowerCase();
-      return {finding, cue, filename: name, search};
+      const detail = findingMessage(finding);
+      const search = [cue?.text || "", finding.line, ui.line(finding.line), detail].join("\n").toLocaleLowerCase();
+      return {finding, cue, filename: name, detail, search};
     });
     return {...report, rows};
   });
@@ -138,11 +166,10 @@ function check(subtitles) {
   elements.query.value = "";
   const totals = [reports.length, reports.reduce((sum, item) => sum + item.cue_count, 0),
     reports.reduce((sum, item) => sum + item.findings.length, 0)];
-  elements["summary-count"].textContent = totals
-    .map((value, index) => value + " " + ["track", "cue", "finding"][index] + (value === 1 ? "" : "s")).join(" · ");
-  selectOptions(elements.track, reports.map(({file}, index) => [String(index), file]), "All tracks");
+  elements["summary-count"].textContent = ui.counts(...totals);
+  selectOptions(elements.track, reports.map(({file}, index) => [String(index), file]), ui.allTracks);
   const codes = new Set(reports.flatMap((item) => Object.keys(item.finding_counts)));
-  selectOptions(elements.kind, [...codes].sort().map((code) => [code, RULE_LABELS[code] || code]), "All findings");
+  selectOptions(elements.kind, [...codes].sort().map((code) => [code, labels[code] ?? code]), ui.allFindings);
   elements.results.hidden = false;
   elements.clear.hidden = false;
   render();
@@ -152,7 +179,7 @@ function showSample() {
   ++generation;
   try {
     check(SAMPLE_TRACKS);
-    status("Showing the synthetic English SRT and Chinese WebVTT samples.");
+    status(ui.sample);
   } catch (error) {
     status(error.message, true);
   }
@@ -163,28 +190,28 @@ async function fromFiles(fileList) {
   const thisGeneration = ++generation;
   try {
     const files = Array.from(fileList);
-    if (files.length > MAX_TRACKS) throw new Error("Choose no more than " + MAX_TRACKS + " files at a time.");
+    if (files.length > MAX_TRACKS) throw new Error(ui.tooMany(MAX_TRACKS));
     if (files.reduce((sum, file) => sum + file.size, 0) > MAX_BATCH_BYTES) {
-      throw new Error("Keep the combined input below 25 MiB.");
+      throw new Error(ui.tooLarge);
     }
     for (const file of files) {
-      if (!/\.(?:srt|vtt)$/i.test(file.name)) throw new Error("Unsupported type: " + file.name);
-      if (file.size > MAX_FILE_BYTES) throw new Error("This file exceeds 10 MiB: " + file.name);
+      if (!/\.(?:srt|vtt)$/i.test(file.name)) throw new Error(ui.unsupported(file.name));
+      if (file.size > MAX_FILE_BYTES) throw new Error(ui.fileTooLarge(file.name));
     }
-    status("Reading " + files.length + " " + (files.length === 1 ? "file" : "files") + " on your device…");
+    status(ui.reading(files.length));
     const subtitles = [];
     for (const file of files) {
       let text;
       try {
         text = new TextDecoder("utf-8", {fatal: true}).decode(await file.arrayBuffer());
       } catch {
-        throw new Error("Could not read this file as UTF-8: " + file.name);
+        throw new Error(ui.invalidEncoding(file.name));
       }
       subtitles.push({name: file.name, text});
     }
     if (generation !== thisGeneration) return;
     check(subtitles);
-    status("Files were read in this tab.");
+    status(ui.local);
   } catch (error) {
     if (generation === thisGeneration) status(error.message, true);
   }
@@ -201,7 +228,7 @@ function clear() {
   elements.files.value = "";
   elements.query.value = "";
   elements.choose.focus({preventScroll: true});
-  status("Files cleared from the checker.");
+  status(ui.cleared);
 }
 
 function download(format) {
@@ -211,7 +238,7 @@ function download(format) {
     files: current.map(({rows, ...file}) => file),
   };
   const asHtml = format === "html";
-  const contents = asHtml ? htmlReport(report) : JSON.stringify(report, null, 2) + "\n";
+  const contents = asHtml ? htmlReport(report, locale) : JSON.stringify(report, null, 2) + "\n";
   const type = asHtml ? "text/html;charset=utf-8" : "application/json";
   const url = URL.createObjectURL(new Blob([contents], {type}));
   const link = document.createElement("a");
@@ -223,7 +250,7 @@ function download(format) {
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
 
-setLimits(DEFAULTS);
+setLimits(PROFILES[elements.profile.value]);
 elements.sample.addEventListener("click", showSample);
 elements.choose.addEventListener("click", () => elements.files.click());
 elements.clear.addEventListener("click", clear);
@@ -247,7 +274,7 @@ elements.limits.addEventListener("submit", (event) => {
   try {
     if (inputTracks.length) check(inputTracks);
     else readLimits();
-    status(inputTracks.length ? "Rechecked using the current thresholds." : "Thresholds ready for your next check.");
+    status(inputTracks.length ? ui.rechecked : ui.ready);
   } catch (error) {
     status(error.message, true);
   }
