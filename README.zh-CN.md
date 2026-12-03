@@ -4,11 +4,11 @@
 
 [直接查看 140 毫秒的重叠](https://jsksjosk199-lang.github.io/caption-pace/zh/?example=overlap)，再[对照修正结果](https://jsksjosk199-lang.github.io/caption-pace/zh/?example=fixed)。
 
+[![打开中文示例，查看 SRT 和 WebVTT 各一处 140 毫秒重叠](docs/browser-checker-zh.png)](https://jsksjosk199-lang.github.io/caption-pace/zh/?example=overlap)
+
 [**接入 GitHub Actions**](docs/github-actions.md)。可先只生成报告，也可让有发现的检查阻止合并。
 
 **[打开中文版字幕检查器](https://jsksjosk199-lang.github.io/caption-pace/zh/)**。选择你自己的字幕，或点 **试用示例** 看英文 SRT 和中文 WebVTT。字幕在当前浏览器标签页里读取，网页不会上传文件。结果可按字幕文件、问题类型和内容筛选，并下载 JSON 或独立的中文 HTML 报告。两种报告都包含原始字幕文字。
-
-![Caption Pace 浏览器检查器](docs/browser-checker.png)
 
 ## 检查本地文件
 
