@@ -1,5 +1,5 @@
 import { DEFAULTS, audit } from "./caption-engine.js";
-import { SAMPLE_TRACKS } from "./samples.js";
+import { SAMPLE_TRACKS, guideExample } from "./samples.js";
 import { displayTime, htmlReport } from "./report.js";
 import { findingLabels as chineseLabels, findingMessage as chineseMessage, ui as chineseUI } from "./zh.js";
 
@@ -53,6 +53,13 @@ const locale = document.documentElement.lang === "zh-CN" ? "zh-CN" : "en";
 const ui = locale === "zh-CN" ? chineseUI : englishUI;
 const labels = locale === "zh-CN" ? chineseLabels : RULE_LABELS;
 const findingMessage = locale === "zh-CN" ? chineseMessage : (finding) => finding.message;
+const guideStatus = locale === "zh-CN" ? {
+  overlap: "已加载指南中有时间重叠的示例。",
+  fixed: "已加载指南中修正后的示例。",
+} : {
+  overlap: "Showing the overlapping subtitle examples from the guide.",
+  fixed: "Showing the corrected subtitle examples from the guide.",
+};
 
 const byId = (id) => document.getElementById(id);
 const elements = Object.fromEntries([
@@ -175,11 +182,11 @@ function check(subtitles) {
   render();
 }
 
-function showSample() {
+function showSample(tracks, message) {
   ++generation;
   try {
-    check(SAMPLE_TRACKS);
-    status(ui.sample);
+    check(tracks);
+    status(message);
   } catch (error) {
     status(error.message, true);
   }
@@ -251,7 +258,7 @@ function download(format) {
 }
 
 setLimits(PROFILES[elements.profile.value]);
-elements.sample.addEventListener("click", showSample);
+elements.sample.addEventListener("click", () => showSample(SAMPLE_TRACKS, ui.sample));
 elements.choose.addEventListener("click", () => elements.files.click());
 elements.clear.addEventListener("click", clear);
 elements.files.addEventListener("change", () => {
@@ -289,3 +296,6 @@ elements.prev.addEventListener("click", () => { page -= 1; render(); });
 elements.next.addEventListener("click", () => { page += 1; render(); });
 elements.download.addEventListener("click", () => download("json"));
 elements["download-html"].addEventListener("click", () => download("html"));
+
+const example = guideExample(window.location.search);
+if (example) showSample(example.tracks, guideStatus[example.kind]);

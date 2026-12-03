@@ -23,6 +23,7 @@ hreflang="zh-CN">简体中文</a></nav></header>
 
 <p>An overlap occurs when one subtitle starts before another subtitle has ended. In this example the first cue ends at <strong>1.900 seconds</strong>, and the next starts at <strong>1.760 seconds</strong>. Both cues are active together for 140 milliseconds.</p>
 <h2>Reproduce the finding in your browser</h2>
+<p><a href="https://jsksjosk199-lang.github.io/caption-pace/?example=overlap">Open the overlapping example</a> to see both files and their 140 ms findings as soon as the checker loads.</p>
 <ol>
 <li>Download the <a href="https://jsksjosk199-lang.github.io/caption-pace/examples/subtitle-overlap.srt" download>overlapping SRT</a> or <a href="https://jsksjosk199-lang.github.io/caption-pace/examples/subtitle-overlap.vtt" download>overlapping WebVTT</a>.</li>
 <li>Open <a href="https://jsksjosk199-lang.github.io/caption-pace/">Caption Pace</a> and choose the file. The checker shows two cues and one finding. The file stays in your browser tab.</li>
@@ -35,7 +36,7 @@ Wait at the gate.
 I can see the bus.</code></pre>
 <h2>Decide whether to move the timing</h2>
 <p>Watch the two lines with the audio and picture. If they should appear one at a time, move the second cue just past the first and check again. If both speakers should appear at once, review the placement and leave the overlap when the delivery format allows it. <a href="https://www.w3.org/TR/webvtt1/#webvtt-cue-timings">WebVTT permits overlapping subtitle cues</a>; the finding tells you where to look.</p>
-<p>In the corrected sample, cue 2 starts at 2.000 seconds, leaving a 100 ms gap. Try the <a href="https://jsksjosk199-lang.github.io/caption-pace/examples/subtitle-fixed.srt" download>corrected SRT</a> or <a href="https://jsksjosk199-lang.github.io/caption-pace/examples/subtitle-fixed.vtt" download>corrected WebVTT</a>. Both show two cues and zero findings at the default settings.</p>
+<p>In the corrected sample, cue 2 starts at 2.000 seconds, leaving a 100 ms gap. <a href="https://jsksjosk199-lang.github.io/caption-pace/?example=fixed">Open the corrected example</a> to check both files, with zero findings at the default settings. Download the <a href="https://jsksjosk199-lang.github.io/caption-pace/examples/subtitle-fixed.srt" download>corrected SRT</a> or <a href="https://jsksjosk199-lang.github.io/caption-pace/examples/subtitle-fixed.vtt" download>corrected WebVTT</a> to try in your editor.</p>
 <h2>Check a batch or hand off a review</h2>
 <p>The browser checker can open multiple files and download JSON or a searchable HTML report. The <a href="https://github.com/jsksjosk199-lang/caption-pace#automation">Python CLI</a> also exports reports and returns an exit code for CI.</p>
 <p>If you found a case that looks wrong, include a short invented subtitle snippet in a <a href="https://github.com/jsksjosk199-lang/caption-pace/issues/new?template=caption-check.yml">GitHub issue</a>. Include the expected result and report only test text you can share publicly.</p>

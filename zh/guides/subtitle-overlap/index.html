@@ -23,6 +23,7 @@ hreflang="en">English</a></nav></header>
 
 <p>后一条字幕提前开始，而前一条还没结束，就会出现时间重叠。这个例子里，第一条在 <strong>1.900 秒</strong>结束，第二条在 <strong>1.760 秒</strong>开始，两条同时显示了 140 毫秒。</p>
 <h2>在浏览器复现一次</h2>
+<p><a href="https://jsksjosk199-lang.github.io/caption-pace/zh/?example=overlap">直接查看重叠示例</a>。打开后就能看到两份字幕各有一处 140 毫秒的重叠。</p>
 <ol>
 <li>下载<a href="https://jsksjosk199-lang.github.io/caption-pace/examples/subtitle-overlap.srt" download>有重叠的 SRT</a>或<a href="https://jsksjosk199-lang.github.io/caption-pace/examples/subtitle-overlap.vtt" download>有重叠的 WebVTT</a>。</li>
 <li>打开 <a href="https://jsksjosk199-lang.github.io/caption-pace/zh/">中文版 Caption Pace</a>，点 <strong>选择文件</strong>，打开刚下载的文件。页面会显示两条字幕、一处问题，文件在浏览器标签页内处理。</li>
@@ -35,7 +36,7 @@ hreflang="en">English</a></nav></header>
 我看到公交车了。</code></pre>
 <h2>结合画面和声音决定要不要改</h2>
 <p>交付前回看重叠位置。如果两条字幕应当依次出现，就把第二条往后移，再重新检查。如果两个说话人的字幕需要同时出现，先检查它们的显示位置，再按交付要求决定是否保留。<a href="https://www.w3.org/TR/webvtt1/#webvtt-cue-timings">WebVTT 允许字幕时间重叠</a>，报告用来定位需要核对的位置。</p>
-<p>修正样例把第二条的开始移到了 2.000 秒，两条之间留了 100 毫秒。加载<a href="https://jsksjosk199-lang.github.io/caption-pace/examples/subtitle-fixed.srt" download>修正后的 SRT</a>或<a href="https://jsksjosk199-lang.github.io/caption-pace/examples/subtitle-fixed.vtt" download>修正后的 WebVTT</a>，默认设置下都会显示两条字幕、零处问题。</p>
+<p>修正样例把第二条的开始移到了 2.000 秒，两条之间留了 100 毫秒。<a href="https://jsksjosk199-lang.github.io/caption-pace/zh/?example=fixed">直接查看修正示例</a>，默认设置下两份字幕都显示零处问题。也可以下载<a href="https://jsksjosk199-lang.github.io/caption-pace/examples/subtitle-fixed.srt" download>修正后的 SRT</a>或<a href="https://jsksjosk199-lang.github.io/caption-pace/examples/subtitle-fixed.vtt" download>修正后的 WebVTT</a>，在编辑器里对照查看。</p>
 <h2>批量检查和交接</h2>
 <p>网页版能一次选择多个文件并下载 JSON 或中文 HTML 报告。把 HTML 报告发给同事，对方可以在浏览器里离线打开、搜索和筛选。<a href="https://github.com/jsksjosk199-lang/caption-pace#automation">Python 命令行</a>也能导出报告，并接入持续集成。</p>
 <p>如果遇到疑似误报，欢迎在 <a href="https://github.com/jsksjosk199-lang/caption-pace/issues/new?template=caption-check.yml">GitHub</a> 提交两三条自编字幕，注明时间和预期结果。</p>
