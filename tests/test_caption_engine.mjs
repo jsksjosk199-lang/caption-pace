@@ -7,9 +7,27 @@ import test from "node:test";
 
 import { DEFAULTS, analyze, audit, parse, visibleText } from "../site/caption-engine.js";
 import { htmlReport } from "../site/report.js";
+import { guideExample } from "../site/samples.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fixtureRoot = resolve(here, "..");
+
+test("shareable examples reproduce and fix the same 140 ms overlap in both formats", () => {
+  for (const key of ["overlap", "fixed"]) {
+    const {kind, tracks} = guideExample(`?example=${key}`);
+    assert.equal(kind, key);
+    assert.deepEqual(tracks.map(({name}) => name), [`subtitle-${key}.srt`, `subtitle-${key}.vtt`]);
+    for (const {name, text} of tracks) {
+      const result = audit(name, text);
+      assert.equal(result.cue_count, 2);
+      assert.deepEqual(result.findings.map(({code, evidence}) => [code, evidence.overlap_ms]),
+        key === "overlap" ? [["overlap", 140]] : []);
+    }
+  }
+  for (const query of ["", "?example=unrecognized", "?example=constructor"]) {
+    assert.equal(guideExample(query), null);
+  }
+});
 
 for (const extension of ["srt", "vtt"]) {
   test("bundled " + extension.toUpperCase() + " compares with Python's output", () => {
