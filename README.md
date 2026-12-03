@@ -2,7 +2,7 @@
 
 **[Open the browser checker](https://jsksjosk199-lang.github.io/caption-pace/)** · [中文版工具](https://jsksjosk199-lang.github.io/caption-pace/zh/) · [中文说明](README.zh-CN.md)
 
-[See a 140 ms overlap](https://jsksjosk199-lang.github.io/caption-pace/?example=overlap) and [check the corrected example](https://jsksjosk199-lang.github.io/caption-pace/?example=fixed) in the browser.
+[See a 140 ms overlap](https://jsksjosk199-lang.github.io/caption-pace/?example=overlap) and [check the corrected example](https://jsksjosk199-lang.github.io/caption-pace/?example=fixed) in the browser. [Get the offline checker](#offline-checker) to open it from disk.
 
 [![Open the live example showing a 140 ms overlap in both SRT and WebVTT](docs/browser-checker.png)](https://jsksjosk199-lang.github.io/caption-pace/?example=overlap)
 
@@ -13,6 +13,12 @@ Check SRT and WebVTT for fast reading, overlaps, short gaps, and timing problems
 Send a subtitle readability review as one HTML file. Caption Pace audits SRT and WebVTT tracks locally, then shows the flagged cues, their source lines, and the time ranges where problems cluster. The recipient opens the report in a browser and can search or filter without video, a Python installation, or a web server.
 
 Use it on editor exports, translated tracks, or caption files in a pull request. The same checks produce JSON and a CI exit status.
+
+## Offline checker
+
+Download the [English HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.6.0/caption-pace-offline.en.html), [Simplified Chinese HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.6.0/caption-pace-offline.zh-CN.html), or [both languages in a ZIP](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.6.0/caption-pace-offline.zip). Open the HTML in your browser to check and export captions even when the first launch is offline. The ZIP includes both files. Extract it before opening them.
+
+To build the two pages from source, run `python site/build-offline.py --output dist` from the repository root.
 
 ## CLI and offline HTML report
 

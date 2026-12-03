@@ -49,3 +49,4 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/test_caption_engine.mjs
+      - run: python site/build-offline.py --output dist
