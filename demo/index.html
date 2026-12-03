@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="30 秒看懂如何用 Caption Pace 检查 SRT 和 WebVTT 字幕重叠，并交接离线报告。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="canonical" href="https://jsksjosk199-lang.github.io/caption-pace/demo/">
+  <link rel="stylesheet" href="../guide.css">
+  <link rel="stylesheet" href="video.css">
+  <title>Caption Pace · 离线字幕检查演示</title>
+</head>
+<body>
+  <header><nav aria-label="Caption Pace"><a href="../zh/">Caption Pace</a><a href="../zh/guides/subtitle-overlap/">字幕重叠教程</a></nav></header>
+  <main>
+    <article>
+      <h1>30 秒看懂字幕重叠检查</h1>
+      <video controls playsinline preload="none" poster="cover.png" aria-label="Caption Pace 离线字幕检查静音演示">
+        <source src="caption-pace-demo-zh.mp4" type="video/mp4">
+        <p><a href="caption-pace-demo-zh.mp4">下载演示视频</a></p>
+      </video>
+      <p><a class="primary" href="../zh/?example=overlap">打开重叠示例</a> <a class="source" href="https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.6.0/caption-pace-offline.zip">下载双语离线版</a></p>
+      <h2>演示步骤</h2>
+      <ol>
+        <li>打开 SRT 和 WebVTT 样例。第二条在 1.760 秒开始，第一条还未结束，两种格式都检测到 140 毫秒重叠。</li>
+        <li>打开修正样例。第二条改为 2.000 秒开始，两份字幕均为零项发现。</li>
+        <li>下载 HTML 报告，在本地浏览器打开。选择时间重叠，筛出需要同事复核的字幕。</li>
+      </ol>
+      <p><a href="https://github.com/jsksjosk199-lang/caption-pace">在 GitHub 查看源码</a></p>
+    </article>
+  </main>
+</body>
+</html>
