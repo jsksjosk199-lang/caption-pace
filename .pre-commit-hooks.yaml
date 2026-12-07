@@ -1,0 +1,10 @@
+- id: caption-pace
+  name: Caption Pace subtitle check
+  description: Check staged SRT and WebVTT files for timing and readability findings.
+  entry: caption-pace
+  language: python
+  args: [--]
+  files: '(?i)\.(srt|vtt)$'
+  types: [file]
+  stages: [pre-commit]
+  minimum_pre_commit_version: '3.2.0'
