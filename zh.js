@@ -19,6 +19,7 @@ const timingMessages = {
   "Expected a start time, -->, and an end time.": "时间码行应包含开始时间、--> 和结束时间。",
   "Expected HH:MM:SS,mmm timestamps.": "SRT 时间码应使用 HH:MM:SS,mmm 格式。",
   "Expected [HH:]MM:SS.mmm timestamps.": "WebVTT 时间码应使用 [HH:]MM:SS.mmm 格式。",
+  "WebVTT hours need at least two digits. Add a leading zero.": "WebVTT 时间码的小时至少需要两位数字。请在前面补一个 0。",
 };
 
 export function findingMessage(finding) {

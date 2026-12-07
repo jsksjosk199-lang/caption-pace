@@ -7,7 +7,7 @@ export const DEFAULTS = Object.freeze({
 });
 
 const SRT_TIME = /^([0-9]{2,9}):([0-5][0-9]):([0-5][0-9]),([0-9]{3})$/;
-const VTT_TIME = /^(?:([0-9]{2,9}):)?([0-5][0-9]):([0-5][0-9])\.([0-9]{3})$/;
+const VTT_TIME = /^(?:([0-9]{1,9}):)?([0-5][0-9]):([0-5][0-9])\.([0-9]{3})$/;
 const TIME_LINE = /^\s*(\S+)[ \t]+-->[ \t]+(\S+)(?:[ \t]+.*?)?\s*$/;
 const VTT_HEADER = /^WEBVTT(?:[ \t].*)?$/;
 const NOTE_HEADER = /^NOTE(?:[ \t].*)?$/;
@@ -107,10 +107,15 @@ export function parse(filename, text) {
       continue;
     }
     const payload = block.slice(offset + 1);
+    const cue = { number, line, identifier: offset ? first : null, start_ms, end_ms, text: payload.join("\n") };
+    // WebVTT playback parsing recovers one-digit hours. Source timestamps need at least two.
+    if (format === "vtt" && (range[1].indexOf(":") === 1 || range[2].indexOf(":") === 1)) {
+      findings.push(finding("invalid-timing", line, "WebVTT hours need at least two digits. Add a leading zero.", cue));
+    }
     if (payload.some(value => value.includes("-->"))) {
       findings.push(finding("possible-missing-separator", line, "Cue payload contains -->. Check for a missing blank line."));
     }
-    cues.push({ number, line, identifier: offset ? first : null, start_ms, end_ms, text: payload.join("\n") });
+    cues.push(cue);
   }
   if (number === 0) findings.push(finding("no-cues", 1, "No timed cues found."));
   return { file: filename, format, cues, findings };
