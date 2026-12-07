@@ -14,7 +14,7 @@
 
 ## 离线检查器
 
-下载[中文版 HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.6.0/caption-pace-offline.zh-CN.html)、[英文版 HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.6.0/caption-pace-offline.en.html)或[双语 ZIP](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.6.0/caption-pace-offline.zip)。用浏览器打开 HTML 即可检查字幕、导出报告，首次打开也支持断网。下载 ZIP 后先解压。
+下载[中文版 HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.7.1/caption-pace-offline.zh-CN.html)、[英文版 HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.7.1/caption-pace-offline.en.html)或[双语 ZIP](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.7.1/caption-pace-offline.zip)。用浏览器打开 HTML 即可检查字幕、导出报告，首次打开也支持断网。下载 ZIP 后先解压。
 
 如需从源码生成双语离线页，在仓库根目录运行 `python site/build-offline.py --output dist`。
 

@@ -18,7 +18,7 @@ Use it on editor exports, translated tracks, or caption files in a pull request.
 
 ## Offline checker
 
-Download the [English HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.6.0/caption-pace-offline.en.html), [Simplified Chinese HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.6.0/caption-pace-offline.zh-CN.html), or [both languages in a ZIP](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.6.0/caption-pace-offline.zip). Open the HTML in your browser to check and export captions even when the first launch is offline. The ZIP includes both files. Extract it before opening them.
+Download the [English HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.7.1/caption-pace-offline.en.html), [Simplified Chinese HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.7.1/caption-pace-offline.zh-CN.html), or [both languages in a ZIP](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.7.1/caption-pace-offline.zip). Open the HTML in your browser to check and export captions even when the first launch is offline. The ZIP includes both files. Extract it before opening them.
 
 To build the two pages from source, run `python site/build-offline.py --output dist` from the repository root.
 

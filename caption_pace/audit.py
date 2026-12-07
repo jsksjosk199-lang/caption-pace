@@ -7,7 +7,7 @@ from dataclasses import asdict, dataclass
 from typing import Iterator
 
 SRT_TIME = re.compile(r"^([0-9]{2,9}):([0-5][0-9]):([0-5][0-9]),([0-9]{3})$")
-VTT_TIME = re.compile(r"^(?:([0-9]{2,9}):)?([0-5][0-9]):([0-5][0-9])\.([0-9]{3})$")
+VTT_TIME = re.compile(r"^(?:([0-9]{1,9}):)?([0-5][0-9]):([0-5][0-9])\.([0-9]{3})$")
 TIME_LINE = re.compile(r"^\s*(\S+)[ \t]+-->[ \t]+(\S+)(?:[ \t]+(.*?))?\s*$")
 VTT_HEADER = re.compile(r"^WEBVTT(?:[ \t].*)?$")
 NOTE_BLOCK = re.compile(r"^NOTE(?:[ \t].*)?$")
@@ -110,9 +110,14 @@ def _parse(text: str, file_format: str) -> tuple[list[Cue], list[dict]]:
             findings.append(_finding("invalid-timing", timing_line, f"Expected {template} timestamps."))
             continue
         cue_text = "\n".join(block[offset + 1:])
+        cue = Cue(number, timing_line, first if offset else None, start_ms, end_ms, cue_text)
+        # WebVTT playback parsing recovers one-digit hours. Source timestamps need at least two.
+        if file_format == "vtt" and (match[1].find(":") == 1 or match[2].find(":") == 1):
+            findings.append(_finding("invalid-timing", timing_line,
+                                     "WebVTT hours need at least two digits. Add a leading zero.", cue))
         if any("-->" in line for line in block[offset + 1:]):
             findings.append(_finding("possible-missing-separator", timing_line, "Cue payload contains -->. Check for a missing blank line."))
-        cues.append(Cue(number, timing_line, first if offset else None, start_ms, end_ms, cue_text))
+        cues.append(cue)
     if number == 0:
         findings.append(_finding("no-cues", 1, "No timed cues found."))
     return cues, findings

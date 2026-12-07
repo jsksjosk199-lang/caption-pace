@@ -57,6 +57,25 @@ test("short/long VTT timestamps, BOM, CRLF, markup, Unicode, and cue settings", 
   assert.equal(visibleText("&#128; &#xD800; &#x10FFFF;"), "€ \uFFFD ");
 });
 
+test("recovers nonconforming VTT hours and matches the strict CLI findings", () => {
+  const fixture = "tests/fixtures/webvtt-hour-width.vtt";
+  const python = process.env.PYTHON ?? (process.platform === "win32" ? "python" : "python3");
+  const cli = spawnSync(python, ["-m", "caption_pace", fixture, "--format", "json"],
+    { cwd: fixtureRoot, encoding: "utf8" });
+  assert.ifError(cli.error);
+  assert.equal(cli.status, 1, cli.stderr);
+  const report = audit(fixture, readFileSync(resolve(fixtureRoot, fixture), "utf8"));
+  assert.deepEqual(report, JSON.parse(cli.stdout).files[0]);
+  assert.equal(report.cue_count, 3);
+  assert.deepEqual(report.findings.filter(({code}) => code === "invalid-timing").map(({line, cue}) => [line, cue]),
+    [[3, 1], [6, 2], [12, null]]);
+  assert.equal(report.findings.find(({code}) => code === "overlap").evidence.overlap_ms, 500);
+  assert.ok(htmlReport({ limits: DEFAULTS, files: [report] }, "zh-CN").includes("请在前面补一个 0。"));
+  const srt = audit("example.srt", "1\n1:00:01,000 --> 1:00:03,000\nStill invalid in SRT.");
+  assert.equal(srt.cue_count, 0);
+  assert.deepEqual(srt.finding_counts, { "invalid-timing": 1 });
+});
+
 test("reports structural problems and preserves source lines", () => {
   const bad = audit("bad.srt",
     "1\n00:60:00,000 --> 00:00:10,000\nBad\n\n2\n00:00:03,010 --> 00:00:02,010\nEnd");

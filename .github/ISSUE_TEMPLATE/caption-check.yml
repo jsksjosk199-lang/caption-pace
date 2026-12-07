@@ -1,34 +1,36 @@
-name: Report a caption check
-description: Share a small synthetic subtitle snippet that reproduces a missing or unexpected finding.
-title: "[Caption check] "
+name: Share caption check feedback
+description: Tell us what helped, what the checker missed, or where it got in your way.
 body:
+  - type: markdown
+    attributes:
+      value: The issue will be public. Keep private subtitle files and exported reports out of it. 可以用中文留言。
   - type: dropdown
     id: product
     attributes:
-      label: Checker
+      label: Where did you try Caption Pace?
       options:
         - Browser
         - Python CLI
-        - Both
+        - GitHub Actions
+        - pre-commit
+        - More than one
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
-      label: Expected and actual result
-      description: Include the finding type, timing or threshold you expected to see.
+      label: What did you notice?
+      description: A sentence is enough. For an unexpected result, include the check you expected and what happened.
     validations:
       required: true
   - type: textarea
     id: sample
     attributes:
-      label: Synthetic SRT or VTT snippet
-      description: Include a short example you can share publicly. Use made-up dialogue.
+      label: Made-up SRT or VTT example (optional)
+      description: Two or three cues with invented dialogue are enough if they show the behavior.
       render: text
-    validations:
-      required: true
   - type: input
     id: environment
     attributes:
-      label: Version or browser
-      placeholder: Caption Pace 0.2.0 / Chrome
+      label: Version or browser (optional)
+      placeholder: Caption Pace 0.7.0 or Firefox

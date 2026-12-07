@@ -61,6 +61,22 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(report["cues"][0]["number"], 2)
         self.assertIsNone(report["cues"][0]["cps"])
 
+    def test_vtt_recovers_one_digit_hours_but_reports_timing_format(self):
+        fixture = ROOT / "tests" / "fixtures" / "webvtt-hour-width.vtt"
+        report = self.run_audit(fixture.read_text(encoding="utf-8"), "vtt")
+        self.assertEqual([(cue["start_ms"], cue["end_ms"]) for cue in report["cues"]],
+                         [(3599000, 3601500), (3601000, 3603000), (3603000, 3604000)])
+        timing = [finding for finding in report["findings"] if finding["code"] == "invalid-timing"]
+        self.assertEqual([(finding["line"], finding["cue"]) for finding in timing], [(3, 1), (6, 2), (12, None)])
+        self.assertIn("Add a leading zero", timing[0]["message"])
+        self.assertIn("Add a leading zero", timing[1]["message"])
+        self.assertNotIn("Add a leading zero", timing[2]["message"])
+        overlap = next(finding for finding in report["findings"] if finding["code"] == "overlap")
+        self.assertEqual((overlap["line"], overlap["evidence"]), (6, {"other_cue": 1, "overlap_ms": 500}))
+        srt = self.run_audit("1\n1:00:01,000 --> 1:00:03,000\nStill invalid in SRT.")
+        self.assertFalse(srt["cues"])
+        self.assertEqual(srt["finding_counts"], {"invalid-timing": 1})
+
     def test_html_escapes_markup_and_keeps_template_like_text(self):
         cue = self.run_audit("00:00:00,000 --> 00:00:08,000\n<script>alert(1)</script> $tracks")
         cue["file"] = '<example title="a">'
