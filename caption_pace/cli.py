@@ -113,6 +113,8 @@ def main(argv: list[str] | None = None) -> int:
         else:
             _write(output, content)
     except (OSError, ValueError) as error:
+        if hasattr(sys.stderr, "reconfigure"):
+            sys.stderr.reconfigure(encoding="utf-8", errors="backslashreplace")
         print(f"caption-pace: {error}", file=sys.stderr)
         return 2
     return int(any(file["findings"] for file in files))

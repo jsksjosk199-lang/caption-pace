@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - uses: jsksjosk199-lang/caption-pace@v0.8.0
+      - uses: jsksjosk199-lang/caption-pace@v0.9.0
         id: captions
         with:
           path: 'captions/**/*'

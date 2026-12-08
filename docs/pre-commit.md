@@ -5,7 +5,7 @@ Add Caption Pace to a repository that stores SRT or WebVTT subtitles and uses [p
 ```yaml
 repos:
   - repo: https://github.com/jsksjosk199-lang/caption-pace
-    rev: v0.8.0
+    rev: v0.9.0
     hooks:
       - id: caption-pace
 ```

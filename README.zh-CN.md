@@ -12,9 +12,13 @@
 
 **[打开中文版字幕检查器](https://jsksjosk199-lang.github.io/caption-pace/zh/)**。选择你自己的字幕，或点 **试用示例** 看英文 SRT 和中文 WebVTT。字幕在当前浏览器标签页里读取，网页不会上传文件。结果可按字幕文件、问题类型和内容筛选，并下载 JSON 或独立的中文 HTML 报告。两种报告都包含原始字幕文字。
 
+## 对照视频复查字幕
+
+检查字幕后，在结果区展开**本地视频预览**，选择对应的 MP4 或 WebM 视频，再点一条发现的时间码跳转。需要听原声时，手动点击播放。视频留在当前标签页，HTML 和 JSON 报告不会包含视频。
+
 ## 离线检查器
 
-下载[中文版 HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.8.0/caption-pace-offline.zh-CN.html)、[英文版 HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.8.0/caption-pace-offline.en.html)或[双语 ZIP](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.8.0/caption-pace-offline.zip)。用浏览器打开 HTML 即可检查字幕、导出报告，首次打开也支持断网。下载 ZIP 后先解压。
+下载[中文版 HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.9.0/caption-pace-offline.zh-CN.html)、[英文版 HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.9.0/caption-pace-offline.en.html)或[双语 ZIP](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.9.0/caption-pace-offline.zip)。用浏览器打开 HTML 即可检查字幕、导出报告，首次打开也支持断网。下载 ZIP 后先解压。
 
 如需从源码生成双语离线页，在仓库根目录运行 `python site/build-offline.py --output dist`。
 
@@ -23,7 +27,7 @@
 用 `uvx` 检查本地字幕。首次运行会从 GitHub 下载指定版本的安装包。[安装 uv（含 uvx）](https://docs.astral.sh/uv/getting-started/installation/)
 
 ~~~sh
-uvx --no-index --from https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.8.0/caption_pace-0.8.0-py3-none-any.whl caption-pace episode.srt --profile zh-hans --format html -o review.html
+uvx --no-index --from https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.9.0/caption_pace-0.9.0-py3-none-any.whl caption-pace episode.srt --profile zh-hans --format html -o review.html
 ~~~
 
 将 `episode.srt` 换成你的字幕路径，再用浏览器打开 `review.html`。退出码 `1` 表示报告已生成，里面有待复查的项目。

@@ -111,7 +111,7 @@ def offline_page(locale, script, style, notice):
     html = re.sub(r'\bhref="([^"]*)"', offline_href, html)
     html = replace_once(html, r"</title>", lambda _: title_suffix + "</title>")
     policy = (f"default-src 'none'; script-src 'sha256-{csp_hash(script)}'; "
-              f"style-src 'sha256-{csp_hash(style)}'; connect-src 'none'; base-uri 'none'; form-action 'none'")
+              f"style-src 'sha256-{csp_hash(style)}'; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'")
     html = replace_once(html, r'<meta http-equiv="Content-Security-Policy" content="[^"]*">',
                         lambda _: f'<meta http-equiv="Content-Security-Policy" content="{policy}">')
     html = replace_once(html, r'<link rel="stylesheet" href="[^"]*/styles\.css">',
