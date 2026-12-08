@@ -39,6 +39,14 @@ jobs:
         with:
           path: 'examples/not-present.srt'
           output: 'caption-smoke-invalid.json'
+      - name: Create a subtitle using a legacy encoding
+        run: python -c "from pathlib import Path; Path('caption-encoding.srt').write_bytes(('1\n00:00:00,000 --> 00:00:02,500\n' + chr(0x4E2D) + chr(0x6587) + '\n').encode('gb18030'))"
+      - id: legacy_encoding
+        uses: ./
+        with:
+          path: 'caption-encoding.srt'
+          srt-encoding: 'gb18030'
+          output: 'caption-smoke-encoding.json'
       - name: Verify results and gating
         shell: bash
         env:
@@ -48,4 +56,5 @@ jobs:
           CAPTION_REPORT: ${{ steps.reporting.outputs.report }}
           GATE_OUTCOME: ${{ steps.gating.outcome }}
           INVALID_OUTCOME: ${{ steps.nonexistent.outcome }}
+          ENCODING_OUTCOME: ${{ steps.legacy_encoding.outcome }}
         run: python .github/tests/verify_action.py

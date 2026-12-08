@@ -43,7 +43,12 @@ const englishUI = {
   unsupported: (name) => `Unsupported type: ${name}`,
   fileTooLarge: (name) => `This file exceeds 10 MiB: ${name}`,
   reading: (count) => `Reading ${count} ${count === 1 ? "file" : "files"} on your device…`,
-  invalidEncoding: (name) => `Could not read this file as UTF-8: ${name}`,
+  readError: (name) => `Could not open ${name}. Choose the file again.`,
+  invalidVttEncoding: (name) => `Could not read ${name}. Save WebVTT as UTF-8 and try again.`,
+  invalidBomEncoding: (name) => `Could not read ${name} in the encoding marked by its byte order mark. Save a UTF-8 copy and try again.`,
+  unsupportedUtf32: (name) => `UTF-32 is not supported for ${name}. Save a UTF-8 copy and try again.`,
+  invalidSrtEncoding: (name) => `Could not decode ${name}. Choose its encoding under SRT text encoding and open it again, or save a UTF-8 copy.`,
+  previousResults: (error) => `${error} The results below are from the previous files.`,
   local: "Files were read in this tab.",
   cleared: "Files cleared from the checker.",
   rechecked: "Rechecked using the current thresholds.",
@@ -69,6 +74,7 @@ const byId = (id) => document.getElementById(id);
 const elements = Object.fromEntries([
   "files", "sample", "choose", "drop-zone", "limits", "status", "results", "summary-count", "download",
   "download-html", "track", "kind", "query", "row-count", "findings", "pages", "prev", "next", "page-indicator", "profile", "clear",
+  "srt-encoding",
 ].map((name) => [name, byId(name)]));
 
 let inputTracks = [];
@@ -196,9 +202,39 @@ function showSample(tracks, message) {
   }
 }
 
+function decodeSubtitle(name, bytes, fallback) {
+  const srt = /\.srt$/i.test(name);
+  const [first, second, third, fourth] = bytes.subarray(0, 4);
+  const utf8Bom = first === 0xef && second === 0xbb && third === 0xbf;
+  const utf16le = first === 0xff && second === 0xfe;
+  const utf16be = first === 0xfe && second === 0xff;
+  const utf32Bom = (utf16le && third === 0 && fourth === 0)
+    || (first === 0 && second === 0 && third === 0xfe && fourth === 0xff);
+  if (srt && utf32Bom) throw new Error(ui.unsupportedUtf32(name));
+
+  let encoding = "utf-8";
+  if (srt && utf16le) encoding = "utf-16le";
+  if (srt && utf16be) encoding = "utf-16be";
+  try {
+    return new TextDecoder(encoding, {fatal: true}).decode(bytes);
+  } catch {
+    if (!srt) throw new Error(ui.invalidVttEncoding(name));
+    if (utf8Bom || utf16le || utf16be) throw new Error(ui.invalidBomEncoding(name));
+    if (fallback !== "utf-8") {
+      try {
+        return new TextDecoder(fallback, {fatal: true}).decode(bytes);
+      } catch {
+        // Retain the actionable SRT error when the manually chosen decoder also rejects the file.
+      }
+    }
+    throw new Error(ui.invalidSrtEncoding(name));
+  }
+}
+
 async function fromFiles(fileList) {
   if (!fileList.length) return;
   const thisGeneration = ++generation;
+  const fallback = elements["srt-encoding"].value;
   try {
     const files = Array.from(fileList);
     if (files.length > MAX_TRACKS) throw new Error(ui.tooMany(MAX_TRACKS));
@@ -212,19 +248,22 @@ async function fromFiles(fileList) {
     status(ui.reading(files.length));
     const subtitles = [];
     for (const file of files) {
-      let text;
+      let bytes;
       try {
-        text = new TextDecoder("utf-8", {fatal: true}).decode(await file.arrayBuffer());
+        bytes = new Uint8Array(await file.arrayBuffer());
       } catch {
-        throw new Error(ui.invalidEncoding(file.name));
+        throw new Error(ui.readError(file.name));
       }
-      subtitles.push({name: file.name, text});
+      if (generation !== thisGeneration) return;
+      subtitles.push({name: file.name, text: decodeSubtitle(file.name, bytes, fallback)});
     }
     if (generation !== thisGeneration) return;
     check(subtitles);
     status(ui.local);
   } catch (error) {
-    if (generation === thisGeneration) status(error.message, true);
+    if (generation === thisGeneration) {
+      status(elements.results.hidden ? error.message : ui.previousResults(error.message), true);
+    }
   }
 }
 

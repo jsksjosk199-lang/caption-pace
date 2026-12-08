@@ -12,6 +12,10 @@ inputs:
     description: 'Review thresholds: general, en-us, or zh-hans.'
     required: false
     default: 'general'
+  srt-encoding:
+    description: 'Fallback for SRT without a UTF BOM that fails UTF-8 decoding: utf-8, gb18030, or big5.'
+    required: false
+    default: 'utf-8'
   fail-on-findings:
     description: 'Fail the step if any subtitle findings are reported.'
     required: false
@@ -45,6 +49,7 @@ runs:
         CAPTION_PACE_ACTION_PATH: ${{ github.action_path }}
         CAPTION_PACE_PATH: ${{ inputs.path }}
         CAPTION_PACE_PROFILE: ${{ inputs.profile }}
+        CAPTION_PACE_SRT_ENCODING: ${{ inputs.srt-encoding }}
         CAPTION_PACE_FAIL: ${{ inputs.fail-on-findings }}
         CAPTION_PACE_OUTPUT: ${{ inputs.output }}
       run: |

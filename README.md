@@ -16,9 +16,11 @@ Send a subtitle readability review as one HTML file. Caption Pace audits SRT and
 
 Use it on editor exports, translated tracks, or caption files in a pull request. The same checks produce JSON and a CI exit status.
 
+[Review SRT and WebVTT after an Agent Video Toolkit export](docs/workflows/digital-samba-agent-video-toolkit.md) using a two-cue synthetic example.
+
 ## Offline checker
 
-Download the [English HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.7.1/caption-pace-offline.en.html), [Simplified Chinese HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.7.1/caption-pace-offline.zh-CN.html), or [both languages in a ZIP](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.7.1/caption-pace-offline.zip). Open the HTML in your browser to check and export captions even when the first launch is offline. The ZIP includes both files. Extract it before opening them.
+Download the [English HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.8.0/caption-pace-offline.en.html), [Simplified Chinese HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.8.0/caption-pace-offline.zh-CN.html), or [both languages in a ZIP](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.8.0/caption-pace-offline.zip). Open the HTML in your browser to check and export captions even when the first launch is offline. The ZIP includes both files. Extract it before opening them.
 
 To build the two pages from source, run `python site/build-offline.py --output dist` from the repository root.
 
@@ -27,7 +29,7 @@ To build the two pages from source, run `python site/build-offline.py --output d
 Run Caption Pace on a local subtitle file with `uvx`. The first run fetches the pinned wheel from GitHub. [Install uv to get `uvx`](https://docs.astral.sh/uv/getting-started/installation/)
 
 ~~~sh
-uvx --no-index --from https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.7.1/caption_pace-0.7.1-py3-none-any.whl caption-pace episode.srt --format html -o review.html
+uvx --no-index --from https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.8.0/caption_pace-0.8.0-py3-none-any.whl caption-pace episode.srt --format html -o review.html
 ~~~
 
 Replace `episode.srt` with your file path and open `review.html` in a browser. Exit code `1` means the report was written with findings.
@@ -66,7 +68,9 @@ Use the General (18 CPS, 42 per line), US English (20 CPS, 42 per line) or Simpl
 
 The count excludes spaces, combining marks, format controls, and common inline caption tags. It includes punctuation. This is a documented heuristic for review, with support for common CJK text. Rendering width, language-specific reading speed, caption placement, and sync against audio need separate review.
 
-Supports UTF-8 (including BOM) and both short and hour-prefixed WebVTT timestamps. The parser extracts timed text and common markup for review. For interactive reports, source file arguments and cue text are included in the HTML. Use relative input paths if you plan to share a report. Files are capped at 10 MiB each. Subtitle inputs are read only.
+WebVTT uses UTF-8. For SRT, the checker also recognizes UTF-16 with a byte-order mark. For a known GB18030 (including GBK) or Big5 SRT, choose the fallback in the browser before opening the file, or pass `--srt-encoding gb18030` or `--srt-encoding big5` to the CLI. The fallback is used only if the SRT has no UTF byte-order mark and fails UTF-8 decoding. For less common extensions whose decoding differs between Python and browsers, save as UTF-8 in your editor first.
+
+The parser extracts timed text and common markup for review. For interactive reports, source file arguments and cue text are included in the HTML. Use relative input paths if you plan to share a report. Files are capped at 10 MiB each. Subtitle inputs are read only.
 
 ## Automation
 

@@ -14,7 +14,7 @@
 
 ## 离线检查器
 
-下载[中文版 HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.7.1/caption-pace-offline.zh-CN.html)、[英文版 HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.7.1/caption-pace-offline.en.html)或[双语 ZIP](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.7.1/caption-pace-offline.zip)。用浏览器打开 HTML 即可检查字幕、导出报告，首次打开也支持断网。下载 ZIP 后先解压。
+下载[中文版 HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.8.0/caption-pace-offline.zh-CN.html)、[英文版 HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.8.0/caption-pace-offline.en.html)或[双语 ZIP](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.8.0/caption-pace-offline.zip)。用浏览器打开 HTML 即可检查字幕、导出报告，首次打开也支持断网。下载 ZIP 后先解压。
 
 如需从源码生成双语离线页，在仓库根目录运行 `python site/build-offline.py --output dist`。
 
@@ -23,7 +23,7 @@
 用 `uvx` 检查本地字幕。首次运行会从 GitHub 下载指定版本的安装包。[安装 uv（含 uvx）](https://docs.astral.sh/uv/getting-started/installation/)
 
 ~~~sh
-uvx --no-index --from https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.7.1/caption_pace-0.7.1-py3-none-any.whl caption-pace episode.srt --profile zh-hans --format html -o review.html
+uvx --no-index --from https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.8.0/caption_pace-0.8.0-py3-none-any.whl caption-pace episode.srt --profile zh-hans --format html -o review.html
 ~~~
 
 将 `episode.srt` 换成你的字幕路径，再用浏览器打开 `review.html`。退出码 `1` 表示报告已生成，里面有待复查的项目。
@@ -37,6 +37,10 @@ python -m caption_pace examples/field-notes.vtt --profile zh-hans --format html 
 ~~~
 
 用浏览器打开生成的 `review.html`。如果需要在 CI 里自动检查，改用 `--format json`。
+
+如果用 Agent Video Toolkit 导出字幕，可以按[两条自编字幕的示例](docs/workflows/digital-samba-agent-video-toolkit.md)走一遍检查与报告导出。
+
+WebVTT 使用 UTF-8。SRT 还可读取带 BOM 的 UTF-16。如果确定旧 SRT 使用 GB18030、GBK 或 Big5，可以在网页选好备用编码再打开文件，或给命令加 `--srt-encoding gb18030` 或 `--srt-encoding big5`。只有无 UTF BOM 且按 UTF-8 读取失败的 SRT 才会尝试备用编码。遇到不同软件的扩展字符解读不一致时，可在字幕编辑器里先另存为 UTF-8。
 
 `general`、`en-us` 和 `zh-hans` 提供三套初始读速与行长阈值。你可以用 `--max-cps`、`--max-line-chars` 等参数改单项。它们用于提示可能需要人工复查的字幕。不同交付方可能有自己的标准，同屏对白也可能需要保留重叠。
 

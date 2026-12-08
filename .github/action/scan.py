@@ -14,7 +14,7 @@ from tempfile import NamedTemporaryFile
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from caption_pace.audit import analyze
-from caption_pace.cli import PROFILES, _read
+from caption_pace.cli import PROFILES, SRT_ENCODINGS, _read
 
 SUBTITLE_FORMATS = {".srt", ".vtt"}
 GLOB_MARKERS = "*?["
@@ -116,7 +116,7 @@ def report_destination(root, output):
     return path
 
 
-def write_report(root, files, path, limits):
+def write_report(root, files, path, limits, srt_encoding):
     scratch = None
     findings = 0
     try:
@@ -127,7 +127,7 @@ def write_report(root, files, path, limits):
             out.write(', "files": [\n')
             for index, file in enumerate(files):
                 relative = file.relative_to(root).as_posix()
-                item = analyze(_read(file), file.suffix.lower()[1:], relative, limits)
+                item = analyze(_read(file, srt_encoding), file.suffix.lower()[1:], relative, limits)
                 findings += len(item["findings"])
                 if index:
                     out.write(",\n")
@@ -157,6 +157,9 @@ def main():
         profile = os.environ.get("CAPTION_PACE_PROFILE", "general").strip().casefold()
         if profile not in PROFILES:
             raise ValueError("profile must be general, en-us, or zh-hans.")
+        srt_encoding = os.environ.get("CAPTION_PACE_SRT_ENCODING", "utf-8").strip().casefold()
+        if srt_encoding not in SRT_ENCODINGS:
+            raise ValueError("srt-encoding must be utf-8, gb18030, or big5.")
         root = Path(os.environ["GITHUB_WORKSPACE"]).resolve(strict=True)
         if not root.is_dir():
             raise ValueError("The workspace must be a directory.")
@@ -164,7 +167,7 @@ def main():
         if not files:
             raise ValueError("No regular .srt or .vtt files matched path.")
         destination = report_destination(root, output)
-        count = write_report(root, files, destination, PROFILES[profile])
+        count = write_report(root, files, destination, PROFILES[profile], srt_encoding)
         result = int(count > 0)
         write_outputs(report=destination.relative_to(root).as_posix(), files=len(files), findings=count, exit_code=result)
         print(f"Caption Pace: checked {len(files)} file(s), found {count} issue(s).")

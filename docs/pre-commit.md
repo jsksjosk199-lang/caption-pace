@@ -5,7 +5,7 @@ Add Caption Pace to a repository that stores SRT or WebVTT subtitles and uses [p
 ```yaml
 repos:
   - repo: https://github.com/jsksjosk199-lang/caption-pace
-    rev: v0.7.1
+    rev: v0.8.0
     hooks:
       - id: caption-pace
 ```
@@ -20,5 +20,7 @@ For a project that delivers in Simplified Chinese, set the profile with `args`. 
 ```
 
 To restrict the check to `captions/`, use `files: '(?i)^captions/.*\.(srt|vtt)$'`. The profile and the four thresholds are the same as the [CLI](../README.md#checks-and-defaults).
+
+For a repository with older GB18030 or GBK SRT files, use `args: [--srt-encoding, gb18030, --]`. For Big5, use `big5` instead. Valid UTF-8 files in the same commit still use UTF-8.
 
 The hook installs the Python CLI in its own pre-commit environment. The first run fetches and installs the pinned version. The checks run locally and read the files without rewriting them.

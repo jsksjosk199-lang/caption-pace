@@ -1,4 +1,5 @@
 import json
+from codecs import BOM_UTF16_BE, BOM_UTF16_LE, BOM_UTF8
 import subprocess
 import sys
 import tempfile
@@ -88,6 +89,36 @@ class AuditTests(unittest.TestCase):
 
 
 class CliTests(unittest.TestCase):
+    def test_srt_encoding_preserves_text_and_keeps_vtt_utf8(self):
+        text = "1\n00:00:00,000 --> 00:00:02,500\n中文測試。\n"
+        variants = (
+            (BOM_UTF16_LE + text.encode("utf-16-le"), "utf-8"),
+            (BOM_UTF16_BE + text.encode("utf-16-be"), "utf-8"),
+            (text.encode("gb18030"), "gb18030"),
+            (text.encode("big5"), "big5"),
+            (BOM_UTF8 + text.encode("utf-8"), "big5"),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "中文.SRT"
+            for content, fallback in variants:
+                with self.subTest(fallback=fallback, content=content[:4]):
+                    path.write_bytes(content)
+                    result = self.call("--format", "json", "--srt-encoding", fallback, str(path))
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(json.loads(result.stdout)["files"][0]["cues"][0]["text"], "中文測試。")
+                    self.assertEqual(path.read_bytes(), content)
+            path.write_bytes(text.encode("gb18030"))
+            self.assertEqual(self.call(str(path)).returncode, 2)
+            path.write_bytes(text.encode("utf-32"))
+            self.assertIn("UTF-32", self.call("--srt-encoding", "gb18030", str(path)).stderr)
+            path.write_bytes(BOM_UTF8 + text.encode("big5"))
+            self.assertEqual(self.call("--srt-encoding", "big5", str(path)).returncode, 2)
+            vtt = path.with_suffix(".vtt")
+            vtt_text = "WEBVTT\n\n00:00.000 --> 00:02.500\n中文測試。\n"
+            for encoding in ("utf-16", "gb18030", "big5"):
+                vtt.write_bytes(vtt_text.encode(encoding))
+                self.assertEqual(self.call("--srt-encoding", "gb18030", str(vtt)).returncode, 2)
+
     def call(self, *args):
         return subprocess.run([sys.executable, "-m", "caption_pace", *args], cwd=ROOT,
                               capture_output=True, text=True, encoding="utf-8", check=False)

@@ -31,7 +31,7 @@
       <div class="workbar">
         <div>
           <h2 id="input-title">字幕文件</h2>
-          <p>支持 UTF-8 编码的 SRT 或 VTT，每个文件最多 10 MiB</p>
+          <p>支持 SRT 或 WebVTT，每个文件最多 10 MiB</p>
         </div>
         <div class="buttons">
           <button id="clear" type="button" class="secondary" hidden>清空文件</button>
@@ -55,6 +55,14 @@
           <label>每行最多字符数<input name="max_line_chars" type="number" min="1" max="10000" required></label>
           <button class="secondary" type="submit">重新检查</button>
         </form>
+      </details>
+      <details>
+        <summary>SRT 文件编码</summary>
+        <label>UTF-8 读取失败时使用<select id="srt-encoding">
+          <option value="utf-8">不使用备用编码</option>
+          <option value="gb18030">GB18030 / GBK</option>
+          <option value="big5">Big5</option>
+        </select></label>
       </details>
       <p id="status" class="status" role="status">请选择字幕文件，或先试用示例。</p>
     </section>
@@ -89,7 +97,7 @@
     <footer>读速提示供人工复查，同屏对白有时需要保留重叠。下载的 HTML 和 JSON 都包含字幕文字。
       <a href="guides/subtitle-overlap/">字幕重叠检查教程</a>
       <a href="guides/webvtt-hour-timestamps/">修正 WebVTT 小时时间码</a>
-      <a id="offline-download" href="https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.7.1/caption-pace-offline.zh-CN.html">下载离线检查器 ↗</a>
+      <a id="offline-download" href="https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.8.0/caption-pace-offline.zh-CN.html">下载离线检查器 ↗</a>
       <a href="https://github.com/jsksjosk199-lang/caption-pace/blob/main/README.zh-CN.md">命令行与自动化 ↗</a>
       <a href="https://github.com/jsksjosk199-lang/caption-pace/issues/new?template=caption-check.yml">报告检查器故障 ↗</a>
     </footer>

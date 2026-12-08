@@ -1,4 +1,5 @@
 import argparse
+from codecs import BOM_UTF16_BE, BOM_UTF16_LE, BOM_UTF32_BE, BOM_UTF32_LE, BOM_UTF8
 import json
 import math
 import os
@@ -12,6 +13,7 @@ from .audit import Limits, analyze
 from .report import html_report, text_report
 
 MAX_FILE_BYTES = 10 * 1024 * 1024
+SRT_ENCODINGS = ("utf-8", "gb18030", "big5")
 PROFILES = {
     "general": Limits(),
     "en-us": Limits(max_cps=20),
@@ -19,13 +21,23 @@ PROFILES = {
 }
 
 
-def _read(path: Path) -> str:
+def _read(path: Path, srt_encoding: str = "utf-8") -> str:
     if not path.is_file():
         raise ValueError("Expected a regular subtitle file.")
     with path.open("rb") as stream:
         data = stream.read(MAX_FILE_BYTES + 1)
     if len(data) > MAX_FILE_BYTES:
         raise ValueError("Subtitle input exceeds the 10 MiB limit.")
+    if path.suffix.lower() == ".srt":
+        if data.startswith((BOM_UTF32_BE, BOM_UTF32_LE)):
+            raise ValueError("UTF-32 SRT is unsupported. Save the file as UTF-8 and try again.")
+        if data.startswith((BOM_UTF16_LE, BOM_UTF16_BE)):
+            return data.decode("utf-16")
+        if not data.startswith(BOM_UTF8) and srt_encoding != "utf-8":
+            try:
+                return data.decode("utf-8")
+            except UnicodeDecodeError:
+                return data.decode(srt_encoding)
     return data.decode("utf-8-sig")
 
 
@@ -44,7 +56,9 @@ def _write(path: Path, content: str) -> None:
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Review timing and reading pace in SRT and WebVTT subtitles.")
     parser.add_argument("--version", action="version", version=f"caption-pace {__version__}")
-    parser.add_argument("files", type=Path, nargs="+", help="UTF-8 .srt and .vtt files")
+    parser.add_argument("files", type=Path, nargs="+", help=".srt and UTF-8 .vtt files")
+    parser.add_argument("--srt-encoding", choices=SRT_ENCODINGS, default="utf-8",
+                        help="fallback for SRT without a UTF BOM that fails UTF-8 decoding")
     parser.add_argument("--format", choices=("text", "json", "html"), default="text")
     parser.add_argument("-o", "--output", type=Path, help="write UTF-8 report to this file")
     parser.add_argument("--profile", type=str.lower, choices=tuple(PROFILES), default="general",
@@ -82,7 +96,7 @@ def main(argv: list[str] | None = None) -> int:
             try:
                 if file_format not in {"srt", "vtt"}:
                     raise ValueError("Use an .srt or .vtt input.")
-                files.append(analyze(_read(file), file_format, file.as_posix(), limits))
+                files.append(analyze(_read(file, args.srt_encoding), file_format, file.as_posix(), limits))
             except (OSError, ValueError) as error:
                 raise ValueError(f"{file}: {error}") from error
         report = {"schema_version": 1, "limits": asdict(limits), "files": files}

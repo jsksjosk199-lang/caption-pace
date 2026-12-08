@@ -1,0 +1,9 @@
+[
+  {"text": "Keep", "startMs": 0, "endMs": 75},
+  {"text": " this", "startMs": 75, "endMs": 140},
+  {"text": " timing", "startMs": 140, "endMs": 250},
+  {"text": " legible.", "startMs": 250, "endMs": 400},
+  {"text": " Then", "startMs": 2000, "endMs": 2400},
+  {"text": " check", "startMs": 2400, "endMs": 2600},
+  {"text": " playback.", "startMs": 2600, "endMs": 3500}
+]

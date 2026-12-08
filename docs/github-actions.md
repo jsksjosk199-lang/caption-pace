@@ -28,7 +28,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - uses: jsksjosk199-lang/caption-pace@v0.7.1
+      - uses: jsksjosk199-lang/caption-pace@v0.8.0
         id: captions
         with:
           path: 'captions/**/*'
@@ -48,6 +48,7 @@ The action checks supported subtitle files that match in the whole checkout for 
 | `path` | Required | One checkout-relative SRT/WebVTT path or slash-delimited glob |
 | `fail-on-findings` | `true` | Use `false` for a report-only run |
 | `profile` | `general` | Also supports `en-us` and `zh-hans` |
+| `srt-encoding` | `utf-8` | Use `gb18030` or `big5` for known SRT encoding if UTF-8 decoding fails. WebVTT stays UTF-8. |
 | `output` | `caption-pace-report.json` | A checkout-relative JSON destination |
 
 Each successful report step provides `report`, `files`, `findings`, and `exit-code`. An audit exit code of 0 means clean, and 1 means findings. A bad input fails the action even in report-only mode. The JSON report contains cue text. Add an upload step only if that report can be shared with people who can access workflow artifacts.
