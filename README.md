@@ -20,6 +20,8 @@ Use it on editor exports, translated tracks, or caption files in a pull request.
 
 [Review Whisper exports](docs/workflows/whisper.md) with its existing SRT and WebVTT writers, a saved synthetic result, and one HTML report.
 
+[Review faster-whisper segments](docs/workflows/faster-whisper.md) with a helper that consumes the segment iterable once and exports both SRT and WebVTT.
+
 ## Review a finding against video
 
 [Try the video example](https://jsksjosk199-lang.github.io/caption-pace/?example=video) and select **00:00:01.760** to see the overlap. To review your own subtitles, check the files, then open **Local video preview** and choose the matching MP4 or WebM. The video stays in the tab and is excluded from HTML and JSON reports.
