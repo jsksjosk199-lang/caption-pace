@@ -9,3 +9,5 @@
 - [Fix one-digit WebVTT hours](https://jsksjosk199-lang.github.io/caption-pace/guides/webvtt-hour-timestamps/)
 - [WebVTT 小时时间码教程](https://jsksjosk199-lang.github.io/caption-pace/zh/guides/webvtt-hour-timestamps/)
 - [Source, license and usage](https://github.com/jsksjosk199-lang/caption-pace)
+- [Review Whisper subtitle exports](https://jsksjosk199-lang.github.io/caption-pace/guides/whisper-subtitle-review/)
+- [Whisper 字幕导出审阅教程](https://jsksjosk199-lang.github.io/caption-pace/zh/guides/whisper-subtitle-review/)

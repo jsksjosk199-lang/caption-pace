@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review Whisper SRT and WebVTT exports | Caption Pace</title>
+<meta name="description" content="Check Whisper subtitle exports locally, compare a synthetic before-and-after pair, and make one offline HTML review.">
+<link rel="canonical" href="https://jsksjosk199-lang.github.io/caption-pace/guides/whisper-subtitle-review/">
+<link rel="alternate" hreflang="en" href="https://jsksjosk199-lang.github.io/caption-pace/guides/whisper-subtitle-review/">
+<link rel="alternate" hreflang="zh-CN" href="https://jsksjosk199-lang.github.io/caption-pace/zh/guides/whisper-subtitle-review/">
+<link rel="alternate" hreflang="x-default" href="https://jsksjosk199-lang.github.io/caption-pace/guides/whisper-subtitle-review/">
+<link rel="stylesheet" href="https://jsksjosk199-lang.github.io/caption-pace/guide.css">
+<meta property="og:title" content="Review Whisper SRT and WebVTT exports">
+<meta property="og:description" content="Check Whisper subtitle exports locally, compare a synthetic before-and-after pair, and make one offline HTML review.">
+<meta property="og:url" content="https://jsksjosk199-lang.github.io/caption-pace/guides/whisper-subtitle-review/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Review Whisper SRT and WebVTT exports", "description": "Check Whisper subtitle exports locally, compare a synthetic before-and-after pair, and make one offline HTML review.", "inLanguage": "en", "url": "https://jsksjosk199-lang.github.io/caption-pace/guides/whisper-subtitle-review/", "mainEntityOfPage": "https://jsksjosk199-lang.github.io/caption-pace/guides/whisper-subtitle-review/", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Caption Pace", "url": "https://jsksjosk199-lang.github.io/caption-pace/"}}</script>
+</head>
+<body>
+<header><nav aria-label="Caption Pace"><a href="https://jsksjosk199-lang.github.io/caption-pace/">Caption Pace</a><a href="https://jsksjosk199-lang.github.io/caption-pace/zh/guides/whisper-subtitle-review/"
+hreflang="zh-CN">简体中文</a></nav></header>
+<main><article>
+<h1>Review Whisper SRT and WebVTT exports</h1>
+<p>Open an existing Whisper SRT or WebVTT export to review fast reading, short display times, overlapping cues and long lines. Subtitle files are processed in your browser tab.</p><h2>Try one subtitle file</h2><p>Download the original, made-up <a href="https://jsksjosk199-lang.github.io/caption-pace/examples/whisper-before.srt" download>SRT</a> or <a href="https://jsksjosk199-lang.github.io/caption-pace/examples/whisper-before.vtt" download>WebVTT</a> and open it in the <a href="https://jsksjosk199-lang.github.io/caption-pace/">checker</a>. Each file has two cues, with one 140 ms overlap, one 400 ms short cue and one reading-speed finding.</p><p>To try timecode navigation, open the separate <a href="https://jsksjosk199-lang.github.io/caption-pace/?example=video">five-second video example</a> and select <strong>00:00:01.760</strong> in a finding. That example uses a different caption pair. For your own subtitles, choose the matching video under Local video preview.</p><h2>Export an existing JSON result</h2><p>If you already have <a href="https://github.com/openai/whisper#python-usage">Whisper</a> installed, name your JSON result <code>recording.json</code>. Or save this <a href="https://jsksjosk199-lang.github.io/caption-pace/examples/whisper-result.json" download>made-up JSON</a> under that name. Save the code below beside it as <code>export_captions.py</code> and run <code>python export_captions.py</code> in your existing Whisper environment.</p><pre><code>import json
+from pathlib import Path
+from whisper.utils import get_writer
+
+source = Path(&quot;recording.json&quot;)
+result = json.loads(source.read_text(encoding=&quot;utf-8&quot;))
+output = Path(&quot;review-input&quot;)
+output.mkdir(exist_ok=True)
+for format in (&quot;srt&quot;, &quot;vtt&quot;):
+    get_writer(format, str(output))(result, source.name)
+</code></pre><p>This writes review-input/recording.srt and review-input/recording.vtt. Skip this step if you already have subtitle files.</p><h2>Review both formats in one report</h2><p>With <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> installed, run the pinned command below. The report includes subtitle text, so share it with people who can read that transcript.</p><pre><code>uvx --no-index --from https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.9.1/caption_pace-0.9.1-py3-none-any.whl caption-pace review-input/recording.srt review-input/recording.vtt --format html -o review.html</code></pre><p>Findings still write review.html and return exit code 1. A clean review returns 0, and an input error returns 2.</p><h2>Compare the adjusted result</h2><p>The made-up adjustment moves the first end from 0.4 to 1.6 seconds, and the second start and end to 1.7 and 3.2. The adjusted <a href="https://jsksjosk199-lang.github.io/caption-pace/examples/whisper-after.srt" download>SRT</a> and <a href="https://jsksjosk199-lang.github.io/caption-pace/examples/whisper-after.vtt" download>WebVTT</a> have zero findings at default thresholds. Check real timing or text changes against the audio and picture. Simultaneous speakers may need an intentional overlap.</p><p>The export and report steps above passed with Python 3.12.10, the installed Whisper 20250625 package and Caption Pace v0.9.1. The input was original synthetic JSON. This did not run speech recognition or verify audio/caption alignment. See the <a href="https://github.com/jsksjosk199-lang/caption-pace/blob/main/docs/workflows/whisper.md">repository recipe</a> for the source.</p>
+<p><a class="primary" href="https://jsksjosk199-lang.github.io/caption-pace/">Open the checker</a> <a class="source" href="https://github.com/jsksjosk199-lang/caption-pace">GitHub</a></p>
+</article></main>
+</body></html>

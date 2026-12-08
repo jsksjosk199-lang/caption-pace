@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:00,400
+Keep the captions easy to read.
+
+2
+00:00:00,260 --> 00:00:03,000
+Now check the timing.

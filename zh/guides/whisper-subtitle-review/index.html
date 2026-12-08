@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>检查 Whisper 导出的 SRT 和 WebVTT 字幕 | Caption Pace</title>
+<meta name="description" content="在本地检查 Whisper 字幕导出，对比虚构调整示例，生成包含两种格式的离线 HTML 审阅报告。">
+<link rel="canonical" href="https://jsksjosk199-lang.github.io/caption-pace/zh/guides/whisper-subtitle-review/">
+<link rel="alternate" hreflang="en" href="https://jsksjosk199-lang.github.io/caption-pace/guides/whisper-subtitle-review/">
+<link rel="alternate" hreflang="zh-CN" href="https://jsksjosk199-lang.github.io/caption-pace/zh/guides/whisper-subtitle-review/">
+<link rel="alternate" hreflang="x-default" href="https://jsksjosk199-lang.github.io/caption-pace/guides/whisper-subtitle-review/">
+<link rel="stylesheet" href="https://jsksjosk199-lang.github.io/caption-pace/guide.css">
+<meta property="og:title" content="检查 Whisper 导出的 SRT 和 WebVTT 字幕">
+<meta property="og:description" content="在本地检查 Whisper 字幕导出，对比虚构调整示例，生成包含两种格式的离线 HTML 审阅报告。">
+<meta property="og:url" content="https://jsksjosk199-lang.github.io/caption-pace/zh/guides/whisper-subtitle-review/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "检查 Whisper 导出的 SRT 和 WebVTT 字幕", "description": "在本地检查 Whisper 字幕导出，对比虚构调整示例，生成包含两种格式的离线 HTML 审阅报告。", "inLanguage": "zh-CN", "url": "https://jsksjosk199-lang.github.io/caption-pace/zh/guides/whisper-subtitle-review/", "mainEntityOfPage": "https://jsksjosk199-lang.github.io/caption-pace/zh/guides/whisper-subtitle-review/", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Caption Pace", "url": "https://jsksjosk199-lang.github.io/caption-pace/"}}</script>
+</head>
+<body>
+<header><nav aria-label="Caption Pace"><a href="https://jsksjosk199-lang.github.io/caption-pace/zh/">Caption Pace</a><a href="https://jsksjosk199-lang.github.io/caption-pace/guides/whisper-subtitle-review/"
+hreflang="en">English</a></nav></header>
+<main><article>
+<h1>检查 Whisper 导出的 SRT 和 WebVTT 字幕</h1>
+<p>已有 Whisper 导出的 SRT 或 WebVTT，可以直接打开检查器，查看读速过快、显示过短、时间重叠及长行提示。字幕文件在浏览器标签页内处理。</p><h2>先试一份字幕</h2><p>下载原创虚构示例的 <a href="https://jsksjosk199-lang.github.io/caption-pace/examples/whisper-before.srt" download>SRT</a> 或 <a href="https://jsksjosk199-lang.github.io/caption-pace/examples/whisper-before.vtt" download>WebVTT</a>，在 <a href="https://jsksjosk199-lang.github.io/caption-pace/zh/">检查器</a> 中打开。每份文件有两条字幕，会提示一次 140 毫秒重叠、一次 400 毫秒短字幕及一次读速过快。</p><p>要体验视频定位，可另开 <a href="https://jsksjosk199-lang.github.io/caption-pace/zh/?example=video">五秒视频示例</a>，点击提示中的 <strong>00:00:01.760</strong>。该视频例子使用另一组字幕。检查自己的字幕时，在“本地视频预览”中选择对应视频。</p><h2>从已有 JSON 转出字幕</h2><p>如果已安装 <a href="https://github.com/openai/whisper#python-usage">Whisper</a>，把 JSON 结果命名为 <code>recording.json</code>。也可以下载本页的 <a href="https://jsksjosk199-lang.github.io/caption-pace/examples/whisper-result.json" download>虚构 JSON</a>，另存为这个文件名。将下面的代码保存为旁边的 <code>export_captions.py</code>，在已有 Whisper 环境运行 <code>python export_captions.py</code>。</p><pre><code>import json
+from pathlib import Path
+from whisper.utils import get_writer
+
+source = Path(&quot;recording.json&quot;)
+result = json.loads(source.read_text(encoding=&quot;utf-8&quot;))
+output = Path(&quot;review-input&quot;)
+output.mkdir(exist_ok=True)
+for format in (&quot;srt&quot;, &quot;vtt&quot;):
+    get_writer(format, str(output))(result, source.name)
+</code></pre><p>这会生成 review-input/recording.srt 和 review-input/recording.vtt。已有字幕文件时可以跳过这一步。</p><h2>把两种格式放进同一份报告</h2><p>安装 <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> 后，运行以下固定版本的命令。报告包含字幕文字，分享前确认接收人可以阅读这些内容。</p><pre><code>uvx --no-index --from https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.9.1/caption_pace-0.9.1-py3-none-any.whl caption-pace review-input/recording.srt review-input/recording.vtt --format html -o review.html</code></pre><p>发现需复查的提示时，命令仍会写出 review.html，并返回 1。没有提示返回 0，输入错误返回 2。</p><h2>比较调整前后的结果</h2><p>虚构例子把第一条的结束时间从 0.4 改为 1.6 秒，把第二条的开始与结束改为 1.7 和 3.2 秒。调整后的 <a href="https://jsksjosk199-lang.github.io/caption-pace/examples/whisper-after.srt" download>SRT</a> 和 <a href="https://jsksjosk199-lang.github.io/caption-pace/examples/whisper-after.vtt" download>WebVTT</a> 在默认阈值下均无提示。真实录音中的时间和文字修改，要对照声音与画面复查。有意保留的同屏对白也可能出现重叠。</p><p>已用 Python 3.12.10、完整安装的 Whisper 20250625 和 Caption Pace v0.9.1 跑通以上导出及报告流程。测试输入为原创虚构 JSON，没有运行语音识别或验证声音与字幕同步。完整代码见 <a href="https://github.com/jsksjosk199-lang/caption-pace/blob/main/docs/workflows/whisper.md">仓库教程</a>。</p>
+<p><a class="primary" href="https://jsksjosk199-lang.github.io/caption-pace/zh/">打开字幕检查器</a> <a class="source" href="https://github.com/jsksjosk199-lang/caption-pace">GitHub</a></p>
+</article></main>
+</body></html>
