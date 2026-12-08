@@ -44,6 +44,8 @@ python -m caption_pace examples/field-notes.vtt --profile zh-hans --format html 
 
 如果用 Agent Video Toolkit 导出字幕，可以按[两条自编字幕的示例](docs/workflows/digital-samba-agent-video-toolkit.md)走一遍检查与报告导出。
 
+使用 Whisper 的 SRT 或 WebVTT 导出文件时，可以按[Whisper 字幕审阅教程](docs/workflows/whisper.md)检查读速与重叠，并生成一份 HTML 报告。
+
 WebVTT 使用 UTF-8。SRT 还可读取带 BOM 的 UTF-16。如果确定旧 SRT 使用 GB18030、GBK 或 Big5，可以在网页选好备用编码再打开文件，或给命令加 `--srt-encoding gb18030` 或 `--srt-encoding big5`。只有无 UTF BOM 且按 UTF-8 读取失败的 SRT 才会尝试备用编码。遇到不同软件的扩展字符解读不一致时，可在字幕编辑器里先另存为 UTF-8。
 
 `general`、`en-us` 和 `zh-hans` 提供三套初始读速与行长阈值。你可以用 `--max-cps`、`--max-line-chars` 等参数改单项。它们用于提示可能需要人工复查的字幕。不同交付方可能有自己的标准，同屏对白也可能需要保留重叠。
