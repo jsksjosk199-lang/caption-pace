@@ -24,7 +24,17 @@ To build the two pages from source, run `python site/build-offline.py --output d
 
 ## CLI and offline HTML report
 
-From a checkout with Python 3.10 or newer:
+Run Caption Pace on a local subtitle file with `uvx`. The first run fetches the pinned wheel from GitHub. [Install uv to get `uvx`](https://docs.astral.sh/uv/getting-started/installation/)
+
+~~~sh
+uvx --no-index --from https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.7.1/caption_pace-0.7.1-py3-none-any.whl caption-pace episode.srt --format html -o review.html
+~~~
+
+Replace `episode.srt` with your file path and open `review.html` in a browser. Exit code `1` means the report was written with findings.
+
+### Run the samples from source
+
+From a checkout with Python 3.10 or newer, run:
 
 ~~~sh
 python -m caption_pace examples/field-notes.srt examples/field-notes.vtt --format html -o review.html

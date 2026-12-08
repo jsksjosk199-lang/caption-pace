@@ -37,5 +37,17 @@ export const GUIDE_EXAMPLES = {
       "name": "subtitle-fixed.vtt",
       "text": "WEBVTT\n\n00:00.000 --> 00:01.900\n请在站台等我。\n\n00:02.000 --> 00:03.900\n我看到公交车了。\n"
     }
+  ],
+  "hour-width": [
+    {
+      "name": "webvtt-one-digit-hour.vtt",
+      "text": "WEBVTT\n\n59:59.000 --> 1:00:01.500\nThe station clock strikes.\n\n1:00:01.000 --> 1:00:03.000\nThe night train arrives.\n"
+    }
+  ],
+  "hour-width-padded": [
+    {
+      "name": "webvtt-padded-hour.vtt",
+      "text": "WEBVTT\n\n59:59.000 --> 01:00:01.500\nThe station clock strikes.\n\n01:00:01.000 --> 01:00:03.000\nThe night train arrives.\n"
+    }
   ]
 };

@@ -20,6 +20,16 @@
 
 ## 检查本地文件
 
+用 `uvx` 检查本地字幕。首次运行会从 GitHub 下载指定版本的安装包。[安装 uv（含 uvx）](https://docs.astral.sh/uv/getting-started/installation/)
+
+~~~sh
+uvx --no-index --from https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.7.1/caption_pace-0.7.1-py3-none-any.whl caption-pace episode.srt --profile zh-hans --format html -o review.html
+~~~
+
+将 `episode.srt` 换成你的字幕路径，再用浏览器打开 `review.html`。退出码 `1` 表示报告已生成，里面有待复查的项目。
+
+### 从源码运行样例
+
 下面的命令从仓库根目录运行，需要 Python 3.10 或更新版本。样例故意保留了问题，因此生成报告后返回退出码 1。
 
 ~~~sh

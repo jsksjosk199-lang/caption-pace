@@ -9,6 +9,19 @@ import { DEFAULTS, analyze, audit, parse, visibleText } from "../site/caption-en
 import { htmlReport } from "../site/report.js";
 import { guideExample } from "../site/samples.js";
 
+test("padding WebVTT hours clears format warnings and preserves the overlap", () => {
+  for (const [key, expected] of [
+    ["hour-width", {"invalid-timing": 2, overlap: 1}],
+    ["hour-width-padded", {overlap: 1}],
+  ]) {
+    const {tracks: [track]} = guideExample(`?example=${key}`);
+    const result = audit(track.name, track.text);
+    assert.equal(result.cue_count, 2);
+    assert.deepEqual(result.finding_counts, expected);
+    assert.equal(result.findings.find(({code}) => code === "overlap").evidence.overlap_ms, 500);
+  }
+});
+
 const here = dirname(fileURLToPath(import.meta.url));
 const fixtureRoot = resolve(here, "..");
 
