@@ -49,6 +49,13 @@ const englishUI = {
   unsupportedUtf32: (name) => `UTF-32 is not supported for ${name}. Save a UTF-8 copy and try again.`,
   invalidSrtEncoding: (name) => `Could not decode ${name}. Choose its encoding under SRT text encoding and open it again, or save a UTF-8 copy.`,
   previousResults: (error) => `${error} The results below are from the previous files.`,
+  videoLoading: "Loading the local video…",
+  videoReady: "Video ready. Choose a time in the findings to jump to that point.",
+  videoError: "This video could not be played. Try an MP4 or WebM that your browser can open.",
+  videoRemoved: "Local video removed.",
+  videoOutOfRange: (time) => `${time} is outside this video's duration.`,
+  videoAt: (time) => `Video moved to ${time}.`,
+  seekLabel: (time) => `Jump to ${time} in the local video`,
   local: "Files were read in this tab.",
   cleared: "Files cleared from the checker.",
   rechecked: "Rechecked using the current thresholds.",
@@ -74,14 +81,47 @@ const byId = (id) => document.getElementById(id);
 const elements = Object.fromEntries([
   "files", "sample", "choose", "drop-zone", "limits", "status", "results", "summary-count", "download",
   "download-html", "track", "kind", "query", "row-count", "findings", "pages", "prev", "next", "page-indicator", "profile", "clear",
-  "srt-encoding",
+  "srt-encoding", "preview", "video-file", "video-choose", "video-remove", "review-video", "video-status",
 ].map((name) => [name, byId(name)]));
+const video = elements["review-video"];
 
 let inputTracks = [];
 let current = [];
 let effectiveLimits = {...DEFAULTS};
 let page = 0;
 let generation = 0;
+let videoUrl = "";
+
+function videoReady() {
+  return videoUrl !== "" && video.currentSrc === videoUrl && video.readyState >= 1 && Number.isFinite(video.duration);
+}
+
+function removeVideo() {
+  if (videoUrl) {
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+    URL.revokeObjectURL(videoUrl);
+    videoUrl = "";
+  }
+  video.hidden = true;
+  elements["video-remove"].hidden = true;
+}
+
+function seekVideo(start) {
+  if (!videoReady()) return;
+  elements.preview.open = true;
+  const time = displayTime(start);
+  if (start / 1000 >= video.duration) {
+    elements["video-status"].textContent = ui.videoOutOfRange(time);
+    video.focus();
+    return;
+  }
+  video.pause();
+  video.currentTime = start / 1000;
+  elements["video-status"].textContent = ui.videoAt(time);
+  video.focus();
+}
 
 function node(tag, text, className) {
   const item = document.createElement(tag);
@@ -154,7 +194,16 @@ function render() {
       details.append(caption);
     }
     if (current.length > 1) details.append(node("p", filename, "finding-detail"));
-    li.append(node("span", timing, "timestamp"), details);
+    const timestamp = node("span", timing, "timestamp");
+    if (cue && videoReady()) {
+      const time = displayTime(cue.start_ms);
+      const jump = node("button", time, "seek");
+      jump.type = "button";
+      jump.setAttribute("aria-label", ui.seekLabel(time));
+      jump.addEventListener("click", () => seekVideo(cue.start_ms));
+      timestamp.replaceChildren(jump, node("span", line));
+    }
+    li.append(timestamp, details);
     return li;
   }));
   elements.pages.hidden = countPages < 2;
@@ -269,6 +318,8 @@ async function fromFiles(fileList) {
 
 function clear() {
   ++generation;
+  removeVideo();
+  elements["video-status"].textContent = "";
   inputTracks = [];
   current = [];
   page = 0;
@@ -301,6 +352,36 @@ function download(format) {
 }
 
 setLimits(PROFILES[elements.profile.value]);
+elements["video-choose"].addEventListener("click", () => elements["video-file"].click());
+elements["video-file"].addEventListener("change", () => {
+  const [file] = elements["video-file"].files;
+  elements["video-file"].value = "";
+  if (!file) return;
+  removeVideo();
+  elements["video-status"].textContent = ui.videoLoading;
+  videoUrl = URL.createObjectURL(file);
+  video.src = videoUrl;
+  video.hidden = false;
+  elements["video-remove"].hidden = false;
+  render();
+});
+elements["video-remove"].addEventListener("click", () => {
+  removeVideo();
+  elements["video-status"].textContent = ui.videoRemoved;
+  elements["video-choose"].focus();
+  render();
+});
+video.addEventListener("loadedmetadata", () => {
+  if (!videoReady()) return;
+  elements["video-status"].textContent = ui.videoReady;
+  render();
+});
+video.addEventListener("error", () => {
+  if (!videoUrl || video.currentSrc !== videoUrl) return;
+  removeVideo();
+  elements["video-status"].textContent = ui.videoError;
+  render();
+});
 elements.sample.addEventListener("click", () => showSample(SAMPLE_TRACKS, ui.sample));
 elements.choose.addEventListener("click", () => elements.files.click());
 elements.clear.addEventListener("click", clear);

@@ -53,11 +53,19 @@ input[type=number], input[type=search], select { width: 100%; padding: 0.5rem 0.
 .status[data-alert=true] { color: var(--flag); }
 .results { margin-top: 1.2rem; }
 .results-heading { border-bottom: 1px solid var(--line); }
+.preview { padding-block: 0.4rem; border-bottom: 1px solid var(--line); }
+.preview[open] { padding-bottom: 1rem; }
+.preview p { font-size: 0.9rem; color: var(--muted); line-height: 1.45; }
+.preview .buttons { margin-top: 0.65rem; }
+.preview .status { padding: 0.55rem 0 0; }
+.preview .status:empty { padding: 0; }
+.preview video { display: block; width: 100%; max-height: 65vh; margin-top: 0.65rem; border-radius: 0.5rem; background: var(--floor); }
 .filterbar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.65fr); padding: 1rem 1.15rem 0.7rem; }
 #row-count { font-size: 0.85rem; color: var(--muted); padding: 0.2rem 1.15rem 0.7rem; }
 .findings { margin: 0; padding: 0 1.15rem; list-style: none; }
 .findings li { display: grid; grid-template-columns: minmax(7rem, 15%) minmax(0, 1fr); gap: 0.85rem; padding: 0.9rem 0; border-top: 1px solid var(--line); }
 .timestamp { color: var(--muted); font: 0.82rem/1.45 ui-monospace, Consolas, monospace; white-space: pre-line; }
+.timestamp .seek { max-width: 100%; padding: 0.35rem 0.5rem; font: inherit; color: var(--accent); background: var(--panel-top); border-color: var(--line); overflow-wrap: anywhere; }
 .finding-title { color: var(--flag); font-size: 0.88rem; font-weight: 680; }
 .finding-detail { color: var(--muted); font-size: 0.88rem; margin: 0.24rem 0; }
 .cue-text { white-space: pre-line; line-height: 1.5; }

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Check SRT and WebVTT readability, overlaps, timing gaps and long lines in your browser. The files stay on your device.">
   <meta name="theme-color" content="#0e1524">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Caption Pace — Subtitle checker for SRT and WebVTT</title>
   <link rel="canonical" href="https://jsksjosk199-lang.github.io/caption-pace/">
   <link rel="alternate" hreflang="en" href="https://jsksjosk199-lang.github.io/caption-pace/">
@@ -81,6 +81,17 @@
           <button id="download" class="secondary" type="button">Download JSON</button>
         </div>
       </div>
+      <details id="preview" class="preview">
+        <summary>Preview with a local video</summary>
+        <p>Choose the video that matches your subtitles, then select a time in the findings to jump there. The video stays on your device.</p>
+        <div class="buttons">
+          <button id="video-choose" type="button" class="secondary">Choose video</button>
+          <button id="video-remove" type="button" class="secondary" hidden>Remove video</button>
+          <input id="video-file" type="file" accept=".mp4,.webm,video/*" aria-label="Choose a local video file" hidden>
+        </div>
+        <p id="video-status" class="status" role="status"></p>
+        <video id="review-video" aria-label="Local video preview" controls preload="metadata" playsinline tabindex="0" hidden></video>
+      </details>
       <div class="filterbar">
         <label>Track<select id="track"></select></label>
         <label>Finding<select id="kind"></select></label>
@@ -98,7 +109,7 @@
       <a href="guides/subtitle-overlap/">Check for overlapping subtitles</a>
       <a href="guides/webvtt-hour-timestamps/">Fix one-digit WebVTT hours</a>
       <a href="zh/guides/subtitle-overlap/" lang="zh-CN">中文教程</a>
-      <a id="offline-download" href="https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.8.0/caption-pace-offline.en.html">Download offline checker ↗</a>
+      <a id="offline-download" href="https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.9.0/caption-pace-offline.en.html">Download offline checker ↗</a>
       <a href="https://github.com/jsksjosk199-lang/caption-pace#automation">Use in CI ↗</a>
       <a href="https://github.com/jsksjosk199-lang/caption-pace/issues/new?template=caption-check.yml">Report a problem with the checker ↗</a>
     </footer>

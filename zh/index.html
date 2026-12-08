@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="在浏览器里检查 SRT 和 WebVTT 字幕的读速、重叠、间隙和行长。字幕留在你的设备，可以下载中文离线审阅报告。">
   <meta name="theme-color" content="#0e1524">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Caption Pace · SRT 和 WebVTT 字幕检查器</title>
   <link rel="canonical" href="https://jsksjosk199-lang.github.io/caption-pace/zh/">
   <link rel="alternate" hreflang="en" href="https://jsksjosk199-lang.github.io/caption-pace/">
@@ -81,6 +81,17 @@
           <button id="download" class="secondary" type="button">下载 JSON</button>
         </div>
       </div>
+      <details id="preview" class="preview">
+        <summary>用本地视频复核</summary>
+        <p>选择与字幕对应的视频，再点检查结果中的时间码跳到对应位置。视频留在你的设备。</p>
+        <div class="buttons">
+          <button id="video-choose" type="button" class="secondary">选择视频</button>
+          <button id="video-remove" type="button" class="secondary" hidden>移除视频</button>
+          <input id="video-file" type="file" accept=".mp4,.webm,video/*" aria-label="选择本地视频文件" hidden>
+        </div>
+        <p id="video-status" class="status" role="status"></p>
+        <video id="review-video" aria-label="本地视频预览" controls preload="metadata" playsinline tabindex="0" hidden></video>
+      </details>
       <div class="filterbar">
         <label>字幕文件<select id="track"></select></label>
         <label>问题类型<select id="kind"></select></label>
@@ -97,7 +108,7 @@
     <footer>读速提示供人工复查，同屏对白有时需要保留重叠。下载的 HTML 和 JSON 都包含字幕文字。
       <a href="guides/subtitle-overlap/">字幕重叠检查教程</a>
       <a href="guides/webvtt-hour-timestamps/">修正 WebVTT 小时时间码</a>
-      <a id="offline-download" href="https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.8.0/caption-pace-offline.zh-CN.html">下载离线检查器 ↗</a>
+      <a id="offline-download" href="https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.9.0/caption-pace-offline.zh-CN.html">下载离线检查器 ↗</a>
       <a href="https://github.com/jsksjosk199-lang/caption-pace/blob/main/README.zh-CN.md">命令行与自动化 ↗</a>
       <a href="https://github.com/jsksjosk199-lang/caption-pace/issues/new?template=caption-check.yml">报告检查器故障 ↗</a>
     </footer>
