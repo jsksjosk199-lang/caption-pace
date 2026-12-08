@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix one-digit hours in WebVTT timestamps | Caption Pace</title>
+<meta name="description" content="Compare WebVTT files before and after padding the hour. Reproduce the same caption overlap in both files.">
+<link rel="canonical" href="https://jsksjosk199-lang.github.io/caption-pace/guides/webvtt-hour-timestamps/">
+<link rel="alternate" hreflang="en" href="https://jsksjosk199-lang.github.io/caption-pace/guides/webvtt-hour-timestamps/">
+<link rel="alternate" hreflang="zh-CN" href="https://jsksjosk199-lang.github.io/caption-pace/zh/guides/webvtt-hour-timestamps/">
+<link rel="alternate" hreflang="x-default" href="https://jsksjosk199-lang.github.io/caption-pace/guides/webvtt-hour-timestamps/">
+<link rel="stylesheet" href="https://jsksjosk199-lang.github.io/caption-pace/guide.css">
+<meta property="og:title" content="Fix one-digit hours in WebVTT timestamps">
+<meta property="og:description" content="Compare WebVTT files before and after padding the hour. Reproduce the same caption overlap in both files.">
+<meta property="og:url" content="https://jsksjosk199-lang.github.io/caption-pace/guides/webvtt-hour-timestamps/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Fix one-digit hours in WebVTT timestamps", "description": "Compare WebVTT files before and after padding the hour. Reproduce the same caption overlap in both files.", "inLanguage": "en", "url": "https://jsksjosk199-lang.github.io/caption-pace/guides/webvtt-hour-timestamps/", "mainEntityOfPage": "https://jsksjosk199-lang.github.io/caption-pace/guides/webvtt-hour-timestamps/", "isAccessibleForFree": true, "publisher": {"@type": "Organization", "name": "Caption Pace", "url": "https://jsksjosk199-lang.github.io/caption-pace/"}}</script>
+</head>
+<body>
+<header><nav aria-label="Caption Pace"><a href="https://jsksjosk199-lang.github.io/caption-pace/">Caption Pace</a><a href="https://jsksjosk199-lang.github.io/caption-pace/zh/guides/webvtt-hour-timestamps/"
+hreflang="zh-CN">简体中文</a></nav></header>
+<main><article>
+<h1>Fix one-digit hours in WebVTT timestamps</h1>
+
+<p>A long WebVTT file can reach the one-hour mark with timestamps such as <code>1:00:01.000</code>. A player may accept it. The <a href="https://www.w3.org/TR/webvtt1/#webvtt-timestamp">WebVTT timestamp syntax</a> calls for at least two hour digits when hours appear, and the <a href="https://www.w3.org/TR/webvtt1/#collect-a-webvtt-timestamp">playback parsing algorithm</a> can recover the time.</p>
+<h2>Compare the same two cues</h2>
+<ol>
+<li><a href="https://jsksjosk199-lang.github.io/caption-pace/?example=hour-width">Check the one-digit version</a>. The two timed cues produce two timestamp warnings and a 500 ms overlap.</li>
+<li><a href="https://jsksjosk199-lang.github.io/caption-pace/?example=hour-width-padded">Check the padded version</a>. The timestamp warnings clear. The same 500 ms overlap remains because padding preserves the time.</li>
+</ol>
+<p>Download the <a href="https://jsksjosk199-lang.github.io/caption-pace/examples/webvtt-one-digit-hour.vtt" download>one-digit file</a> and the <a href="https://jsksjosk199-lang.github.io/caption-pace/examples/webvtt-padded-hour.vtt" download>padded file</a> to compare in an editor or use in tests. The dialogue is synthetic.</p>
+<h2>Review the overlap against the video</h2>
+<p>Fix the hour formatting on export. Then <a href="https://jsksjosk199-lang.github.io/caption-pace/guides/subtitle-overlap/">review the overlap</a> around <code>01:00:01.000</code>. Play the video around that point to check which lines should appear together. For auto-generated captions, <a href="https://www.w3.org/WAI/media/av/captions/#automatic-captions-are-not-sufficient">review the text and timing against the audio</a> before publishing.</p>
+
+<p><a class="primary" href="https://jsksjosk199-lang.github.io/caption-pace/">Open the checker</a> <a class="source" href="https://github.com/jsksjosk199-lang/caption-pace">GitHub</a></p>
+</article></main>
+</body></html>

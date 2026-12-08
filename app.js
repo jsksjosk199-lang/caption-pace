@@ -56,9 +56,13 @@ const findingMessage = locale === "zh-CN" ? chineseMessage : (finding) => findin
 const guideStatus = locale === "zh-CN" ? {
   overlap: "已加载指南中有时间重叠的示例。",
   fixed: "已加载指南中修正后的示例。",
+  "hour-width": "已加载 WebVTT 小时只写一位的示例。",
+  "hour-width-padded": "已加载 WebVTT 小时已补零的示例。",
 } : {
   overlap: "Showing the overlapping subtitle examples from the guide.",
   fixed: "Showing the corrected subtitle examples from the guide.",
+  "hour-width": "Showing the WebVTT example with one-digit hours.",
+  "hour-width-padded": "Showing the WebVTT example with padded hours.",
 };
 
 const byId = (id) => document.getElementById(id);

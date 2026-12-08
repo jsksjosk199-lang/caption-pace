@@ -6,4 +6,6 @@
 - [中文版字幕检查器](https://jsksjosk199-lang.github.io/caption-pace/zh/)
 - [Find subtitle overlaps](https://jsksjosk199-lang.github.io/caption-pace/guides/subtitle-overlap/)
 - [字幕时间重叠教程](https://jsksjosk199-lang.github.io/caption-pace/zh/guides/subtitle-overlap/)
+- [Fix one-digit WebVTT hours](https://jsksjosk199-lang.github.io/caption-pace/guides/webvtt-hour-timestamps/)
+- [WebVTT 小时时间码教程](https://jsksjosk199-lang.github.io/caption-pace/zh/guides/webvtt-hour-timestamps/)
 - [Source, license and usage](https://github.com/jsksjosk199-lang/caption-pace)
