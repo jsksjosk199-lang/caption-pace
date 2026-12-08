@@ -1,5 +1,6 @@
 import { DEFAULTS, audit } from "./caption-engine.js";
-import { SAMPLE_TRACKS, guideExample } from "./samples.js";
+import { GUIDE_EXAMPLES, SAMPLE_TRACKS, guideExample } from "./samples.js";
+import { DEMO_VIDEO_BASE64 } from "./demo-video.js";
 import { displayTime, htmlReport } from "./report.js";
 import { findingLabels as chineseLabels, findingMessage as chineseMessage, ui as chineseUI } from "./zh.js";
 
@@ -51,6 +52,7 @@ const englishUI = {
   previousResults: (error) => `${error} The results below are from the previous files.`,
   videoLoading: "Loading the local video…",
   videoReady: "Video ready. Choose a time in the findings to jump to that point.",
+  demoVideoLoaded: "The example includes two subtitle tracks and a five-second video.",
   videoError: "This video could not be played. Try an MP4 or WebM that your browser can open.",
   videoRemoved: "Local video removed.",
   videoOutOfRange: (time) => `${time} is outside this video's duration.`,
@@ -81,7 +83,7 @@ const byId = (id) => document.getElementById(id);
 const elements = Object.fromEntries([
   "files", "sample", "choose", "drop-zone", "limits", "status", "results", "summary-count", "download",
   "download-html", "track", "kind", "query", "row-count", "findings", "pages", "prev", "next", "page-indicator", "profile", "clear",
-  "srt-encoding", "preview", "video-file", "video-choose", "video-remove", "review-video", "video-status",
+  "srt-encoding", "preview", "video-demo", "video-file", "video-choose", "video-remove", "review-video", "video-status",
 ].map((name) => [name, byId(name)]));
 const video = elements["review-video"];
 
@@ -91,6 +93,7 @@ let effectiveLimits = {...DEFAULTS};
 let page = 0;
 let generation = 0;
 let videoUrl = "";
+let videoIsSample = false;
 
 function videoReady() {
   return videoUrl !== "" && video.currentSrc === videoUrl && video.readyState >= 1 && Number.isFinite(video.duration);
@@ -106,6 +109,26 @@ function removeVideo() {
   }
   video.hidden = true;
   elements["video-remove"].hidden = true;
+  videoIsSample = false;
+}
+
+function loadVideo(file, sample = false) {
+  removeVideo();
+  videoUrl = URL.createObjectURL(file);
+  videoIsSample = sample;
+  video.src = videoUrl;
+  video.hidden = false;
+  elements["video-remove"].hidden = false;
+  elements["video-status"].textContent = ui.videoLoading;
+  render();
+}
+
+function resetDemoVideo() {
+  if (!videoIsSample) return;
+  removeVideo();
+  elements.preview.open = false;
+  elements["video-status"].textContent = "";
+  render();
 }
 
 function seekVideo(start) {
@@ -245,10 +268,20 @@ function showSample(tracks, message) {
   ++generation;
   try {
     check(tracks);
+    resetDemoVideo();
     status(message);
+    return true;
   } catch (error) {
     status(error.message, true);
+    return false;
   }
+}
+
+function showVideoDemo() {
+  if (!showSample(GUIDE_EXAMPLES.overlap, ui.demoVideoLoaded)) return;
+  const bytes = Uint8Array.from(atob(DEMO_VIDEO_BASE64), (character) => character.charCodeAt(0));
+  elements.preview.open = true;
+  loadVideo(new Blob([bytes], {type: "video/mp4"}), true);
 }
 
 function decodeSubtitle(name, bytes, fallback) {
@@ -308,6 +341,7 @@ async function fromFiles(fileList) {
     }
     if (generation !== thisGeneration) return;
     check(subtitles);
+    resetDemoVideo();
     status(ui.local);
   } catch (error) {
     if (generation === thisGeneration) {
@@ -357,13 +391,7 @@ elements["video-file"].addEventListener("change", () => {
   const [file] = elements["video-file"].files;
   elements["video-file"].value = "";
   if (!file) return;
-  removeVideo();
-  elements["video-status"].textContent = ui.videoLoading;
-  videoUrl = URL.createObjectURL(file);
-  video.src = videoUrl;
-  video.hidden = false;
-  elements["video-remove"].hidden = false;
-  render();
+  loadVideo(file);
 });
 elements["video-remove"].addEventListener("click", () => {
   removeVideo();
@@ -383,6 +411,7 @@ video.addEventListener("error", () => {
   render();
 });
 elements.sample.addEventListener("click", () => showSample(SAMPLE_TRACKS, ui.sample));
+elements["video-demo"].addEventListener("click", showVideoDemo);
 elements.choose.addEventListener("click", () => elements.files.click());
 elements.clear.addEventListener("click", clear);
 elements.files.addEventListener("change", () => {
@@ -422,4 +451,8 @@ elements.download.addEventListener("click", () => download("json"));
 elements["download-html"].addEventListener("click", () => download("html"));
 
 const example = guideExample(window.location.search);
-if (example) showSample(example.tracks, guideStatus[example.kind]);
+if (new URLSearchParams(window.location.search).get("example") === "video") {
+  showVideoDemo();
+} else if (example) {
+  showSample(example.tracks, guideStatus[example.kind]);
+}
