@@ -20,11 +20,11 @@ Use it on editor exports, translated tracks, or caption files in a pull request.
 
 ## Review a finding against video
 
-Check a subtitle file, then open **Local video preview** under **Review** and choose the matching video. Select a finding’s timecode to jump to that point and start playback when you’re ready. Choose an MP4 or WebM your browser can play. The video stays in the tab and is excluded from HTML and JSON reports.
+[Try the video example](https://jsksjosk199-lang.github.io/caption-pace/?example=video) and select **00:00:01.760** to see the overlap. To review your own subtitles, check the files, then open **Local video preview** and choose the matching MP4 or WebM. The video stays in the tab and is excluded from HTML and JSON reports.
 
 ## Offline checker
 
-Download the [English HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.9.0/caption-pace-offline.en.html), [Simplified Chinese HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.9.0/caption-pace-offline.zh-CN.html), or [both languages in a ZIP](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.9.0/caption-pace-offline.zip). Open the HTML in your browser to check and export captions even when the first launch is offline. The ZIP includes both files. Extract it before opening them.
+Download the [English HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.9.1/caption-pace-offline.en.html), [Simplified Chinese HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.9.1/caption-pace-offline.zh-CN.html), or [both languages in a ZIP](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.9.1/caption-pace-offline.zip). Open the HTML in your browser to check and export captions even when the first launch is offline. The ZIP includes both files. Extract it before opening them.
 
 To build the two pages from source, run `python site/build-offline.py --output dist` from the repository root.
 
@@ -33,7 +33,7 @@ To build the two pages from source, run `python site/build-offline.py --output d
 Run Caption Pace on a local subtitle file with `uvx`. The first run fetches the pinned wheel from GitHub. [Install uv to get `uvx`](https://docs.astral.sh/uv/getting-started/installation/)
 
 ~~~sh
-uvx --no-index --from https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.9.0/caption_pace-0.9.0-py3-none-any.whl caption-pace episode.srt --format html -o review.html
+uvx --no-index --from https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.9.1/caption_pace-0.9.1-py3-none-any.whl caption-pace episode.srt --format html -o review.html
 ~~~
 
 Replace `episode.srt` with your file path and open `review.html` in a browser. Exit code `1` means the report was written with findings.

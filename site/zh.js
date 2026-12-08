@@ -73,6 +73,7 @@ export const ui = {
   previousResults: (error) => `${error} 下方仍显示上一次检查的结果。`,
   videoLoading: "正在读取本地视频…",
   videoReady: "视频已就绪。点击检查结果里的时间码即可跳转。",
+  demoVideoLoaded: "已加载两份字幕和一段 5 秒演示视频。",
   videoError: "无法播放这个视频。请换用当前浏览器能打开的 MP4 或 WebM。",
   videoRemoved: "已移除本地视频。",
   videoOutOfRange: (time) => `${time} 超出本地视频时长。`,
