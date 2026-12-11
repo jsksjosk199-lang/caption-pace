@@ -12,6 +12,8 @@
 
 **[打开中文版字幕检查器](https://jsksjosk199-lang.github.io/caption-pace/zh/)**。选择你自己的字幕，或点 **试用示例** 看英文 SRT 和中文 WebVTT。字幕在当前浏览器标签页里读取，网页不会上传文件。结果可按字幕文件、问题类型和内容筛选，并下载 JSON 或独立的中文 HTML 报告。两种报告都包含原始字幕文字。
 
+[查看实测案例：中文预设与自定义 CPS 阈值](examples/localized-subtitle-qa/README.md)，含时间轴不变的前后对照和两份独立 HTML 报告。
+
 **字幕交付与本地化团队：** 可按简体中文或英文预设复查读速、重叠和时间结构，再把独立 HTML 审阅报告交给编辑。预设只是可调整的复查起点，不是正式交付合规认证。如果需要批量检查、团队专用阈值或交付流程接入，欢迎[提交小范围合作需求](https://github.com/jsksjosk199-lang/jsksjosk199-lang/issues/new?template=collaboration.yml)；只需说明非敏感场景和预期结果，勿在公开 Issue 上传未发布字幕或客户素材。开源工具仍可免费使用。
 
 ## 对照视频复查字幕

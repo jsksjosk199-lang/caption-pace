@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+  <title>Caption Pace · Subtitle review</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; background:#f6f5ee; color:#202b25; }
+    * { box-sizing:border-box; }
+    body { margin:0 auto; max-width:72rem; padding:2rem clamp(1rem,4vw,4rem) 4rem; }
+    h1 { margin:0; font:500 clamp(2.5rem,8vw,5rem)/1 Georgia,serif; letter-spacing:-.055em; }
+    h2 { margin:0; font-size:1.35rem; overflow-wrap:anywhere; }
+    h3 { margin:1.25rem 0 .5rem; font-size:.9rem; }
+    p { margin:.4rem 0; color:#526158; }
+    .page-intro { padding:1rem 0 1.5rem; border-bottom:2px solid #324b3d; }
+    .track { margin-top:2rem; }
+    .track header { display:flex; align-items:baseline; flex-wrap:wrap; gap:.4rem 1.25rem; }
+    .timeline { display:grid; grid-template-columns:repeat(auto-fit,minmax(6rem,1fr)); gap:.45rem; margin:.5rem 0 1rem; }
+    button,input,select { font:inherit; border:1px solid #8d9b90; border-radius:.35rem; padding:.45rem .65rem; background:#fffdfa; color:#202b25; }
+    button { cursor:pointer; }
+    button:hover { border-color:#263e30; background:#eef3e6; }
+    button[aria-pressed="true"] { background:#263e30; color:white; }
+    .timeline button { display:flex; align-items:baseline; justify-content:space-between; gap:.45rem; font:.77rem ui-monospace,monospace; }
+    .timeline strong { font-size:1rem; }
+    .filters { display:flex; align-items:flex-end; flex-wrap:wrap; gap:.65rem; margin:1rem 0; }
+    [hidden] { display:none !important; }
+    label { display:grid; gap:.3rem; font-size:.85rem; }
+    output { align-self:center; font-size:.85rem; }
+    .cue-list { list-style:none; margin:0; padding:0; border-top:1px solid #adb4a6; }
+    .cue { display:grid; grid-template-columns:10rem 1fr 5.5rem; align-items:start; gap:1rem; padding:.9rem .25rem; border-bottom:1px solid #d1d7c8; }
+    .timing { display:grid; gap:.15rem; font-size:.79rem; overflow-wrap:anywhere; }
+    .timing strong { font:600 .92rem ui-monospace,monospace; }
+    .timing span,.pace span { color:#526158; }
+    .pace { text-align:right; font:600 .86rem ui-monospace,monospace; }
+    .pace span { font-size:.72rem; }
+    .cue-copy { white-space:pre-wrap; overflow-wrap:anywhere; }
+    ul { display:grid; gap:.35rem; list-style:none; padding:0; margin:.65rem 0 0; font-size:.85rem; }
+    .tag { border-radius:.25rem; background:#e9d9be; color:#493514; padding:.07rem .27rem; font:.8em ui-monospace,monospace; }
+    .parse-issue { border-left:3px solid #a36d28; padding:.45rem .75rem; margin:.5rem 0; }
+    @media (max-width:620px) {
+      .cue { grid-template-columns:1fr 5.5rem; gap:.5rem; }
+      .timing { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:.4rem; }
+      .filters input { max-width:75vw; }
+    }
+    @media print {
+      body { padding:0; }
+      .filters,.timeline,.timeline + h3, .track > h3 { display:none; }
+      .cue { break-inside:avoid; }
+      .cue[hidden] { display:grid !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-intro">
+    <h1>Caption Pace</h1>
+    <p>Subtitle review</p>
+    <p>15 CPS maximum · 650 ms minimum duration · 80 ms minimum nonzero gap · 42 characters per line</p>
+  </header>
+  <main><section class="track" data-track><header><h2>examples/localized-subtitle-qa/fr-draft.srt</h2><p>2 cues · 1 findings</p></header><h3>Findings by cue start time</h3><div class="timeline" aria-label="Filter by cue start time"><button type="button" data-first="0" data-last="1000" aria-pressed="false"><span>00:00:00</span><strong>1</strong></button><button type="button" data-first="2000" data-last="3000" aria-pressed="false"><span>00:00:02</span><strong>0</strong></button></div><div class="filters" hidden><label>Search cue text<input data-search type="search"></label><label>Finding<select data-kind><option value="">All cues</option><option value="*">Any finding</option><option>fast-reading</option></select></label><button type="button" data-reset>Clear filters</button><output data-results aria-live="polite"></output></div><ol class="cue-list"><li class="cue" data-cue data-start="0" data-codes="fast-reading"><div class="timing"><strong>00:00:00.000</strong><span>to 00:00:01.800</span><span>Cue 1 · line 2</span></div><div><div class="cue-copy" dir="auto">Je vérifie le fichier avant l&#x27;envoi.</div><ul><li><span class="tag">fast-reading</span> 17.22 chars/s. Add 267 ms or shorten the text.</li></ul></div><div class="pace">17.22 <span>CPS</span></div></li><li class="cue" data-cue data-start="2000" data-codes=""><div class="timing"><strong>00:00:02.000</strong><span>to 00:00:04.000</span><span>Cue 2 · line 6</span></div><div><div class="cue-copy" dir="auto">Tout est prêt.</div></div><div class="pace">6.00 <span>CPS</span></div></li></ol></section><section class="track" data-track><header><h2>examples/localized-subtitle-qa/fr-reviewed.srt</h2><p>2 cues · 0 findings</p></header><h3>Findings by cue start time</h3><div class="timeline" aria-label="Filter by cue start time"><button type="button" data-first="0" data-last="1000" aria-pressed="false"><span>00:00:00</span><strong>0</strong></button><button type="button" data-first="2000" data-last="3000" aria-pressed="false"><span>00:00:02</span><strong>0</strong></button></div><div class="filters" hidden><label>Search cue text<input data-search type="search"></label><label>Finding<select data-kind><option value="">All cues</option><option value="*">Any finding</option></select></label><button type="button" data-reset>Clear filters</button><output data-results aria-live="polite"></output></div><ol class="cue-list"><li class="cue" data-cue data-start="0" data-codes=""><div class="timing"><strong>00:00:00.000</strong><span>to 00:00:01.800</span><span>Cue 1 · line 2</span></div><div><div class="cue-copy" dir="auto">Je vérifie avant l&#x27;envoi.</div></div><div class="pace">12.22 <span>CPS</span></div></li><li class="cue" data-cue data-start="2000" data-codes=""><div class="timing"><strong>00:00:02.000</strong><span>to 00:00:04.000</span><span>Cue 2 · line 6</span></div><div><div class="cue-copy" dir="auto">Tout est prêt.</div></div><div class="pace">6.00 <span>CPS</span></div></li></ol></section></main>
+  <script>
+    for (const track of document.querySelectorAll("[data-track]")) {
+      const filters = track.querySelector(".filters");
+      if (!filters) continue;
+      filters.hidden = false;
+      const find = track.querySelector("[data-search]");
+      const kind = track.querySelector("[data-kind]");
+      const results = track.querySelector("[data-results]");
+      const rows = Array.from(track.querySelectorAll("[data-cue]"));
+      const bands = Array.from(track.querySelectorAll("[data-first]"));
+      let band = null;
+      function apply() {
+        const search = find.value.trim().toLocaleLowerCase();
+        let visible = 0;
+        for (const row of rows) {
+          const codes = row.dataset.codes;
+          const cueTime = Number(row.dataset.start);
+          const wantedKind = !kind.value || (kind.value === "*" ? Boolean(codes) : codes.split(" ").includes(kind.value));
+          const wantedTime = !band || (cueTime >= Number(band.dataset.first) && cueTime < Number(band.dataset.last));
+          const cueText = row.querySelector(".cue-copy").textContent.toLocaleLowerCase();
+          row.hidden = !wantedKind || !wantedTime || !cueText.includes(search);
+          if (!row.hidden) visible += 1;
+        }
+        for (const button of bands) button.setAttribute("aria-pressed", String(button === band));
+        results.textContent = "Showing " + visible + " of " + rows.length + " cues";
+      }
+      for (const button of bands) button.addEventListener("click", () => {
+        band = band === button ? null : button;
+        apply();
+      });
+      find.addEventListener("input", apply);
+      kind.addEventListener("change", apply);
+      track.querySelector("[data-reset]").addEventListener("click", () => {
+        find.value = "";
+        kind.value = "";
+        band = null;
+        apply();
+      });
+      apply();
+    }
+  </script>
+</body>
+</html>

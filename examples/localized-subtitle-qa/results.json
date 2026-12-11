@@ -1,0 +1,161 @@
+{
+  "source_commit": "8404520422d5ef232a4efee50c6fb32f52fbaeca",
+  "python": "3.12.16",
+  "inputs": "synthetic; no external project code or private subtitle material",
+  "cases": [
+    {
+      "name": "zh-general",
+      "file": "zh-draft.srt",
+      "options": [
+        "--profile",
+        "general"
+      ],
+      "exit_code": 0,
+      "limits": {
+        "max_cps": 18,
+        "min_duration_ms": 650,
+        "min_gap_ms": 80,
+        "max_line_chars": 42
+      },
+      "first_cue": {
+        "characters": 20,
+        "duration_ms": 1200,
+        "cps": 16.667
+      },
+      "finding_counts": {},
+      "findings": []
+    },
+    {
+      "name": "zh-cn-draft",
+      "file": "zh-draft.srt",
+      "options": [
+        "--profile",
+        "zh-hans"
+      ],
+      "exit_code": 1,
+      "limits": {
+        "max_cps": 9,
+        "min_duration_ms": 650,
+        "min_gap_ms": 80,
+        "max_line_chars": 16
+      },
+      "first_cue": {
+        "characters": 20,
+        "duration_ms": 1200,
+        "cps": 16.667
+      },
+      "finding_counts": {
+        "fast-reading": 1,
+        "long-line": 1
+      },
+      "findings": [
+        {
+          "code": "fast-reading",
+          "cue": 1,
+          "line": 2
+        },
+        {
+          "code": "long-line",
+          "cue": 1,
+          "line": 2
+        }
+      ]
+    },
+    {
+      "name": "zh-cn-reviewed",
+      "file": "zh-reviewed.srt",
+      "options": [
+        "--profile",
+        "zh-hans"
+      ],
+      "exit_code": 0,
+      "limits": {
+        "max_cps": 9,
+        "min_duration_ms": 650,
+        "min_gap_ms": 80,
+        "max_line_chars": 16
+      },
+      "first_cue": {
+        "characters": 10,
+        "duration_ms": 1200,
+        "cps": 8.333
+      },
+      "finding_counts": {},
+      "findings": []
+    },
+    {
+      "name": "fr-general",
+      "file": "fr-draft.srt",
+      "options": [
+        "--profile",
+        "general"
+      ],
+      "exit_code": 0,
+      "limits": {
+        "max_cps": 18,
+        "min_duration_ms": 650,
+        "min_gap_ms": 80,
+        "max_line_chars": 42
+      },
+      "first_cue": {
+        "characters": 31,
+        "duration_ms": 1800,
+        "cps": 17.222
+      },
+      "finding_counts": {},
+      "findings": []
+    },
+    {
+      "name": "fr-15-draft",
+      "file": "fr-draft.srt",
+      "options": [
+        "--max-cps",
+        "15"
+      ],
+      "exit_code": 1,
+      "limits": {
+        "max_cps": 15.0,
+        "min_duration_ms": 650,
+        "min_gap_ms": 80,
+        "max_line_chars": 42
+      },
+      "first_cue": {
+        "characters": 31,
+        "duration_ms": 1800,
+        "cps": 17.222
+      },
+      "finding_counts": {
+        "fast-reading": 1
+      },
+      "findings": [
+        {
+          "code": "fast-reading",
+          "cue": 1,
+          "line": 2
+        }
+      ]
+    },
+    {
+      "name": "fr-15-reviewed",
+      "file": "fr-reviewed.srt",
+      "options": [
+        "--max-cps",
+        "15"
+      ],
+      "exit_code": 0,
+      "limits": {
+        "max_cps": 15.0,
+        "min_duration_ms": 650,
+        "min_gap_ms": 80,
+        "max_line_chars": 42
+      },
+      "first_cue": {
+        "characters": 22,
+        "duration_ms": 1800,
+        "cps": 12.222
+      },
+      "finding_counts": {},
+      "findings": []
+    }
+  ]
+}
