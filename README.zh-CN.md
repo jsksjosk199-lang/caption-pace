@@ -12,6 +12,8 @@
 
 **[打开中文版字幕检查器](https://jsksjosk199-lang.github.io/caption-pace/zh/)**。选择你自己的字幕，或点 **试用示例** 看英文 SRT 和中文 WebVTT。字幕在当前浏览器标签页里读取，网页不会上传文件。结果可按字幕文件、问题类型和内容筛选，并下载 JSON 或独立的中文 HTML 报告。两种报告都包含原始字幕文字。
 
+**字幕交付与本地化团队：** 可按简体中文或英文预设复查读速、重叠和时间结构，再把独立 HTML 审阅报告交给编辑。预设只是可调整的复查起点，不是正式交付合规认证。如果需要批量检查、团队专用阈值或交付流程接入，欢迎[提交小范围合作需求](https://github.com/jsksjosk199-lang/jsksjosk199-lang/issues/new?template=collaboration.yml)；只需说明非敏感场景和预期结果，勿在公开 Issue 上传未发布字幕或客户素材。开源工具仍可免费使用。
+
 ## 对照视频复查字幕
 
 [打开视频示例](https://jsksjosk199-lang.github.io/caption-pace/zh/?example=video)，点 **00:00:01.760** 就能定位到两条字幕重叠的位置。检查自己的字幕时，在结果区展开**本地视频预览**，选择对应的 MP4 或 WebM。视频留在当前标签页，HTML 和 JSON 报告不会包含视频。
@@ -42,7 +44,7 @@ python -m caption_pace examples/field-notes.vtt --profile zh-hans --format html 
 
 用浏览器打开生成的 `review.html`。如果需要在 CI 里自动检查，改用 `--format json`。
 
-如果用 Agent Video Toolkit 导出字幕，可以按[两条自编字幕的示例](docs/workflows/digital-samba-agent-video-toolkit.md)走一遍检查与报告导出。
+项目已被 [Agent Video Toolkit 的社区扩展列表](https://github.com/digitalsamba/agent-video-toolkit#community-add-ons)收录（[PR #301](https://github.com/digitalsamba/agent-video-toolkit/pull/301)）；收录不代表上游审核或背书。如果用 Agent Video Toolkit 导出字幕，可以按[两条自编字幕的示例](docs/workflows/digital-samba-agent-video-toolkit.md)走一遍检查与报告导出。
 
 使用 Whisper 的 SRT 或 WebVTT 导出文件时，可以按[Whisper 字幕审阅教程](docs/workflows/whisper.md)检查读速与重叠，并生成一份 HTML 报告。
 

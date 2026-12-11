@@ -16,7 +16,9 @@ Send a subtitle readability review as one HTML file. Caption Pace audits SRT and
 
 Use it on editor exports, translated tracks, or caption files in a pull request. The same checks produce JSON and a CI exit status.
 
-[Review SRT and WebVTT after an Agent Video Toolkit export](docs/workflows/digital-samba-agent-video-toolkit.md) using a two-cue synthetic example.
+**For editing and localization teams:** use the Simplified Chinese or English review profile, then send a standalone HTML review with the flagged cues and timing. The profiles are configurable starting points, not formal delivery certification. If you need repeatable subtitle QA, team-specific thresholds or batch integration, [describe a small workflow pilot](https://github.com/jsksjosk199-lang/jsksjosk199-lang/issues/new?template=collaboration.yml) using a public or synthetic example. The checker remains open source; keep unpublished subtitle text and client material out of public issues.
+
+Listed in [Agent Video Toolkit's community add-ons](https://github.com/digitalsamba/agent-video-toolkit#community-add-ons) ([listing PR #301](https://github.com/digitalsamba/agent-video-toolkit/pull/301)); the listing is not an upstream review or endorsement. [Review SRT and WebVTT after an Agent Video Toolkit export](docs/workflows/digital-samba-agent-video-toolkit.md) using a two-cue synthetic example.
 
 [Review Whisper exports](docs/workflows/whisper.md) with its existing SRT and WebVTT writers, a saved synthetic result, and one HTML report.
 
