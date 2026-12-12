@@ -33,3 +33,15 @@ node --test tests/cleaner.mjs
 ~~~
 
 Standard output contains only the result. Counts and errors go to standard error. Invalid input or usage returns status 2. A shell can truncate a redirected destination even if the command fails, so always use a new path.
+
+## Open the cleaner offline
+
+Choose the English or Simplified Chinese cleaner HTML from the [project releases](https://github.com/jsksjosk199-lang/caption-pace/releases) and open it in a modern browser. Each file includes the parser, interface, styles and sample. Opening navigation links requires a connection. The demo link always points to the public sample.
+
+To reproduce both files from a checkout, use Python 3.10+.
+
+~~~sh
+python site/build-offline.py --output dist --with-cleaner
+~~~
+
+The cleaned file downloads use new filenames. The two cleaner builds are named `caption-pace-cleaner.en.html` and `caption-pace-cleaner.zh-CN.html`. The existing `caption-pace-offline.*` files are the timing checkers.

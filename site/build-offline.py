@@ -21,7 +21,7 @@ EXPORT = re.compile(rf"^export ((?:const|function) ({IDENTIFIER})\b)")
 INLINE_SCRIPT_MARKUP = re.compile(r"</?script(?=[\s/>])|<!--", re.IGNORECASE)
 
 
-def bundle_script():
+def bundle_script(entry="app.js"):
     # Site modules deliberately use local named imports and named declarations.
     # Reject unsupported syntax instead of emitting a file that silently needs a server.
     modules = {}
@@ -73,7 +73,7 @@ def bundle_script():
         modules[filename] = (namespace, exports)
         return modules[filename]
 
-    visit("app.js")
+    visit(entry)
     return "\n" + "\n\n".join(parts) + "\n"
 
 
@@ -121,9 +121,38 @@ def offline_page(locale, script, style, notice):
     return f"{html.rstrip()}\n<!--\n{notice}\n-->\n"
 
 
+def cleaner_pages(notice):
+    """Inline the same modules as the web edition. Navigation links stay explicit."""
+    script = bundle_script("cleaner-ui.js")
+    style = "\n" + (SITE / "cleaner.css").read_text(encoding="utf-8").rstrip() + "\n"
+    if re.search(r"</style(?=[\s/>])", style, re.IGNORECASE):
+        raise ValueError("Cleaner CSS cannot be embedded safely")
+    policy = (f"default-src 'none'; script-src 'sha256-{csp_hash(script)}'; "
+              f"style-src 'sha256-{csp_hash(style)}'; connect-src 'none'; base-uri 'none'; form-action 'none'")
+    pages = {}
+    for locale, prefix in (("en", ""), ("zh-CN", "zh/")):
+        route = prefix + "youtube-subtitle-cleaner/"
+        html = (SITE / route / "index.html").read_text(encoding="utf-8")
+        html = replace_once(html, r'<meta http-equiv="Content-Security-Policy" content="[^"]*">',
+                            lambda _: f'<meta http-equiv="Content-Security-Policy" content="{policy}">')
+        html = replace_once(html, r'<link rel="stylesheet" href="[^"]*/cleaner\.css">',
+                            lambda _: f"<style>{style}</style>")
+        html = replace_once(html, r'<script type="module" src="[^"]*/cleaner-ui\.js"></script>',
+                            lambda _: f'<script type="module">{script}</script>')
+        # Keep the canonical URL for Copy demo link. Resolve the visible navigation
+        # links against the public site so the file also works on its own.
+        html = re.sub(r'<a([^>]*?)href="(\.\./[^"]*)"',
+                      lambda m: f'<a{m[1]}href="{urljoin(PUBLIC_SITE + route, m[2])}"', html)
+        label = "（离线版）" if locale == "zh-CN" else " (Offline)"
+        html = replace_once(html, r"</title>", lambda _: label + "</title>")
+        pages[f"caption-pace-cleaner.{locale}.html"] = f"{html.rstrip()}\n<!--\n{notice}\n-->\n"
+    return pages
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True, help="folder for the English and Chinese HTML files")
+    parser.add_argument("--with-cleaner", action="store_true", help="also build standalone subtitle cleaners")
     args = parser.parse_args()
     script = bundle_script()
     style = "\n" + (SITE / "styles.css").read_text(encoding="utf-8").rstrip() + "\n"
@@ -132,6 +161,8 @@ def main():
         raise ValueError("Source CSS or license cannot be embedded safely")
     pages = {filename: offline_page(locale, script, style, notice)
              for locale, (_, filename, _) in OUTPUTS.items()}
+    if args.with_cleaner:
+        pages.update(cleaner_pages(notice))
     args.output.mkdir(parents=True, exist_ok=True)
     for filename, page in pages.items():
         (args.output / filename).write_text(page, encoding="utf-8", newline="\n")
