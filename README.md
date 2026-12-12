@@ -10,6 +10,8 @@
 
 If a line keeps coming back at the top of the next caption, [open the working example](https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/). The [sample](examples/rolling.vtt) has six displayed lines but only three lines of speech. Drop your own UTF-8 file (up to 5 MiB) or paste over the sample, review the crossed-out lines and restore any intentional repeats. Copy the transcript or download TXT, SRT or VTT.
 
+[Download the standalone English cleaner](https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.1.0/caption-pace-cleaner.en.html) · [中文离线版](https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.1.0/caption-pace-cleaner.zh-CN.html) · [Preview release and checksums](https://github.com/jsksjosk199-lang/caption-pace/releases/tag/cleaner-v0.1.0). Open either HTML file directly in your browser.
+
 For scripts, run the same cleanup from a checkout with Node.js 22+ and no npm install.
 
 ~~~sh
