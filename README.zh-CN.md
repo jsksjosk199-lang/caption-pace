@@ -1,6 +1,25 @@
 # Caption Pace
 
-在发布视频前，快速检查 SRT 和 WebVTT 字幕的读速、重叠、短间隙、短显示时间和长行。
+**把重复的自动字幕整理成文稿，发布前再查一遍时间轴和读速。** 在浏览器本地处理 SRT 和 WebVTT，无需注册或上传文件。
+
+[**自动字幕去重**](https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/) · [**字幕时间轴检查**](https://jsksjosk199-lang.github.io/caption-pace/zh/) · [English](README.md)
+
+## 自动字幕转文稿
+
+从 YouTube 导出的字幕，上一句经常又出现在下一条的开头。[打开中文示例](https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/)，看看 6 行滚动字幕如何整理成 3 句话。
+
+拖入一个 UTF-8 编码的 SRT 或 VTT 文件（最大 5 MiB），也可以直接粘贴字幕。逐条核对划线内容，有意重复的台词可以点「恢复」。处理完可复制文稿，或下载 TXT、SRT、VTT。导出会省略逐词时间、样式和位置等信息，请保留原件。
+
+本地脚本可在项目根目录用 Node.js 22 或更新版本运行，无需安装 npm 依赖。
+
+~~~sh
+node tools/clean-captions.mjs examples/rolling.vtt txt
+node tools/clean-captions.mjs examples/rolling.vtt srt > cleaned.srt
+~~~
+
+请把结果写入新文件。脚本默认应用所有匹配，逐条恢复请用网页版。[匹配规则与导出限制（英文）](docs/rolling-captions.md)
+
+## 检查字幕时间和读速
 
 [直接查看 140 毫秒的重叠](https://jsksjosk199-lang.github.io/caption-pace/zh/?example=overlap)，再[对照修正结果](https://jsksjosk199-lang.github.io/caption-pace/zh/?example=fixed)。也可以[下载离线检查器](#离线检查器)。
 

@@ -1,0 +1,41 @@
+<svg width="1280" height="640" viewBox="0 0 1280 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Caption Pace · Before and after removing rolling captions</title>
+  <desc id="desc">Six subtitle lines marked at four timestamps become three lines of dialogue. Repeated lines are crossed out.</desc>
+  <rect width="1280" height="640" fill="#0e1524"/>
+  <g font-family="Inter, sans-serif" fill="#f6f8fd">
+    <rect x="58" y="46" width="48" height="48" rx="13" fill="#cefa83"/>
+    <path d="M69 67v6m9-17v28m9-22v16m9-11v6" stroke="#162510" stroke-width="4.5" stroke-linecap="round"/>
+    <text x="122" y="82" font-size="33" font-weight="700" letter-spacing="-1">Caption Pace</text>
+    <text x="1220" y="80" font-size="23" text-anchor="end" fill="#b6c3d9" font-weight="600">SRT  /  WebVTT  /  TXT</text>
+    <text x="55" y="182" font-size="69" font-weight="700" letter-spacing="-3">Remove repeated subtitle lines.</text>
+    <rect x="58" y="228" width="560" height="354" rx="21" fill="#151f31" stroke="#35435a" stroke-width="2"/>
+    <rect x="662" y="228" width="560" height="354" rx="21" fill="#122727" stroke="#435f4e" stroke-width="2"/>
+    <g font-size="19" font-weight="700" letter-spacing="2">
+      <text x="94" y="278" fill="#b7c5dc">ROLLING CAPTIONS</text>
+      <text x="700" y="278" fill="#cefa83">CLEAN TRANSCRIPT</text>
+    </g>
+    <path d="M94 301H582M700 301H1186" stroke="#415269"/>
+    <g font-size="18" font-family="DejaVu Sans Mono, monospace" fill="#a8b8d0">
+      <text x="94" y="348">0.00</text><text x="94" y="386">2.00</text>
+      <text x="94" y="462">4.00</text><text x="94" y="500">4.01</text>
+    </g>
+    <g font-size="25" letter-spacing="-.5">
+      <text x="171" y="348">Set the camera by the window.</text>
+      <text x="171" y="386" fill="#ffcc99">Set the camera by the window.</text>
+      <text x="171" y="424">Wait for the clouds to part.</text>
+      <text x="171" y="462" fill="#ffcc99">Wait for the clouds to part.</text>
+      <text x="171" y="500" fill="#ffcc99">Wait for the clouds to part.</text>
+      <text x="171" y="538">Now take the shot.</text>
+    </g>
+    <path d="M169 378H527M169 454H484M169 492H484" stroke="#ffcc99" stroke-width="2.5"/>
+    <g font-size="30" letter-spacing="-.5">
+      <text x="700" y="363">Set the camera by the window.</text>
+      <text x="700" y="410">Wait for the clouds to part.</text>
+      <text x="700" y="457">Now take the shot.</text>
+    </g>
+    <g fill="#cefa83">
+      <path d="M701 526l7 7 13-16" fill="none" stroke="#cefa83" stroke-width="3.5" stroke-linecap="round"/>
+      <text x="738" y="534" font-size="23" font-weight="600">3 repeated lines removed</text>
+    </g>
+  </g>
+</svg>

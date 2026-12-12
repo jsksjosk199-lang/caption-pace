@@ -198,3 +198,6 @@ test("Chinese offline reports translate controls and evidence without changing d
   assert.equal(JSON.stringify(report), before);
   assert.equal(htmlReport(report, "en"), htmlReport(report));
 });
+
+// Run the browser cleaner tests in the existing CI entry point.
+import "./cleaner.mjs";

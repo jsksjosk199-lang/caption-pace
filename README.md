@@ -1,6 +1,25 @@
 # Caption Pace
 
-**[Open the browser checker](https://jsksjosk199-lang.github.io/caption-pace/)** · [中文版工具](https://jsksjosk199-lang.github.io/caption-pace/zh/) · [中文说明](README.zh-CN.md)
+**Clean up rolling subtitles and catch timing mistakes before you publish.** Work locally in your browser with SRT or WebVTT. No account or upload.
+
+[**Remove repeated lines**](https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/) · [**Check timing and reading speed**](https://jsksjosk199-lang.github.io/caption-pace/) · [中文工具](https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/) · [中文说明](README.zh-CN.md)
+
+[![Three lines of dialogue repeated across four rolling cues become three clean lines. Open the hands-on example.](site/cleaner-card.png)](https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/)
+
+## Turn YouTube auto-captions into a transcript
+
+If a line keeps coming back at the top of the next caption, [open the working example](https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/). The [sample](examples/rolling.vtt) has six displayed lines but only three lines of speech. Drop your own UTF-8 file (up to 5 MiB) or paste over the sample, review the crossed-out lines and restore any intentional repeats. Copy the transcript or download TXT, SRT or VTT.
+
+For scripts, run the same cleanup from a checkout with Node.js 22+ and no npm install.
+
+~~~sh
+node tools/clean-captions.mjs examples/rolling.vtt txt
+node tools/clean-captions.mjs examples/rolling.vtt srt > cleaned.srt
+~~~
+
+The command writes the result to stdout and counts to stderr. Choose a new output path to preserve the original. Review the result before publishing. [How the line matching works and what exports leave out](docs/rolling-captions.md).
+
+## Check timing and readability
 
 [See a 140 ms overlap](https://jsksjosk199-lang.github.io/caption-pace/?example=overlap) and [check the corrected example](https://jsksjosk199-lang.github.io/caption-pace/?example=fixed) in the browser. [Get the offline checker](#offline-checker) to open it from disk.
 
@@ -10,9 +29,7 @@
 
 [**Check staged captions with pre-commit**](docs/pre-commit.md). Catch timing and readability findings before committing SRT or WebVTT files.
 
-Check SRT and WebVTT for fast reading, overlaps, short gaps, and timing problems. Open your own subtitles or try the sample in a browser. File processing happens in the tab, with no subtitle upload. Filter findings by track, issue or cue text. Download JSON for automation or a self-contained HTML review to send to a colleague. Both exports include cue text.
-
-Send a subtitle readability review as one HTML file. Caption Pace audits SRT and WebVTT tracks locally, then shows the flagged cues, their source lines, and the time ranges where problems cluster. The recipient opens the report in a browser and can search or filter without video, a Python installation, or a web server.
+Check SRT and WebVTT for fast reading, overlaps, short gaps and timing problems. Filter by track, issue or cue text. Send a self-contained, searchable HTML review to a colleague or export JSON for automation. Both exports include cue text. The HTML opens without a video, Python or a server.
 
 Use it on editor exports, translated tracks, or caption files in a pull request. The same checks produce JSON and a CI exit status.
 
@@ -82,7 +99,7 @@ The count excludes spaces, combining marks, format controls, and common inline c
 
 WebVTT uses UTF-8. For SRT, the checker also recognizes UTF-16 with a byte-order mark. For a known GB18030 (including GBK) or Big5 SRT, choose the fallback in the browser before opening the file, or pass `--srt-encoding gb18030` or `--srt-encoding big5` to the CLI. The fallback is used only if the SRT has no UTF byte-order mark and fails UTF-8 decoding. For less common extensions whose decoding differs between Python and browsers, save as UTF-8 in your editor first.
 
-The parser extracts timed text and common markup for review. For interactive reports, source file arguments and cue text are included in the HTML. Use relative input paths if you plan to share a report. Files are capped at 10 MiB each. Subtitle inputs are read only.
+The parser extracts timed text and common markup for review. For interactive reports, source file arguments and cue text are included in the HTML. Use relative input paths if you plan to share a report. Files are capped at 10 MiB each. The checker reads the source files without modifying them. The separate browser cleaner accepts one UTF-8 file up to 5 MiB and exports a new copy.
 
 ## Automation
 

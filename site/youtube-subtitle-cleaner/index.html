@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>YouTube subtitle cleaner · Remove repeated lines from VTT & SRT | Caption Pace</title>
+  <meta name="description" content="Clean rolling YouTube captions in your browser. Review duplicate lines, restore individual edits, then download a TXT transcript, SRT or WebVTT file. No uploads.">
+  <meta name="theme-color" content="#0e1524">
+  <link rel="canonical" href="https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/">
+  <link rel="alternate" hreflang="en" href="https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/">
+  <link rel="alternate" hreflang="zh-CN" href="https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/">
+  <link rel="alternate" hreflang="x-default" href="https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="YouTube subtitle cleaner · Remove repeated lines from VTT & SRT | Caption Pace">
+  <meta property="og:description" content="Clean rolling YouTube captions in your browser. Review duplicate lines, restore individual edits, then download a TXT transcript, SRT or WebVTT file. No uploads.">
+  <meta property="og:url" content="https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/">
+  <meta property="og:image" content="https://jsksjosk199-lang.github.io/caption-pace/cleaner-card.png">
+  <meta property="og:image:alt" content="Caption Pace · Rolling subtitles converted to a three-line transcript">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../cleaner.css">
+  <script type="application/ld+json">
+{
+  "name": "Caption Pace — YouTube subtitle cleaner",
+  "url": "https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "en",
+  "description": "Clean rolling YouTube captions in your browser. Review duplicate lines, restore individual edits, then download a TXT transcript, SRT or WebVTT file. No uploads.",
+  "codeRepository": "https://github.com/jsksjosk199-lang/caption-pace",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "@context": "https://schema.org",
+  "@type": "WebApplication"
+}
+  </script>
+  <script type="module" src="../cleaner-ui.js"></script>
+</head>
+<body>
+  <a class="skip" href="#input">Skip to subtitles</a>
+  <header><nav>
+    <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><rect width="32" height="32" rx="9" fill="#cefa83"/><path d="M7 15v3m6-11v18m6-14v10m6-7v4" stroke="#162510" stroke-width="3" stroke-linecap="round"/></svg>Caption Pace</a>
+    <a href="../">Subtitle checker</a>
+    <a href="../zh/youtube-subtitle-cleaner/" lang="zh-CN">简体中文</a>
+    <a class="github" href="https://github.com/jsksjosk199-lang/caption-pace">GitHub ↗</a>
+  </nav></header>
+  <main>
+    <div class="intro">
+      <div class="kicker">YOUTUBE SUBTITLE CLEANER</div>
+      <h1>Remove repeated subtitle lines.</h1>
+      <p>Drop a VTT or SRT file, or paste over the sample. Review every cut before you export.</p>
+    </div>
+    <noscript>Enable JavaScript for local processing.</noscript>
+    <section id="workspace" aria-label="Subtitle cleaner">
+      <div class="grid">
+        <div class="pane">
+          <div class="row">
+            <label for="input">Original captions</label>
+            <div class="actions">
+              <button id="example" class="minor">Sample</button>
+              <button id="clear" class="minor">Clear</button>
+            </div>
+          </div>
+          <textarea id="input" dir="auto" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="formats" placeholder="Paste SRT or WebVTT here…"></textarea>
+          <div class="row foot">
+            <input id="file" type="file" accept=".srt,.vtt" hidden>
+            <button id="open" class="primary">Open file</button>
+            <span id="formats">UTF-8 · up to 5 MiB</span>
+          </div>
+        </div>
+        <div class="pane result">
+          <div class="row">
+            <label for="output">Clean transcript</label>
+            <span id="count" role="status"></span>
+          </div>
+          <textarea id="output" readonly dir="auto" spellcheck="false" placeholder="Your cleaned transcript will appear here."></textarea>
+          <fieldset id="exports" class="row foot" disabled>
+            <legend class="sr">Copy or download</legend>
+            <button id="copy" class="primary">Copy text</button>
+            <div class="actions">
+              <button id="txt" aria-label="Download TXT">TXT ↓</button>
+              <button id="srt" aria-label="Download SRT">SRT ↓</button>
+              <button id="vtt" aria-label="Download VTT">VTT ↓</button>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+      <div class="subline">
+        <span>Processed on this device · No uploads</span>
+        <span id="total"></span>
+        <button class="minor" id="share">Copy demo link</button>
+      </div>
+      <div id="notice" role="status"></div>
+    </section>
+    <section id="review" hidden>
+      <div class="row">
+        <h2>Review repeated lines</h2>
+        <button id="all">Keep all lines</button>
+      </div>
+      <ul id="changes"></ul>
+      <div class="row" id="pagination" hidden>
+        <button id="prev">Previous</button>
+        <span id="range"></span>
+        <button id="next">Next</button>
+      </div>
+    </section>
+    <section class="guide">
+      <h2>How rolling captions work</h2>
+      <p>YouTube auto-captions can keep an old line on screen while a new one appears underneath. In a plain transcript you read both lines twice. Caption Pace looks for matching whole lines at the boundary between two nearby cues. The sample turns six displayed lines into three lines of dialogue.</p>
+      <details><summary>Will it remove words I said twice?</summary>
+        <p>Two identical single-line cues stay separate. A carried line can still be an intentional repeat, so check the crossed-out lines and restore any you want. Cuts only apply across cue boundaries within 250 ms. Partial sentences and explicit WebVTT voice cues are left separate.</p>
+      </details>
+      <details><summary>What changes in the SRT and WebVTT exports?</summary>
+        <p>TXT is plain dialogue. SRT and VTT use the source cue times, with the end of an unchanged bridge cue carried into the previous cue. Exports use plain text and fresh numbering where applicable. Word timing, positioning, styles and metadata are omitted. Keep your original and check the export against your video.</p>
+      </details>
+      <details><summary>Can I share the result privately?</summary>
+        <p>The demo link always opens the built-in example. Your text stays in this tab until you copy or download it. Share a downloaded file only with people who should see its contents.</p>
+      </details>
+    </section>
+    <footer>
+      <a href="../">Check timing and reading speed →</a>
+      <a href="https://github.com/jsksjosk199-lang/caption-pace">Star Caption Pace on GitHub ↗</a>
+    </footer>
+  </main>
+</body>
+</html>
