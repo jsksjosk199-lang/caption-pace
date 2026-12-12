@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>YouTube 自动字幕去重工具 · SRT、VTT 转纯文本 | Caption Pace</title>
+  <meta name="description" content="在线清理 YouTube 自动字幕中反复出现的上一行。逐条核对并恢复误删内容，复制文稿或导出 TXT、SRT、VTT。无需注册，字幕留在本机。">
+  <meta name="theme-color" content="#0e1524">
+  <link rel="canonical" href="https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/">
+  <link rel="alternate" hreflang="en" href="https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/">
+  <link rel="alternate" hreflang="zh-CN" href="https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/">
+  <link rel="alternate" hreflang="x-default" href="https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="YouTube 自动字幕去重工具 · SRT、VTT 转纯文本 | Caption Pace">
+  <meta property="og:description" content="在线清理 YouTube 自动字幕中反复出现的上一行。逐条核对并恢复误删内容，复制文稿或导出 TXT、SRT、VTT。无需注册，字幕留在本机。">
+  <meta property="og:url" content="https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/">
+  <meta property="og:image" content="https://jsksjosk199-lang.github.io/caption-pace/cleaner-card.png">
+  <meta property="og:image:alt" content="Caption Pace · Rolling subtitles converted to a three-line transcript">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../cleaner.css">
+  <script type="application/ld+json">
+{
+  "name": "Caption Pace 自动字幕去重",
+  "url": "https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "zh-CN",
+  "description": "在线清理 YouTube 自动字幕中反复出现的上一行。逐条核对并恢复误删内容，复制文稿或导出 TXT、SRT、VTT。无需注册，字幕留在本机。",
+  "codeRepository": "https://github.com/jsksjosk199-lang/caption-pace",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "@context": "https://schema.org",
+  "@type": "WebApplication"
+}
+  </script>
+  <script type="module" src="../../cleaner-ui.js"></script>
+</head>
+<body>
+  <a class="skip" href="#input">跳到字幕输入框</a>
+  <header><nav>
+    <a class="brand" href="../"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><rect width="32" height="32" rx="9" fill="#cefa83"/><path d="M7 15v3m6-11v18m6-14v10m6-7v4" stroke="#162510" stroke-width="3" stroke-linecap="round"/></svg>Caption Pace</a>
+    <a href="../">字幕检查器</a>
+    <a href="../../youtube-subtitle-cleaner/" lang="en">English</a>
+    <a class="github" href="https://github.com/jsksjosk199-lang/caption-pace">GitHub ↗</a>
+  </nav></header>
+  <main>
+    <div class="intro">
+      <div class="kicker">YOUTUBE 自动字幕去重</div>
+      <h1>去掉字幕里重复的上一行。</h1>
+      <p>拖入 VTT 或 SRT 文件，或粘贴字幕替换示例。每处删改都可以单独恢复。</p>
+    </div>
+    <noscript>请启用 JavaScript 以便在本机处理字幕。</noscript>
+    <section id="workspace" aria-label="字幕去重">
+      <div class="grid">
+        <div class="pane">
+          <div class="row">
+            <label for="input">原始字幕</label>
+            <div class="actions">
+              <button id="example" class="minor">示例</button>
+              <button id="clear" class="minor">清空</button>
+            </div>
+          </div>
+          <textarea id="input" dir="auto" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="formats" placeholder="在这里粘贴 SRT 或 WebVTT 字幕…"></textarea>
+          <div class="row foot">
+            <input id="file" type="file" accept=".srt,.vtt" hidden>
+            <button id="open" class="primary">打开文件</button>
+            <span id="formats">UTF-8 · 最大 5 MiB</span>
+          </div>
+        </div>
+        <div class="pane result">
+          <div class="row">
+            <label for="output">去重文稿</label>
+            <span id="count" role="status"></span>
+          </div>
+          <textarea id="output" readonly dir="auto" spellcheck="false" placeholder="处理后的文稿将在这里显示。"></textarea>
+          <fieldset id="exports" class="row foot" disabled>
+            <legend class="sr">复制或下载</legend>
+            <button id="copy" class="primary">复制文稿</button>
+            <div class="actions">
+              <button id="txt" aria-label="下载 TXT">TXT ↓</button>
+              <button id="srt" aria-label="下载 SRT">SRT ↓</button>
+              <button id="vtt" aria-label="下载 VTT">VTT ↓</button>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+      <div class="subline">
+        <span>本机处理 · 无需上传</span>
+        <span id="total"></span>
+        <button class="minor" id="share">复制演示链接</button>
+      </div>
+      <div id="notice" role="status"></div>
+    </section>
+    <section id="review" hidden>
+      <div class="row">
+        <h2>核对重复行</h2>
+        <button id="all">全部保留</button>
+      </div>
+      <ul id="changes"></ul>
+      <div class="row" id="pagination" hidden>
+        <button id="prev">上一页</button>
+        <span id="range"></span>
+        <button id="next">下一页</button>
+      </div>
+    </section>
+    <section class="guide">
+      <h2>为什么自动字幕会重复？</h2>
+      <p>YouTube 自动字幕有时会把上一句留在屏幕上，再把新的一句接在下面。直接转成文稿，旧句就会反复出现。工具会对照相邻字幕的末尾和开头，找出重复的整行。上面的示例把 6 行滚动字幕还原成 3 句话。</p>
+      <details><summary>连续说了两遍的台词会被删掉吗？</summary>
+        <p>连续两条相同的单行字幕会保留。相邻字幕的间隔或重叠在 250 毫秒内才可能去重。请核对划线内容，点「恢复」即可保留有意重复的台词。句子片段和带明确 WebVTT 说话人标记的字幕不会被拼接去重。</p>
+      </details>
+      <details><summary>导出的字幕还保留哪些时间信息？</summary>
+        <p>TXT 只包含文稿。SRT、VTT 沿用原字幕时间，只有重复内容的过渡条目被合并后，上一条的结束时间会相应延长。导出采用纯文本，SRT 重新编号。逐词时间、位置、样式和元数据会被省略。请保留原件并对照视频复查。</p>
+      </details>
+      <details><summary>复制演示链接会带上我的字幕吗？</summary>
+        <p>演示链接始终打开内置示例，不含你的字幕。复制文稿和下载文件会包含字幕内容，请自行决定分享给谁。</p>
+      </details>
+    </section>
+    <footer>
+      <a href="../">检查时间轴和读速 →</a>
+      <a href="https://github.com/jsksjosk199-lang/caption-pace">在 GitHub 收藏 Caption Pace ↗</a>
+    </footer>
+  </main>
+</body>
+</html>
