@@ -26,7 +26,11 @@ function stats() {
   const n = result.removed;
   el("count").textContent = zh ? "去掉 " + n + " 行重复字幕" :
     n + (n === 1 ? " repeated line removed" : " repeated lines removed");
-  el("total").textContent = zh ? blocks.length + " 条原字幕" : blocks.length + " source cues";
+  const sourceLines = blocks.reduce((sum, block) => sum + block.lines.length, 0);
+  const transcriptLines = sourceLines - n;
+  el("total").textContent = zh
+    ? `原文 ${sourceLines} 行 → 文稿 ${transcriptLines} 行`
+    : `Source: ${sourceLines} → transcript: ${transcriptLines} lines`;
   output.value = renderTrack(cues, "txt").trimEnd();
   el("exports").disabled = false;
   el("all").textContent = keep.size === edits.length ?
