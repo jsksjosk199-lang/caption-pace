@@ -6,6 +6,27 @@ export const DEFAULTS = Object.freeze({
   max_line_chars: 42,
 });
 
+export const PROFILES = {
+  general: DEFAULTS,
+  "en-us": {...DEFAULTS, max_cps: 20},
+  "zh-hans": {...DEFAULTS, max_cps: 9, max_line_chars: 16},
+};
+export const RULE_LABELS = {
+  "empty-cue": "Empty cue",
+  "fast-reading": "Fast reading",
+  "invalid-block": "Invalid WebVTT block",
+  "invalid-header": "Invalid WebVTT header",
+  "invalid-timing": "Invalid timing",
+  "long-line": "Long line",
+  "no-cues": "No cues",
+  "nonpositive-duration": "Nonpositive duration",
+  "out-of-order": "Out of order",
+  overlap: "Overlap",
+  "possible-missing-separator": "Possible missing blank line",
+  "short-duration": "Short cue",
+  "short-gap": "Short gap",
+};
+
 const SRT_TIME = /^([0-9]{2,9}):([0-5][0-9]):([0-5][0-9]),([0-9]{3})$/;
 const VTT_TIME = /^(?:([0-9]{1,9}):)?([0-5][0-9]):([0-5][0-9])\.([0-9]{3})$/;
 const TIME_LINE = /^\s*(\S+)[ \t]+-->[ \t]+(\S+)(?:[ \t]+.*?)?\s*$/;

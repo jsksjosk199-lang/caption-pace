@@ -1,5 +1,5 @@
 /* Use the same time parser as the checker. Everything in this module runs locally. */
-import { parse, visibleText } from "./caption-engine.js";
+import { audit, parse, PROFILES, visibleText } from "./caption-engine.js";
 
 export const LIMIT = 5 * 1024 * 1024;
 const GAP = 250;
@@ -33,21 +33,25 @@ function overlap(left, right) {
 
 export function inspectTrack(source) {
   if (source.length > LIMIT || new TextEncoder().encode(source).length > LIMIT) fail("size");
-  const input = source.replace(/^\uFEFF/, "").trim();
+  const input = source.trim();
   if (!input) fail("empty");
   if (input.includes("\0")) fail("encoding");
+  // Keep line numbers relative to the pasted source, including leading blanks.
+  const leading = source.slice(0, source.length - source.trimStart().length);
+  const offset = leading.match(/\r\n?|\n/g)?.length ?? 0;
   const vtt = /^WEBVTT(?:\s|$)/.test(input);
   const { cues, findings } = parse(vtt ? "input.vtt" : "input.srt", input);
   // Never export a partial subtitle file when a timing block failed to parse.
-  if (findings.length) fail("format", findings[0].line);
+  if (findings.length) fail("format", findings[0].line + offset);
   const blocks = cues.map((cue, i) => {
-    if (cue.end_ms <= cue.start_ms || i && cues[i - 1].start_ms > cue.start_ms) fail("time", cue.line);
+    const line = cue.line + offset;
+    if (cue.end_ms <= cue.start_ms || i && cues[i - 1].start_ms > cue.start_ms) fail("time", line);
     const voiced = /<v[. \t]/i.test(cue.text);
     const payload = cue.text.replace(/<v(?:\.[^\s<>]+)*[ \t]+([^<>\n]+)>/gi, "[$1] ");
     const lines = visibleText(payload).split(/\r\n?|\n/).map(s => s.trim()).filter(Boolean);
-    if (!lines.length || lines.some(line => line.includes("-->"))) fail("payload", cue.line);
+    if (!lines.length || lines.some(text => text.includes("-->"))) fail("payload", line);
     const keys = lines.map(s => s.normalize("NFC").replace(/\s+/gu, " "));
-    return { ...cue, voiced, lines, keys };
+    return { ...cue, line, voiced, lines, keys };
   });
   return blocks.map((block, i) => {
     const current = block.lines.length;
@@ -90,4 +94,13 @@ export function renderTrack(cues, format) {
     (vtt ? "" : String(i + 1) + "\n") + stamp(cue.start_ms) + " --> " +
     stamp(cue.end_ms) + "\n" + caption(cue.text)
   ).join("\n\n") + "\n";
+}
+
+// Review the actual export after cuts, restores, renumbering and bridge merges.
+// Use the serialized VTT so escaped text is decoded exactly once by the checker.
+export function checkExport(cues, profile, name = "captions") {
+  if (!Object.hasOwn(PROFILES, profile)) throw new TypeError("Unknown reading profile");
+  const limits = PROFILES[profile];
+  const file = audit(name + ".clean.vtt", renderTrack(cues, "vtt"), limits);
+  return {schema_version: 1, limits, files: [file]};
 }

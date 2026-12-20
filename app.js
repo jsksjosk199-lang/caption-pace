@@ -1,4 +1,4 @@
-import { DEFAULTS, audit } from "./caption-engine.js";
+import { DEFAULTS, PROFILES, RULE_LABELS, audit } from "./caption-engine.js";
 import { GUIDE_EXAMPLES, SAMPLE_TRACKS, guideExample } from "./samples.js";
 import { DEMO_VIDEO_BASE64 } from "./demo-video.js";
 import { displayTime, htmlReport } from "./report.js";
@@ -8,26 +8,6 @@ const MAX_FILE_BYTES = 10 * 1024 * 1024;
 const MAX_BATCH_BYTES = 25 * 1024 * 1024;
 const MAX_TRACKS = 16;
 const PAGE_SIZE = 30;
-const PROFILES = {
-  general: DEFAULTS,
-  "en-us": {...DEFAULTS, max_cps: 20},
-  "zh-hans": {...DEFAULTS, max_cps: 9, max_line_chars: 16},
-};
-const RULE_LABELS = {
-  "empty-cue": "Empty cue",
-  "fast-reading": "Fast reading",
-  "invalid-block": "Invalid WebVTT block",
-  "invalid-header": "Invalid WebVTT header",
-  "invalid-timing": "Invalid timing",
-  "long-line": "Long line",
-  "no-cues": "No cues",
-  "nonpositive-duration": "Nonpositive duration",
-  "out-of-order": "Out of order",
-  overlap: "Overlap",
-  "possible-missing-separator": "Possible missing blank line",
-  "short-duration": "Short cue",
-  "short-gap": "Short gap",
-};
 const englishUI = {
   thresholdError: "Check the threshold fields.",
   counts: (...totals) => totals.map((value, index) =>

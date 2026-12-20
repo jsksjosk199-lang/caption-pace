@@ -63,6 +63,23 @@ fieldset { padding: 0; border: 0; min-inline-size: 0; }
 .cut { color: #ffcfaa; text-decoration: line-through; }
 .kept { color: var(--lime); }
 #pagination { padding: .6rem 0 1rem; }
+#check { margin-top: .75rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--panel); padding: 0 1.3rem; }
+#check summary { line-height: 1.5; }
+#check summary::marker { color: var(--lime); }
+#check[open] { padding-bottom: 1rem; }
+#check[open] summary { border-bottom: 1px solid var(--line); margin-bottom: .9rem; }
+#check-count { color: var(--lime); margin-inline-start: .65rem; font-size: .94rem; }
+#check-count.flagged, #issues strong { color: #ffcfaa; }
+#check p { color: var(--muted); font-size: .91rem; padding: 0; margin-top: .45rem; }
+#check label { font-size: .95rem; margin-right: .35rem; }
+#profile { font: inherit; color: var(--ink); background: #0c1422; border: 1px solid #536681; border-radius: .5rem; padding: .45rem; min-height: 44px; }
+#issues { padding: 0; list-style: none; }
+#issues li { display: flex; flex-wrap: wrap; gap: .45rem 1rem; align-items: center; border-top: 1px solid var(--line); margin-top: .85rem; padding-top: .85rem; }
+#issues button { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; color: var(--lime); }
+#issues div { flex: 1 1 19rem; overflow-wrap: anywhere; }
+#issues strong { margin-right: .55rem; }
+#issues span { display: block; font-size: .91rem; margin-top: .18rem; color: var(--muted); }
+#issue-pages { margin-top: 1rem; color: var(--muted); font-size: .94rem; }
 .guide { margin-top: 2.5rem; max-width: 50rem; color: var(--muted); }
 .guide h2 { font-size: 1.35rem; color: var(--ink); }
 .guide p { margin: .75rem 0 1rem; line-height: 1.7; }
@@ -74,6 +91,7 @@ footer { margin: 1.5rem 0 3rem; padding-top: 1.25rem; border-top: 1px solid var(
   .grid { grid-template-columns: minmax(0,1fr); }
   .result { border-left: 0; border-top: 1px solid var(--line); }
   .pane, #review { padding: .8rem 1rem 1rem; }
+  #check { padding-inline: 1rem; }
   textarea { height: 12.5rem; }
   #output { height: 9.5rem; font-size: 1rem; }
   #input { font-size: 1rem; }
@@ -91,4 +109,8 @@ footer { margin: 1.5rem 0 3rem; padding-top: 1.25rem; border-top: 1px solid var(
   #changes li { grid-template-columns: 1fr auto; gap: .25rem .7rem; }
   #changes button { grid-column: 2; grid-row: 1 / span 2; }
   #changes div { grid-column: 1; }
+  #check-count:not(:empty) { display: block; margin: .25rem 0 0 1.1rem; }
+  #check .row { gap: .7rem; }
+  #issue-range { order: -1; flex-basis: 100%; text-align: center; }
+  #issue-pages button { flex: 1; }
 }

@@ -51,7 +51,7 @@
     <div class="intro">
       <div class="kicker">YOUTUBE SUBTITLE CLEANER</div>
       <h1>Remove repeated subtitle lines.</h1>
-      <p>Drop a VTT or SRT file, or paste over the sample. Review every cut before you export.</p>
+      <p>Drop a VTT or SRT file, or paste over the sample. Review each cut and check timing before export.</p>
     </div>
     <noscript>Enable JavaScript for local processing.</noscript>
     <section id="workspace" aria-label="Subtitle cleaner">
@@ -88,10 +88,32 @@
           </fieldset>
         </div>
       </div>
+      <details id="check" hidden>
+        <summary>Check timing and reading speed <span id="check-count" role="status"></span></summary>
+        <div class="row">
+          <div class="actions">
+            <label for="profile">Reading profile</label>
+            <select id="profile">
+              <option value="general">General</option>
+              <option value="en-us" selected>English (US)</option>
+              <option value="zh-hans">Simplified Chinese</option>
+            </select>
+          </div>
+          <button type="button" id="report" aria-describedby="report-note">Download HTML report ↓</button>
+        </div>
+        <p id="limits"></p>
+        <p id="report-note">Select a time to edit the original timestamp. The HTML report includes your cleaned captions.</p>
+        <ul id="issues"></ul>
+        <div class="row" id="issue-pages" hidden>
+          <button type="button" id="earlier">Previous findings</button>
+          <span id="issue-range" role="status"></span>
+          <button type="button" id="later">Next findings</button>
+        </div>
+      </details>
       <div class="subline">
         <span>Processed on this device · No uploads</span>
         <span id="total"></span>
-        <a href="https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.1.0/caption-pace-cleaner.en.html">Download offline HTML (preview) ↗</a>
+        <a href="https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.2.0/caption-pace-cleaner.en.html">Download offline HTML (preview) ↗</a>
         <button class="minor" id="share">Copy demo link</button>
       </div>
       <div id="notice" role="status"></div>
