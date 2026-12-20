@@ -10,7 +10,9 @@
 
 拖入一个 UTF-8 编码的 SRT 或 VTT 文件（最大 5 MiB），也可以直接粘贴字幕。逐条核对划线内容，有意重复的台词可以点「恢复」。处理完可复制文稿，或下载 TXT、SRT、VTT。导出会省略逐词时间、样式和位置等信息，请保留原件。
 
-[下载中文去重工具](https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.1.0/caption-pace-cleaner.zh-CN.html) · [English offline HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.1.0/caption-pace-cleaner.en.html) · [预览版说明和校验值](https://github.com/jsksjosk199-lang/caption-pace/releases/tag/cleaner-v0.1.0)。下载后用浏览器打开单个 HTML 文件即可。
+**不用下载再导入，就能查去重后的字幕。** 展开「检查时间轴和读速」，在示例里恢复 **00:00:04.000** 那行「等云散开。」。这条字幕只显示 10 毫秒，页面会提示读速过快、显示时间过短。点问题旁的时间码可定位到原文，再点「去掉」，两项提醒就会消失。可下载独立 HTML 报告交给剪辑师，报告中包含去重后的完整字幕。
+
+[下载中文去重工具](https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.2.0/caption-pace-cleaner.zh-CN.html) · [English offline HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.2.0/caption-pace-cleaner.en.html) · [预览版说明和校验值](https://github.com/jsksjosk199-lang/caption-pace/releases/tag/cleaner-v0.2.0)。下载后用浏览器打开单个 HTML 文件即可。
 
 本地脚本可在项目根目录用 Node.js 22 或更新版本运行，无需安装 npm 依赖。
 

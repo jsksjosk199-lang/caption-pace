@@ -38,7 +38,7 @@ def bundle_script(entry="app.js"):
         if filename == "report-template.js":
             # The generated template holds markup in JSON strings. Keep literal
             # tag delimiters out of the surrounding inline script's HTML parser.
-            source = INLINE_SCRIPT_MARKUP.sub(lambda match: r"\x3c" + match[0][1:], source)
+            source = source.replace("<", r"\x3c")
         if INLINE_SCRIPT_MARKUP.search(source) or re.search(r"\bimport\s*(?:\(|\.)", source):
             raise ValueError(f"Unsafe or unsupported inline source in {filename}")
         imports = []
@@ -137,14 +137,16 @@ def cleaner_pages(notice):
                             lambda _: f'<meta http-equiv="Content-Security-Policy" content="{policy}">')
         html = replace_once(html, r'<link rel="stylesheet" href="[^"]*/cleaner\.css">',
                             lambda _: f"<style>{style}</style>")
-        html = replace_once(html, r'<script type="module" src="[^"]*/cleaner-ui\.js"></script>',
-                            lambda _: f'<script type="module">{script}</script>')
         # Keep the canonical URL for Copy demo link. Resolve the visible navigation
         # links against the public site so the file also works on its own.
         html = re.sub(r'<a([^>]*?)href="(\.\./[^"]*)"',
                       lambda m: f'<a{m[1]}href="{urljoin(PUBLIC_SITE + route, m[2])}"', html)
         label = "（离线版）" if locale == "zh-CN" else " (Offline)"
         html = replace_once(html, r"</title>", lambda _: label + "</title>")
+        # The checker module contains the report's own title and links. Only
+        # rewrite the surrounding page before inserting that script verbatim.
+        html = replace_once(html, r'<script type="module" src="[^"]*/cleaner-ui\.js"></script>',
+                            lambda _: f'<script type="module">{script}</script>')
         pages[f"caption-pace-cleaner.{locale}.html"] = f"{html.rstrip()}\n<!--\n{notice}\n-->\n"
     return pages
 

@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { inspectTrack, cleanTrack, renderTrack, clock, LIMIT } from "../site/cleaner.js";
+import { inspectTrack, cleanTrack, renderTrack, clock, LIMIT, checkExport } from "../site/cleaner.js";
+import { audit, PROFILES } from "../site/caption-engine.js";
 
 const cue = (start, end, text) => clock(start) + " --> " + clock(end) + "\n" + text;
 const track = (...cues) => "WEBVTT\n\n" + cues.join("\n\n") + "\n";
@@ -20,6 +21,43 @@ test("undo can keep an individual flagged cue or every repeat", () => {
   const all = run(input, new Set([2, 3, 4]));
   assert.equal(all.removed, 0);
   assert.equal(all.cues.length, 4);
+});
+test("checking a restored bridge uses its actual duration and new export number", () => {
+  const blocks = inspectTrack(input);
+  const cleaned = checkExport(cleanTrack(blocks).cues, "general");
+  assert.deepEqual(cleaned.files[0].findings, []);
+  assert.equal(cleaned.files[0].cues[1].end_ms, 4010);
+  const restored = checkExport(cleanTrack(blocks, new Set([3])).cues, "general");
+  assert.equal(restored.files[0].cue_count, 4);
+  assert.deepEqual(restored.files[0].finding_counts, {"fast-reading":1, "short-duration":1});
+  assert.ok(restored.files[0].findings.every(item => item.cue === 3));
+  assert.deepEqual(checkExport(cleanTrack(blocks).cues, "general"), cleaned);
+});
+test("SRT and VTT exports agree with the review for every reading profile", () => {
+  const source = track(cue(0,1000,"一二三四五六七八九十"), cue(800,1900,"R&amp;D &lt;b&gt;"));
+  const { cues } = run(source);
+  for (const profile of ["general","zh-hans","en-us"]) {
+    const result = checkExport(cues, profile, "旅程");
+    assert.deepEqual(result.limits, PROFILES[profile]);
+    assert.equal(result.files[0].file, "旅程.clean.vtt");
+    assert.equal(result.files[0].cues[1].text, "R&D <b>");
+    assert.equal(result.files[0].finding_counts.overlap, 1);
+    assert.equal(result.files[0].finding_counts["fast-reading"] ?? 0, profile === "zh-hans" ? 1 : 0);
+    for (const fmt of ["srt","vtt"]) {
+      const actual = audit("export." + fmt, renderTrack(cues, fmt), PROFILES[profile]);
+      const evidence = f => f.findings.map(({code, cue, evidence}) => ({code, cue, evidence}));
+      assert.deepEqual(evidence(actual), evidence(result.files[0]));
+    }
+  }
+  assert.throws(() => checkExport(cues, "bad"), TypeError);
+});
+test("source lines include leading blanks even after cue renumbering", () => {
+  const blocks = inspectTrack("\uFEFF\r\n \r\n" + input.replaceAll("\n","\r\n"));
+  const clean = cleanTrack(blocks);
+  assert.equal(blocks[0].line, 5);
+  assert.equal(clean.cues[2].number, 4);
+  assert.equal(blocks[clean.cues[2].number - 1].line, 15);
+  assert.throws(() => inspectTrack("\n\nWEBVTT\n\ninvalid"), {code:"format", line:5});
 });
 test("keeps intentional one-line repetition, changed case, punctuation and distant matches", () => {
   const lines = ["No", "No", "no\nYes", "Yes!\nNow", "Now\nLater"];

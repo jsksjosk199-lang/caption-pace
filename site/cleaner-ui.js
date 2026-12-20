@@ -1,4 +1,7 @@
-import { inspectTrack, cleanTrack, renderTrack, clock, LIMIT } from "./cleaner.js";
+import { inspectTrack, cleanTrack, renderTrack, checkExport, clock, LIMIT } from "./cleaner.js";
+import { RULE_LABELS } from "./caption-engine.js";
+import { findingLabels, findingMessage } from "./zh.js";
+import { htmlReport } from "./report.js";
 
 const zh = document.documentElement.lang === "zh-CN";
 const tr = (en, cn) => zh ? cn : en;
@@ -9,6 +12,8 @@ const PAGE = 12;
 let blocks = [], edits = [], cues = [], page = 0, revision = 0, timer;
 let filename = "captions";
 const keep = new Set();
+let checked = null, issuePage = 0;
+let previousReview = null;
 
 const messages = {
   empty: tr("Open a file or paste your subtitles on the left.", "打开文件或粘贴字幕即可开始。"),
@@ -19,6 +24,93 @@ const messages = {
   payload: tr("Check for missing or invalid text near line ", "请检查空白字幕或异常文字，位置约在第 "),
   read: tr("Could not read that file. Open one UTF-8 SRT or VTT file.", "读取失败。请打开一个 UTF-8 编码的 SRT 或 VTT 文件。"),
 };
+
+function selectSource(line) {
+  // A textarea normalizes pasted CRLF to LF. Select the original timing line
+  // even when cleanup removed whole cues or changed the export numbering.
+  const source = input.value;
+  let start = 0;
+  for (let i = 1; i < line; i++) start = source.indexOf("\n", start) + 1;
+  const end = source.indexOf("\n", start);
+  input.focus();
+  input.setSelectionRange(start, end < 0 ? source.length : end);
+  input.scrollIntoView({block: "center"});
+}
+
+function showIssues() {
+  const file = checked.files[0];
+  const list = el("issues");
+  const n = file.findings.length;
+  const first = issuePage * PAGE;
+  const end = Math.min(n, first + PAGE);
+  list.replaceChildren();
+  el("issue-pages").hidden = n <= PAGE;
+  el("issue-range").textContent = n ? (first + 1) + "–" + end + " / " + n : "";
+  el("earlier").disabled = !issuePage;
+  el("later").disabled = end === n;
+  for (const finding of file.findings.slice(first, end)) {
+    const row = document.createElement("li");
+    const cue = cues[finding.cue - 1];
+    if (cue) {
+      const button = document.createElement("button");
+      const original = blocks[cue.number - 1];
+      button.type = "button";
+      button.textContent = clock(cue.start_ms);
+      button.title = tr("Select original timestamp on line ", "定位到原字幕第 ") +
+        original.line + tr("", " 行");
+      button.setAttribute("aria-label", button.textContent + " · " + button.title);
+      button.onclick = () => selectSource(original.line);
+      row.append(button);
+    }
+    const detail = document.createElement("div");
+    const label = document.createElement("strong");
+    label.textContent = (zh ? findingLabels : RULE_LABELS)[finding.code] ?? finding.code;
+    detail.append(label, zh ? findingMessage(finding) : finding.message);
+    if (cue) {
+      const preview = document.createElement("span");
+      preview.dir = "auto";
+      const excerpt = Array.from(cue.text.slice(0, 160)).slice(0, 72).join("");
+      preview.textContent = excerpt + (cue.text.length > excerpt.length ? "…" : "");
+      detail.append(preview);
+    }
+    row.append(detail);
+    list.append(row);
+  }
+}
+
+function refreshCheck() {
+  checked = null;
+  issuePage = 0;
+  el("issues").replaceChildren();
+  el("issue-pages").hidden = true;
+  el("report").disabled = true;
+  el("check-count").textContent = "";
+  el("issue-range").textContent = "";
+  el("limits").textContent = "";
+  el("check").hidden = !cues.length;
+  if (!cues.length || !el("check").open) return;
+  checked = checkExport(cues, el("profile").value, filename);
+  const {cue_count: count, findings} = checked.files[0];
+  const n = findings.length;
+  el("check-count").className = n ? "flagged" : "";
+  el("check-count").textContent = zh
+    ? count + " 条字幕 · " + (n ? n + " 项待复查" : "未发现问题")
+    : count + (count === 1 ? " cue" : " cues") + " · " +
+      (n ? n + (n === 1 ? " finding" : " findings") : "No findings");
+  const {max_cps, max_line_chars, min_duration_ms, min_gap_ms} = checked.limits;
+  el("limits").textContent = zh
+    ? max_cps + " 字符/秒 · 每行最多 " + max_line_chars + " 字符 · 至少显示 " +
+      min_duration_ms + " 毫秒 · 非零间隙至少 " + min_gap_ms + " 毫秒"
+    : max_cps + " chars/s · " + max_line_chars + " chars/line · " +
+      min_duration_ms + " ms minimum duration · " + min_gap_ms + " ms minimum nonzero gap";
+  el("report").disabled = false;
+  showIssues();
+}
+
+el("check").ontoggle = refreshCheck;
+el("profile").onchange = refreshCheck;
+el("earlier").onclick = () => { issuePage--; showIssues(); };
+el("later").onclick = () => { issuePage++; showIssues(); };
 
 function stats() {
   const result = cleanTrack(blocks, keep);
@@ -35,6 +127,7 @@ function stats() {
   el("exports").disabled = false;
   el("all").textContent = keep.size === edits.length ?
     tr("Apply all cuts", "全部去重") : tr("Keep all lines", "全部保留");
+  refreshCheck();
 }
 
 function review() {
@@ -81,6 +174,7 @@ function reset() {
   page = 0;
   keep.clear();
   cues = blocks = edits = [];
+  refreshCheck();
   el("review").hidden = true;
   el("changes").replaceChildren();
   el("exports").disabled = true;
@@ -94,6 +188,15 @@ function process() {
   try {
     blocks = inspectTrack(input.value);
     edits = blocks.filter(b => b.cut);
+    // A timing edit may be temporarily invalid while the user is typing.
+    // Restore decisions only if every cue still has the same text in order.
+    if (previousReview && blocks.length === previousReview.texts.length &&
+        blocks.every((block, index) => block.text === previousReview.texts[index])) {
+      for (const block of edits) {
+        if (previousReview.kept.has(block.number)) keep.add(block.number);
+      }
+    }
+    previousReview = null;
     stats();
     review();
   } catch (error) {
@@ -103,6 +206,7 @@ function process() {
   }
 }
 function setSource(text, name) {
+  previousReview = null;
   filename = name;
   input.value = text;
   input.scrollTop = 0;
@@ -117,6 +221,7 @@ function sample() {
     "00:04.010 --> 00:06.500\n" + b + "\n" + c].join("\n\n"), "sample");
 }
 async function openFile(files) {
+  previousReview = null;
   reset();
   const id = revision;
   const file = files[0];
@@ -153,6 +258,8 @@ el("all").onclick = () => {
 el("prev").onclick = () => { page--; review(); };
 el("next").onclick = () => { page++; review(); };
 input.addEventListener("input", () => {
+  if (keep.size) previousReview = {texts: blocks.map(block => block.text), kept: new Set(keep)};
+  if (!input.value.trim()) previousReview = null;
   reset();
   filename = "captions";
   timer = setTimeout(process, 180);
@@ -169,20 +276,23 @@ for (const type of ["dragover","drop"]) {
 window.addEventListener("dragleave", event => {
   if (!event.relatedTarget) panel.classList.remove("dragging");
 });
-for (const format of ["txt","srt","vtt"]) {
-  el(format).onclick = () => {
-    if (!cues.length) return;
-    const data = new Blob([renderTrack(cues, format)], {type: "text/plain;charset=utf-8"});
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(data);
-    link.download = filename + ".clean." + format;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
-    el("notice").textContent = tr("Download requested · ", "已请求下载 · ") + link.download;
-  };
+function download(contents, format, type = "text/plain") {
+  const data = new Blob([contents], {type: type + ";charset=utf-8"});
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(data);
+  link.download = filename + ".clean." + format;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  el("notice").textContent = tr("Download requested · ", "已请求下载 · ") + link.download;
 }
+for (const format of ["txt","srt","vtt"]) {
+  el(format).onclick = () => { if (cues.length) download(renderTrack(cues, format), format); };
+}
+el("report").onclick = () => {
+  if (checked) download(htmlReport(checked, zh ? "zh-CN" : "en"), "review.html", "text/html");
+};
 async function copyText(value, link) {
   try {
     await navigator.clipboard.writeText(value);

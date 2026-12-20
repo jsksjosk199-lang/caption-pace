@@ -16,7 +16,15 @@ A rolling display carries a line from the previous screen into the next. A trans
 - Compare consecutive original cues with increasing start times, nondecreasing end times and a gap or overlap of at most 250 ms. Skip pairs containing explicit WebVTT voice markup.
 - Compare the last one to eight visible lines of one cue against the start of the next. Ignore differences in whitespace and Unicode composition. Case and punctuation must match.
 - Drop the longest matching prefix when new lines follow it. Keep adjacent identical standalone sentences. An unchanged cue between two matching windows can be merged into its predecessor if it lasts at most 250 ms or follows a longer window that has shed a line.
-- Review the highlighted cuts before publishing. **Restore** puts an original line group back. **Keep all lines** disables deduplication while retaining plain-text conversion. A fresh input resets your review.
+- Review the highlighted cuts before publishing. **Restore** puts an original line group back. **Keep all lines** disables deduplication while retaining plain-text conversion. Editing only timestamps preserves restorations for matching cuts. Loading another file or changing the sequence of caption text starts a new review.
+
+## Check the cleaned subtitles
+
+Expand **Check timing and reading speed** to run the checker on the current cleaned export. Choose the reading profile that matches the dialogue. General, English (US) and Simplified Chinese use the same thresholds as the full checker. Treat the limits as prompts for human review. The profile stays selected when you load another file in the same tab.
+
+Restore the 4.000–4.010 cue in the sample. Two findings appear for that cue. Its text is too quick to read and its duration is only 10 ms. Click a timestamp to select the original timing line even if earlier cues were merged. Change the time or remove the repeated line again to recheck. The checker leaves timestamps and text under your control.
+
+The downloadable HTML report is built from the serialized WebVTT export. SRT uses the same cleaned text and timings. The report contains the cleaned text and file name. Review it before sharing. No local file contents are sent to a server.
 
 ## Outputs and limits
 
