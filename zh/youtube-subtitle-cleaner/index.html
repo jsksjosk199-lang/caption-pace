@@ -134,10 +134,11 @@
       <div class="subline">
         <span>本机处理 · 无需上传</span>
         <span id="total"></span>
-        <a href="https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.3.0/caption-pace-cleaner.zh-CN.html">下载离线版 HTML（预览版） ↗</a>
+        <a href="https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.4.0/caption-pace-cleaner.zh-CN.html">下载离线版 HTML（预览版） ↗</a>
         <button class="minor" id="share">复制演示链接</button>
       </div>
       <div id="notice" role="status"></div>
+      <div id="repair"></div>
       <p id="thanks" hidden><a href="https://github.com/jsksjosk199-lang/caption-pace" target="_blank" rel="noopener noreferrer">在 GitHub 收藏 Caption Pace ↗</a>，下次更好找。</p>
     </section>
     <section id="review" hidden>
@@ -155,6 +156,9 @@
     <section class="guide">
       <h2>为什么自动字幕会重复？</h2>
       <p>YouTube 自动字幕有时会把上一句留在屏幕上，再把新的一句接在下面。直接转成文稿，旧句就会反复出现。工具会对照相邻字幕的末尾和开头，找出重复的整行。上面的示例把 6 行滚动字幕还原成 3 句话。</p>
+      <details><summary>为什么有一份字幕被跳过？</summary>
+        <p>多一个空行就可能把台词和时间码分开。看到空行建议时，请先核对上下两行，确认后还可以撤销。单独另存修正版能保留样式和时间码，ZIP 里的去重副本只保留纯文本台词。<a href="https://jsksjosk199-lang.github.io/caption-pace/zh/guides/subtitle-blank-lines/" target="_blank" rel="noopener noreferrer">试试多一个和少一个空行的区别 ↗</a></p>
+      </details>
       <details><summary>连续说了两遍的台词会被删掉吗？</summary>
         <p>连续两条相同的单行字幕会保留。相邻字幕的间隔或重叠在 250 毫秒内才可能去重。请核对划线内容，点「恢复」即可保留有意重复的台词。句子片段和带明确 WebVTT 说话人标记的字幕不会被拼接去重。</p>
       </details>
