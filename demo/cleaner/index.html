@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="In a rolling VTT, one line appears three times. In a second file the speaker calls “Wait!” twice. Watch how Caption Pace handles both.">
+  <meta name="theme-color" content="#0e1524">
+  <link rel="canonical" href="https://jsksjosk199-lang.github.io/caption-pace/demo/cleaner/">
+  <link rel="alternate" hreflang="en" href="https://jsksjosk199-lang.github.io/caption-pace/demo/cleaner/">
+  <link rel="alternate" hreflang="zh-CN" href="https://jsksjosk199-lang.github.io/caption-pace/zh/demo/cleaner/">
+  <link rel="alternate" hreflang="x-default" href="https://jsksjosk199-lang.github.io/caption-pace/demo/cleaner/">
+  <meta property="og:type" content="video.other">
+  <meta property="og:title" content="How to remove rolling captions from SRT and VTT | Caption Pace">
+  <meta property="og:description" content="In a rolling VTT, one line appears three times. In a second file the speaker calls “Wait!” twice. Watch how Caption Pace handles both.">
+  <meta property="og:url" content="https://jsksjosk199-lang.github.io/caption-pace/demo/cleaner/">
+  <meta property="og:image" content="https://jsksjosk199-lang.github.io/caption-pace/demo/cleaner/preview-en.png">
+  <meta property="og:image:alt" content="18-second silent demo of Caption Pace with two synthetic files">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../guide.css">
+  <link rel="stylesheet" href="../../demo/video.css">
+  <link rel="stylesheet" href="../../demo/cleaner/demo.css">
+  <title>How to remove rolling captions from SRT and VTT | Caption Pace</title>
+</head>
+<body>
+  <header><nav aria-label="Caption Pace"><a href="../../youtube-subtitle-cleaner/">Caption Pace</a><a href="../../zh/demo/cleaner/" lang="zh-CN" hreflang="zh-CN">中文</a><a href="https://github.com/jsksjosk199-lang/caption-pace">GitHub ↗</a></nav></header>
+  <main><article>
+    <p class="eyebrow">18 s · Silent · Two examples</p>
+    <h1>One line, three times?</h1>
+    <p class="lede">In a rolling VTT, one line appears three times. In a second file the speaker calls “Wait!” twice. Watch how Caption Pace handles both.</p>
+    <video controls playsinline preload="metadata" width="1920" height="1080" poster="../../demo/cleaner/preview-en.png" aria-label="18-second silent demo of Caption Pace with two synthetic files">
+      <source src="../../demo/cleaner/caption-pace-batch-en.mp4" type="video/mp4">
+      <track kind="subtitles" label="English" srclang="en" src="../../demo/cleaner/caption-pace-batch-en.vtt">
+      <track kind="subtitles" label="简体中文" srclang="zh-CN" src="../../demo/cleaner/caption-pace-batch-zh.vtt">
+      <p><a href="../../demo/cleaner/caption-pace-batch-en.mp4">Download MP4</a></p>
+    </video>
+    <div class="choices">
+      <a class="primary" href="../../youtube-subtitle-cleaner/?example=batch">Try both examples →</a>
+      <a href="../../demo/cleaner/caption-pace-example-en.zip" download>Download the two examples and results (ZIP)</a>
+    </div>
+    <h2>What changed in 18 seconds</h2>
+    <ol>
+      <li><strong>0:00</strong> The line “Wait for the clouds to part.” stays on screen as the captions roll. Joining the four cues produces six lines of text.</li>
+      <li><strong>0:04</strong> Matching whole lines across adjacent cues leaves three lines. One cue lasted just 10 milliseconds. Its time is preserved in the previous cue, which now ends at 4.010 seconds.</li>
+      <li><strong>0:08</strong> The second file contains two independent calls of “Wait!” in separate cues. Both stay in the transcript.</li>
+      <li><strong>0:13</strong> The browser saves one ZIP with six files. Each input gets a transcript, an SRT and a WebVTT copy.</li>
+    </ol>
+    <p class="files"><a download href="../../demo/cleaner/caption-pace-batch-en.mp4">Download MP4 (1.5 MB)</a> · <a download href="../../demo/cleaner/caption-pace-batch-en.vtt">Text track (VTT)</a></p>
+    <h2>Reproduce the result</h2>
+    <p>Unzip the examples. Drop both files from <code>inputs</code> into the cleaner and compare the six exported files with <code>expected</code>. The browser processes them locally. No account needed.</p>
+    <p>Review before publishing. The tool compares text and timing. It can’t hear a speaker’s intent. To restore a suggestion, open just one file. Keep your originals for styling and word-level timing.</p>
+    <p><a href="../../youtube-subtitle-cleaner/">Review a single track</a> · <a href="https://github.com/jsksjosk199-lang/caption-pace/blob/cleaner-v0.3.0/docs/rolling-captions.md">How the matcher works</a></p>
+    <footer><a href="https://github.com/jsksjosk199-lang/caption-pace">Get the source on GitHub ↗</a></footer>
+  </article></main>
+</body>
+</html>

@@ -15,3 +15,5 @@
 - [Whisper 字幕导出审阅教程](https://jsksjosk199-lang.github.io/caption-pace/zh/guides/whisper-subtitle-review/)
 - [Clean rolling YouTube captions and export TXT, SRT or WebVTT](https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/)
 - [自动字幕去重和文稿导出](https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/)
+- [Two caption files and six expected outputs](https://jsksjosk199-lang.github.io/caption-pace/demo/cleaner/)
+- [字幕去重演示、两份原件和六份对照结果](https://jsksjosk199-lang.github.io/caption-pace/zh/demo/cleaner/)

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="一份滚动字幕里，“等云散开。”出现了三遍。另一份里，人物连说两声“等等！”。看这两份自编字幕分别会留下几行。">
+  <meta name="theme-color" content="#0e1524">
+  <link rel="canonical" href="https://jsksjosk199-lang.github.io/caption-pace/zh/demo/cleaner/">
+  <link rel="alternate" hreflang="en" href="https://jsksjosk199-lang.github.io/caption-pace/demo/cleaner/">
+  <link rel="alternate" hreflang="zh-CN" href="https://jsksjosk199-lang.github.io/caption-pace/zh/demo/cleaner/">
+  <link rel="alternate" hreflang="x-default" href="https://jsksjosk199-lang.github.io/caption-pace/demo/cleaner/">
+  <meta property="og:type" content="video.other">
+  <meta property="og:title" content="去掉滚动字幕的重复行，保留真的说了两遍的台词 | Caption Pace">
+  <meta property="og:description" content="一份滚动字幕里，“等云散开。”出现了三遍。另一份里，人物连说两声“等等！”。看这两份自编字幕分别会留下几行。">
+  <meta property="og:url" content="https://jsksjosk199-lang.github.io/caption-pace/zh/demo/cleaner/">
+  <meta property="og:image" content="https://jsksjosk199-lang.github.io/caption-pace/demo/cleaner/preview-zh.png">
+  <meta property="og:image:alt" content="用两份自编字幕演示 Caption Pace 的 18 秒静音短片">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../../../guide.css">
+  <link rel="stylesheet" href="../../../demo/video.css">
+  <link rel="stylesheet" href="../../../demo/cleaner/demo.css">
+  <title>去掉滚动字幕的重复行，保留真的说了两遍的台词 | Caption Pace</title>
+</head>
+<body>
+  <header><nav aria-label="Caption Pace"><a href="../../youtube-subtitle-cleaner/">Caption Pace</a><a href="../../../demo/cleaner/" lang="en" hreflang="en">English</a><a href="https://github.com/jsksjosk199-lang/caption-pace">GitHub ↗</a></nav></header>
+  <main><article>
+    <p class="eyebrow">18 秒 · 静音 · 两份自编字幕</p>
+    <h1>一句话，怎么出现了三遍？</h1>
+    <p class="lede">一份滚动字幕里，“等云散开。”出现了三遍。另一份里，人物连说两声“等等！”。看这两份自编字幕分别会留下几行。</p>
+    <video controls playsinline preload="metadata" width="1920" height="1080" poster="../../../demo/cleaner/preview-zh.png" aria-label="用两份自编字幕演示 Caption Pace 的 18 秒静音短片">
+      <source src="../../../demo/cleaner/caption-pace-batch-zh.mp4" type="video/mp4">
+      <track kind="subtitles" label="简体中文" srclang="zh-CN" src="../../../demo/cleaner/caption-pace-batch-zh.vtt">
+      <track kind="subtitles" label="English" srclang="en" src="../../../demo/cleaner/caption-pace-batch-en.vtt">
+      <p><a href="../../../demo/cleaner/caption-pace-batch-zh.mp4">下载 MP4</a></p>
+    </video>
+    <div class="choices">
+      <a class="primary" href="../../youtube-subtitle-cleaner/?example=batch">试用两份字幕 →</a>
+      <a href="../../../demo/cleaner/caption-pace-example-zh.zip" download>下载原字幕和对照结果 (ZIP)</a>
+    </div>
+    <h2>18 秒里发生了什么</h2>
+    <ol>
+      <li><strong>0:00</strong> 上一句还没消失，下一句就接了上来。“等云散开。”连续出现三次。把四段字幕直接拼起来，会得到六行文字。</li>
+      <li><strong>0:04</strong> 对照相邻字幕重合的整行，六行整理成三行。中间一条只停留了 10 毫秒，它的显示时间并入前一条，结束时间延长到第 4.010 秒。</li>
+      <li><strong>0:08</strong> 另一份字幕里的两声“等等！”各占一条独立字幕，导出的文稿里两句都在。</li>
+      <li><strong>0:13</strong> 浏览器在本机生成一个 ZIP。两份原字幕各得到 TXT、SRT、VTT 三种副本，共六个文件。</li>
+    </ol>
+    <p class="files"><a download href="../../../demo/cleaner/caption-pace-batch-zh.mp4">下载 MP4 (1.4 MB)</a> · <a download href="../../../demo/cleaner/caption-pace-batch-zh.vtt">下载文字说明 (VTT)</a></p>
+    <h2>自己试一遍</h2>
+    <p>解压示例包，把 <code>inputs</code> 目录里的两份字幕一起拖进工具。再解压导出的 ZIP，和 <code>expected</code> 目录里的六个文件对照。无需注册，字幕在浏览器本地处理。</p>
+    <p>工具只比较文字和时间，无法听出说话人的意图。要逐句恢复，请单独打开一份字幕。副本会省略样式和逐词时间，请保留原件，发布前对照视频复查。</p>
+    <p><a href="../../youtube-subtitle-cleaner/">逐条核对字幕</a> · <a href="https://github.com/jsksjosk199-lang/caption-pace/blob/cleaner-v0.3.0/docs/rolling-captions.md">了解匹配规则（英文）</a></p>
+    <footer><a href="https://github.com/jsksjosk199-lang/caption-pace">在 GitHub 查看源码 ↗</a></footer>
+  </article></main>
+</body>
+</html>
