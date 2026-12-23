@@ -32,6 +32,24 @@ section, .pane { min-width: 0; }
 .grid, #review { background: var(--panel); border: 1px solid var(--line); border-radius: 1rem; }
 .grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
 .dragging .grid { outline: 3px dashed var(--lime); }
+#batch { border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
+#batch summary { font-size: 1rem; }
+#batch summary::marker, #batch-status { color: var(--lime); }
+#batch summary span { margin-left: .6rem; font-size: .9rem; font-weight: 400; color: var(--muted); }
+#batch[open] { padding-bottom: 1.25rem; }
+#batch p { padding: 0; margin-bottom: 1rem; max-width: 52rem; }
+#batch .actions { flex-wrap: wrap; }
+#batch-list { list-style: none; padding: 0; max-height: 23rem; overflow: auto; }
+#batch-list:not(:empty) { margin: .8rem 0; }
+#batch-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 2fr); align-items: start; gap: .25rem 1.5rem; padding: .8rem .2rem; border-bottom: 1px solid var(--line); }
+#batch-list details { border: 0; }
+#batch-list summary { padding: 0; font-size: .92rem; color: var(--muted); }
+#batch-list span { color: var(--lime); }
+#batch-list span.skipped { grid-column: 2 / -1; max-width: 30rem; }
+#batch-list details p { white-space: pre-wrap; margin: .4rem 0 0; color: var(--ink); overflow-wrap: anywhere; line-height: 1.6; }
+#batch-list bdi { color: var(--ink); overflow-wrap: anywhere; }
+#batch-list .skipped, #batch-status.skipped { color: #ffcc99; }
+#batch #batch-thanks, #thanks { color: var(--muted); font-size: .92rem; margin: .6rem 0 1rem; }
 .pane { padding: 1rem 1.3rem 1.2rem; }
 .result { border-left: 1px solid var(--line); }
 .row, footer { justify-content: space-between; gap: .65rem; min-height: 42px; }
@@ -88,6 +106,8 @@ summary { cursor: pointer; font-weight: 600; color: var(--ink); padding: .9rem 0
 details p { padding-inline-start: 1.1rem; }
 footer { margin: 1.5rem 0 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
 @media(max-width: 53rem) {
+  #batch-list li { grid-template-columns: minmax(0, 1fr) auto; gap: .35rem 1rem; }
+  #batch-list details, #batch-list span.skipped { grid-column: 1 / -1; }
   .grid { grid-template-columns: minmax(0,1fr); }
   .result { border-left: 0; border-top: 1px solid var(--line); }
   .pane, #review { padding: .8rem 1rem 1rem; }
@@ -97,6 +117,7 @@ footer { margin: 1.5rem 0 3rem; padding-top: 1.25rem; border-top: 1px solid var(
   #input { font-size: 1rem; }
 }
 @media(max-width: 34rem) {
+  #batch summary span { display: block; margin: .2rem 0 0 1.05rem; }
   nav { column-gap: .9rem; row-gap: .5rem; font-size: .86rem; }
   .brand { flex-basis: 100%; }
   .intro { margin: 1.5rem 0; }

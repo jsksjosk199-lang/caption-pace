@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>YouTube 自动字幕去重工具 · SRT、VTT 转纯文本 | Caption Pace</title>
-  <meta name="description" content="在线清理 YouTube 自动字幕中反复出现的上一行。逐条核对并恢复误删内容，复制文稿或导出 TXT、SRT、VTT。无需注册，字幕留在本机。">
+  <meta name="description" content="在浏览器本地清理 YouTube 自动字幕的滚动重复行。单份可逐行恢复并检查时间轴，批量可一次把最多 20 份 SRT、VTT 转为文稿和字幕，打包下载 ZIP。无需上传。">
   <meta name="theme-color" content="#0e1524">
   <link rel="canonical" href="https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/">
   <link rel="alternate" hreflang="en" href="https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/">
@@ -13,7 +13,7 @@
   <link rel="alternate" hreflang="x-default" href="https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="YouTube 自动字幕去重工具 · SRT、VTT 转纯文本 | Caption Pace">
-  <meta property="og:description" content="在线清理 YouTube 自动字幕中反复出现的上一行。逐条核对并恢复误删内容，复制文稿或导出 TXT、SRT、VTT。无需注册，字幕留在本机。">
+  <meta property="og:description" content="在浏览器本地清理 YouTube 自动字幕的滚动重复行。单份可逐行恢复并检查时间轴，批量可一次把最多 20 份 SRT、VTT 转为文稿和字幕，打包下载 ZIP。无需上传。">
   <meta property="og:url" content="https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/">
   <meta property="og:image" content="https://jsksjosk199-lang.github.io/caption-pace/cleaner-card.png">
   <meta property="og:image:alt" content="Caption Pace · Rolling subtitles converted to a three-line transcript">
@@ -26,7 +26,7 @@
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Web",
   "inLanguage": "zh-CN",
-  "description": "在线清理 YouTube 自动字幕中反复出现的上一行。逐条核对并恢复误删内容，复制文稿或导出 TXT、SRT、VTT。无需注册，字幕留在本机。",
+  "description": "在浏览器本地清理 YouTube 自动字幕的滚动重复行。单份可逐行恢复并检查时间轴，批量可一次把最多 20 份 SRT、VTT 转为文稿和字幕，打包下载 ZIP。无需上传。",
   "codeRepository": "https://github.com/jsksjosk199-lang/caption-pace",
   "offers": {
     "@type": "Offer",
@@ -51,9 +51,30 @@
     <div class="intro">
       <div class="kicker">YOUTUBE 自动字幕去重</div>
       <h1>去掉字幕里重复的上一行。</h1>
-      <p>拖入 VTT 或 SRT 文件，或粘贴字幕替换示例。每处删改都能恢复，导出前还可以查读速和时间轴。</p>
+      <p>拖入 SRT 或 VTT，或直接粘贴字幕。单份可以逐行恢复、检查读速，多份可以一次打包。</p>
     </div>
     <noscript>请启用 JavaScript 以便在本机处理字幕。</noscript>
+    <details id="batch">
+      <summary>批量去重 <span>最多 20 份 SRT、VTT，打包下载 ZIP</span></summary>
+      <p>批量自动去重，每份生成 TXT、SRT 和 VTT 三种副本。需要逐行确认时，请在下方单独打开文件。</p>
+      <div class="row">
+        <input type="file" id="batch-input" multiple accept=".srt,.vtt" hidden>
+        <div class="actions">
+          <button class="primary" id="batch-choose">选择文件</button>
+          <button id="batch-example">试用两份示例</button>
+        </div>
+        <span>UTF-8 · 单份 5 MiB · 合计 10 MiB</span>
+      </div>
+      <ul id="batch-list"></ul>
+      <div class="row" id="batch-result" hidden>
+        <div id="batch-status" role="status"></div>
+        <div class="actions">
+          <button class="minor" id="batch-clear">清空本批</button>
+          <button class="primary" id="batch-download" disabled>下载 ZIP ↓</button>
+        </div>
+      </div>
+      <p id="batch-thanks" hidden>帮你省下时间了吗？<a href="https://github.com/jsksjosk199-lang/caption-pace" target="_blank" rel="noopener noreferrer">在 GitHub 给 Caption Pace 点个 Star ↗</a></p>
+    </details>
     <section id="workspace" aria-label="字幕去重">
       <div class="grid">
         <div class="pane">
@@ -66,7 +87,7 @@
           </div>
           <textarea id="input" dir="auto" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="formats" placeholder="在这里粘贴 SRT 或 WebVTT 字幕…"></textarea>
           <div class="row foot">
-            <input id="file" type="file" accept=".srt,.vtt" hidden>
+            <input id="file" type="file" accept=".srt,.vtt" multiple hidden>
             <button id="open" class="primary">打开文件</button>
             <span id="formats">UTF-8 · 最大 5 MiB</span>
           </div>
@@ -113,10 +134,11 @@
       <div class="subline">
         <span>本机处理 · 无需上传</span>
         <span id="total"></span>
-        <a href="https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.2.0/caption-pace-cleaner.zh-CN.html">下载离线版 HTML（预览版） ↗</a>
+        <a href="https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.3.0/caption-pace-cleaner.zh-CN.html">下载离线版 HTML（预览版） ↗</a>
         <button class="minor" id="share">复制演示链接</button>
       </div>
       <div id="notice" role="status"></div>
+      <p id="thanks" hidden><a href="https://github.com/jsksjosk199-lang/caption-pace" target="_blank" rel="noopener noreferrer">在 GitHub 收藏 Caption Pace ↗</a>，下次更好找。</p>
     </section>
     <section id="review" hidden>
       <div class="row">

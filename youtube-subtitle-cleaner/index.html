@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>YouTube subtitle cleaner · Remove repeated lines from VTT & SRT | Caption Pace</title>
-  <meta name="description" content="Clean rolling YouTube captions in your browser. Review duplicate lines, restore individual edits, then download a TXT transcript, SRT or WebVTT file. No uploads.">
+  <meta name="description" content="Remove repeated lines from YouTube captions in your browser. Review a single track or turn up to 20 SRT and VTT files into transcripts and timed copies in one ZIP.">
   <meta name="theme-color" content="#0e1524">
   <link rel="canonical" href="https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/">
   <link rel="alternate" hreflang="en" href="https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/">
@@ -13,7 +13,7 @@
   <link rel="alternate" hreflang="x-default" href="https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="YouTube subtitle cleaner · Remove repeated lines from VTT & SRT | Caption Pace">
-  <meta property="og:description" content="Clean rolling YouTube captions in your browser. Review duplicate lines, restore individual edits, then download a TXT transcript, SRT or WebVTT file. No uploads.">
+  <meta property="og:description" content="Remove repeated lines from YouTube captions in your browser. Review a single track or turn up to 20 SRT and VTT files into transcripts and timed copies in one ZIP.">
   <meta property="og:url" content="https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/">
   <meta property="og:image" content="https://jsksjosk199-lang.github.io/caption-pace/cleaner-card.png">
   <meta property="og:image:alt" content="Caption Pace · Rolling subtitles converted to a three-line transcript">
@@ -26,7 +26,7 @@
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Web",
   "inLanguage": "en",
-  "description": "Clean rolling YouTube captions in your browser. Review duplicate lines, restore individual edits, then download a TXT transcript, SRT or WebVTT file. No uploads.",
+  "description": "Remove repeated lines from YouTube captions in your browser. Review a single track or turn up to 20 SRT and VTT files into transcripts and timed copies in one ZIP.",
   "codeRepository": "https://github.com/jsksjosk199-lang/caption-pace",
   "offers": {
     "@type": "Offer",
@@ -51,9 +51,30 @@
     <div class="intro">
       <div class="kicker">YOUTUBE SUBTITLE CLEANER</div>
       <h1>Remove repeated subtitle lines.</h1>
-      <p>Drop a VTT or SRT file, or paste over the sample. Review each cut and check timing before export.</p>
+      <p>Paste or drop VTT and SRT files. Review cuts and timing for one file or download a whole batch.</p>
     </div>
     <noscript>Enable JavaScript for local processing.</noscript>
+    <details id="batch">
+      <summary>Clean multiple files <span>Up to 20 SRT or VTT files → one ZIP</span></summary>
+      <p>Drop files here or choose a set. Each valid file gets TXT, SRT and VTT copies. This applies all cuts automatically. Use the single-file editor below to review individual lines.</p>
+      <div class="row">
+        <input type="file" id="batch-input" multiple accept=".srt,.vtt" hidden>
+        <div class="actions">
+          <button class="primary" id="batch-choose">Choose files</button>
+          <button id="batch-example">Try 2 samples</button>
+        </div>
+        <span>UTF-8 · 5 MiB each · 10 MiB total</span>
+      </div>
+      <ul id="batch-list"></ul>
+      <div class="row" id="batch-result" hidden>
+        <div id="batch-status" role="status"></div>
+        <div class="actions">
+          <button class="minor" id="batch-clear">Clear batch</button>
+          <button class="primary" id="batch-download" disabled>Download ZIP ↓</button>
+        </div>
+      </div>
+      <p id="batch-thanks" hidden>Did this save you time? <a href="https://github.com/jsksjosk199-lang/caption-pace" target="_blank" rel="noopener noreferrer">Star Caption Pace on GitHub ↗</a></p>
+    </details>
     <section id="workspace" aria-label="Subtitle cleaner">
       <div class="grid">
         <div class="pane">
@@ -66,7 +87,7 @@
           </div>
           <textarea id="input" dir="auto" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="formats" placeholder="Paste SRT or WebVTT here…"></textarea>
           <div class="row foot">
-            <input id="file" type="file" accept=".srt,.vtt" hidden>
+            <input id="file" type="file" accept=".srt,.vtt" multiple hidden>
             <button id="open" class="primary">Open file</button>
             <span id="formats">UTF-8 · up to 5 MiB</span>
           </div>
@@ -113,10 +134,11 @@
       <div class="subline">
         <span>Processed on this device · No uploads</span>
         <span id="total"></span>
-        <a href="https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.2.0/caption-pace-cleaner.en.html">Download offline HTML (preview) ↗</a>
+        <a href="https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.3.0/caption-pace-cleaner.en.html">Download offline HTML (preview) ↗</a>
         <button class="minor" id="share">Copy demo link</button>
       </div>
       <div id="notice" role="status"></div>
+      <p id="thanks" hidden>Keep this tool handy. <a href="https://github.com/jsksjosk199-lang/caption-pace" target="_blank" rel="noopener noreferrer">Star Caption Pace on GitHub ↗</a></p>
     </section>
     <section id="review" hidden>
       <div class="row">
