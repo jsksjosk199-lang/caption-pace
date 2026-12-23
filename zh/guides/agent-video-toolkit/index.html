@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-omE8x1AdlFRsa7TN+aprZ8raJvQd5vkYE6nfS5mN5R0='; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0e1524">
+<title>字幕的最短时长与两句间隔 · 四次导出实测 | Caption Pace</title>
+<meta name="description" content="同样两句自编台词，对照手动改词尾和设置最短时长，看看两句之间还剩多少空白。">
+<link rel="canonical" href="https://jsksjosk199-lang.github.io/caption-pace/zh/guides/agent-video-toolkit/">
+<link rel="alternate" hreflang="en" href="https://jsksjosk199-lang.github.io/caption-pace/guides/agent-video-toolkit/">
+<link rel="alternate" hreflang="zh-CN" href="https://jsksjosk199-lang.github.io/caption-pace/zh/guides/agent-video-toolkit/">
+<link rel="alternate" hreflang="x-default" href="https://jsksjosk199-lang.github.io/caption-pace/guides/agent-video-toolkit/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="设了 1.6 秒，为什么只剩 40 毫秒？">
+<meta property="og:description" content="同样两句自编台词，对照手动改词尾和设置最短时长，看看两句之间还剩多少空白。">
+<meta property="og:url" content="https://jsksjosk199-lang.github.io/caption-pace/zh/guides/agent-video-toolkit/">
+<style>
+:root{color-scheme:dark;--base:#0e1524;--panel:#151f31;--ink:#f3f6fb;--muted:#c5d0e0;--accent:#cefa83;--line:#34435a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--base);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{border-bottom:1px solid var(--line);padding:.85rem 1.2rem}
+nav{max-width:47rem;margin:auto;display:flex;justify-content:space-between;gap:1rem}
+main{padding:clamp(1.6rem,6vw,4rem) 1.2rem}
+article{max-width:47rem;margin:auto}
+h1{font-size:clamp(2.15rem,6.3vw,3.9rem);line-height:1.08;letter-spacing:-.043em;margin:0 0 .9em}
+h2{font-size:clamp(1.3rem,3.5vw,1.6rem);line-height:1.22;margin:1.7em 0 .65em}
+p,li{color:var(--muted)}
+strong{color:var(--ink)}
+li{margin:.4em 0}
+ol{padding-inline-start:1.6em}
+a{color:var(--accent);text-underline-offset:.18em}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+pre{padding:1rem 1.2rem;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:.55rem;font-size:.9rem}
+.primary{display:inline-block;margin:1.25rem .8rem .25rem 0;padding:.55rem .8rem;background:var(--accent);color:#17210a;font-weight:750;border-radius:.35rem}
+.source{white-space:nowrap}
+
+nav,article{max-width:57rem}
+main{padding-top:clamp(1.5rem,5vw,3rem)}
+h1{font-size:clamp(2rem,5vw,3.48rem);text-wrap:balance;line-height:1.14;margin:.34em 0}
+:lang(zh-CN) h1{letter-spacing:.01em}
+h1 span{display:inline-block;max-width:100%}
+@media(max-width:24rem){:lang(zh-CN) h1{font-size:clamp(1.56rem,8.2vw,2rem)}}
+nav a:first-child{color:var(--ink);font-weight:800;text-decoration:none}
+nav a:first-child::before{content:"";display:inline-block;width:.68em;height:.68em;margin-right:.46em;border-radius:50%;background:var(--accent)}
+nav a:nth-child(2){margin-left:auto}
+.kicker{font:700 .82rem/1.5 ui-monospace,Consolas,monospace;letter-spacing:.06em;color:var(--accent)}
+.lead{font-size:1.08rem;margin:.55rem 0 .1rem}
+.tiny{font-size:.9rem;color:var(--muted);line-height:1.56}
+.actions{display:flex;gap:.8rem 1.3rem;flex-wrap:wrap;align-items:center;margin:1.2rem 0 1.5rem}
+.actions a{display:inline-block}
+.primary{margin:0}
+.sheet{border:1px solid var(--line);background:var(--panel);padding:clamp(.95rem,2.9vw,1.7rem);border-radius:.7rem}
+.sheet h2{margin:0 0 .4rem;font-size:clamp(1.22rem,3vw,1.47rem)}
+.sheet p{margin:.4rem 0 .7rem}
+.axis,.wrapper{display:grid;grid-template-columns:minmax(12.5rem,1.1fr) minmax(0,2.15fr) minmax(8.8rem,.82fr);column-gap:1.15rem;align-items:center}
+.axis{margin-top:1.3rem;color:var(--muted);font: .88rem/1.5 ui-monospace,Consolas,monospace}
+.axis div:nth-child(2),.markers,.times{display:flex;justify-content:space-between;gap:.5rem}
+.axis div:last-child{text-align:right}
+.row{border-top:1px solid var(--line);padding:1rem 0 .85rem}
+h3{margin:0 0 .18rem;font-size:1.05rem;line-height:1.35}
+.mono,.times{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.times{font-size:.93rem;color:var(--muted);margin-top:.25rem;line-height:1.35}
+.strip{height:.94rem;background:#384964;border-radius:.24rem 0 0 .24rem;border-right:2px solid #f5f8ff;display:flex;overflow:hidden;position:relative}
+.strip span{height:100%;display:block;background:var(--accent);border-radius:.17rem}
+.strip::before{content:"";position:absolute;left:50%;height:100%;border-left:1px dashed #0e1524}
+#original .strip span{width:20%;background:#ffce98}
+#manual .strip span{width:80%}
+#reading .strip span{width:95%}
+#timed .strip span{width:98%;background:#ffce98}
+.note{text-align:right;font-size:.95rem;line-height:1.4}
+.note.problem{color:#ffce98}
+.note.ok{color:var(--accent)}
+.note a{display:inline-block;margin-top:.2rem;font-size:.93rem}
+details{color:var(--muted);font-size:.9rem;margin:.35rem 0 0}
+summary{max-width:max-content;cursor:pointer;text-decoration:underline;text-underline-offset:.25em}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+pre{padding:.8rem .95rem;background:var(--base);font:.9rem/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+code{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.legend{border-top:1px solid var(--line);padding-top:.75rem}
+.copy{max-width:48rem}
+.copy p{margin:.65rem 0}
+.copy h2{margin-top:1.55em}
+footer{border-top:1px solid var(--line);padding-top:1rem;margin-top:2rem}
+@media(max-width:47rem){
+ .axis{display:none}.wrapper{grid-template-columns:minmax(0,1fr) auto;gap:.68rem .75rem}
+ .graph{grid-row:2;grid-column:1/-1}
+ .row{padding:1rem 0}
+ .note{font-size:.9rem}
+ .times{font-size:.89rem}
+ main{padding-inline:.86rem}
+ .lead{font-size:1rem}
+ .sheet{padding:.95rem}
+ .note a{margin-top:.2rem}
+ .actions{margin:1rem 0 1.2rem}
+ nav{gap:.65rem}
+}
+@media(max-width:23rem){header{padding:.85rem}nav{font-size:.9rem;gap:.4rem}.sheet{padding:.8rem}.wrapper{grid-template-columns:1fr}.note{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.35rem;text-align:left}.note a{margin:0}.times{font-size:.82rem}}
+@media(forced-colors:active){.strip{border:1px solid CanvasText}.strip span{background:Highlight!important;forced-color-adjust:none}}
+
+</style>
+</head>
+<body>
+<header><nav aria-label="Caption Pace"><a href="https://jsksjosk199-lang.github.io/caption-pace/zh/">Caption Pace</a><a href="https://jsksjosk199-lang.github.io/caption-pace/guides/agent-video-toolkit/" lang="en" hreflang="en">English</a><a href="https://github.com/jsksjosk199-lang/caption-pace">GitHub ↗</a></nav></header>
+<main><article>
+<div class="kicker">字幕时间轴实测 · SRT / WebVTT</div>
+<h1><span>设了 1.6 秒，</span><span>为什么只剩 40 毫秒？</span></h1>
+<p class="lead">同样两句自编台词，对照手动改词尾和设置最短时长，看看两句之间还剩多少空白。</p>
+<div class="actions"><a class="primary" href="../../../guides/agent-video-toolkit/Caption-Pace-Timing-Lab.zip" download>下载四组练习文件</a><a href="https://jsksjosk199-lang.github.io/caption-pace/zh/guides/subtitle-reading-speed/">用自己的字幕算一遍 →</a></div>
+<section class="sheet">
+<h2>第二句都从第 2 秒开始</h2>
+<p class="tiny">彩色条是第一句的显示时间，深色部分是两句之间的空白。报告为英文，含 SRT 和 VTT 两份结果。</p>
+<div class="axis" aria-hidden="true"><div>导出方式</div><div><span>0 s</span><span>1 s</span><span>2 s</span></div><div>检查结果</div></div>
+<div class="row" id="original">
+  <div class="wrapper">
+    <div><h3>原始导出</h3><div class="tiny">默认分句</div></div>
+    <div class="graph">
+      <div class="strip" aria-hidden="true"><span></span></div>
+      <div class="times"><span>第一句 400 毫秒</span><strong>间隔 1,600 毫秒</strong></div>
+    </div>
+    <div class="note problem"><div>太快、太短</div><a href="../../../guides/agent-video-toolkit/reports/original.html" aria-label="原始导出的英文报告">查看报告 ↗</a></div>
+  </div>
+  <details>
+    <summary>展开字幕和参数</summary>
+    <p>第一句每秒 55 个字。</p>
+    <code>python tools/captions.py demo.captions.json --srt --vtt</code>
+    <pre><code>1
+00:00:00,000 --&gt; 00:00:00,400
+Keep this timing legible.
+
+2
+00:00:02,000 --&gt; 00:00:03,500
+Then check playback.</code></pre>
+  </details>
+</div>
+<div class="row" id="manual">
+  <div class="wrapper">
+    <div><h3>只改尾词时间</h3><div class="tiny">词尾改到 1.600 秒</div></div>
+    <div class="graph">
+      <div class="strip" aria-hidden="true"><span></span></div>
+      <div class="times"><span>第一句 1,600 毫秒</span><strong>间隔 400 毫秒</strong></div>
+    </div>
+    <div class="note ok"><div>未触发提示</div><a href="../../../guides/agent-video-toolkit/reports/manual.html" aria-label="只改尾词时间的英文报告">查看报告 ↗</a></div>
+  </div>
+  <details>
+    <summary>展开字幕和参数</summary>
+    <p>第一句每秒 13.75 个字。默认参数，先在副本里把第 4 个词的 endMs 从 400 调到 1600。</p>
+    <code>python tools/captions.py demo.captions.json --srt --vtt</code>
+    <pre><code>1
+00:00:00,000 --&gt; 00:00:01,600
+Keep this timing legible.
+
+2
+00:00:02,000 --&gt; 00:00:03,500
+Then check playback.</code></pre>
+  </details>
+</div>
+<div class="row" id="reading">
+  <div class="wrapper">
+    <div><h3>阅读模式</h3><div class="tiny">默认最短 1 秒</div></div>
+    <div class="graph">
+      <div class="strip" aria-hidden="true"><span></span></div>
+      <div class="times"><span>第一句 1,900 毫秒</span><strong>间隔 100 毫秒</strong></div>
+    </div>
+    <div class="note ok"><div>未触发提示</div><a href="../../../guides/agent-video-toolkit/reports/reading.html" aria-label="阅读模式的英文报告">查看报告 ↗</a></div>
+  </div>
+  <details>
+    <summary>展开字幕和参数</summary>
+    <p>第一句每秒 11.579 个字。</p>
+    <code>python tools/captions.py demo.captions.json --srt --vtt --cue-style reading</code>
+    <pre><code>1
+00:00:00,000 --&gt; 00:00:01,900
+Keep this timing legible.
+
+2
+00:00:02,000 --&gt; 00:00:04,400
+Then check playback.</code></pre>
+  </details>
+</div>
+<div class="row" id="timed">
+  <div class="wrapper">
+    <div><h3>阅读模式加长</h3><div class="tiny">最短时长设为 1.6 秒</div></div>
+    <div class="graph">
+      <div class="strip" aria-hidden="true"><span></span></div>
+      <div class="times"><span>第一句 1,960 毫秒</span><strong>间隔 40 毫秒</strong></div>
+    </div>
+    <div class="note problem"><div>间隔不足</div><a href="../../../guides/agent-video-toolkit/reports/timed.html" aria-label="阅读模式加长的英文报告">查看报告 ↗</a></div>
+  </div>
+  <details>
+    <summary>展开字幕和参数</summary>
+    <p>第一句每秒 11.224 个字。</p>
+    <code>python tools/captions.py demo.captions.json --srt --vtt --cue-style reading --min-duration 1.6</code>
+    <pre><code>1
+00:00:00,000 --&gt; 00:00:01,960
+Keep this timing legible.
+
+2
+00:00:02,000 --&gt; 00:00:04,500
+Then check playback.</code></pre>
+  </details>
+</div>
+<div class="legend tiny">每秒最多 18 个字符，每句至少显示 650 毫秒。两句之间若有空白，至少留 80 毫秒。检查条件可以调整。</div>
+</section>
+<section class="copy">
+<h2>同样写了 1.6，改动的位置不同</h2>
+<p>原句 “Keep this timing legible.” 算上句号有 22 个计数字符。默认按词导出时，它在 400 毫秒后消失，读速为每秒 55 个字符。把最后一个词的结束时间从 400 改到 1600 毫秒，读速降到每秒 13.75 个字符，下一句前还有 400 毫秒。</p>
+<p>再回到原始 JSON。打开阅读模式，导出器会在满足最短时长后，尝试让字幕多停留 900 毫秒。默认最短 1 秒，第一句就停到 1.9 秒。把最短时长调到 1.6 秒后，延长会碰到下一句前的边界，第一句停到 1.96 秒。用 2,000 减 1,960，间隔只剩 <strong>40 毫秒</strong>。</p>
+<p>两条字幕没有重叠。40 毫秒小于本例要求的 80 毫秒，所以会看到 <code>short-gap</code>。如果项目允许 40 毫秒，可用 <code>--min-gap-ms 40</code> 重新检查。如果要求 80 毫秒，请结合画面和原声调整时间。实际音频的词尾时间要以原声为准。</p>
+<h2>怎样复查</h2>
+<p>先打开第一组和第四组的报告，分别找到 <code>fast-reading</code> 和 <code>short-gap</code>。同一句话在 SRT 和 VTT 中各出现一次，报告包含两份格式的独立结果。每组下面都能查看完整 SRT 和导出参数。</p>
+<p>练习包的每个文件夹都有自编的时间数据、两种字幕和检查报告。JSON 保留正式版检查结果，HTML 用新版模板显示，仅调整英文单复数。要重跑导出命令，先复制练习文件，在可用的 Agent Video Toolkit 环境中操作。只检查现成字幕时，用浏览器或 Caption Pace 命令行即可。</p>
+<p><a href="https://github.com/jsksjosk199-lang/caption-pace/blob/main/docs/workflows/digital-samba-agent-video-toolkit.md">命令与复现步骤</a> · <a href="https://github.com/digitalsamba/agent-video-toolkit/blob/5643feb95b189c2a5cbf82e0f8653bd7a1fe8204/tools/captions.py#L327-L354">导出器的计时逻辑</a></p>
+<p class="tiny">使用 <a href="https://github.com/digitalsamba/agent-video-toolkit/releases/tag/v0.32.0">Agent Video Toolkit v0.32.0</a> 导出，再用 <a href="https://github.com/jsksjosk199-lang/caption-pace/releases/tag/v0.10.0">Caption Pace v0.10.0</a> 检查。所有台词和时间均为自编，未使用真实音频。实测由 Caption Pace 维护方完成。<a href="https://github.com/digitalsamba/agent-video-toolkit/issues/300#issuecomment-7510171959">对方维护者确认</a>社区扩展列名，未评测本工具。</p>
+
+</section>
+<footer><div class="actions"><a href="https://jsksjosk199-lang.github.io/caption-pace/zh/">检查完整字幕</a><a href="https://jsksjosk199-lang.github.io/caption-pace/zh/guides/subtitle-overlap/">检查重叠</a><a href="https://github.com/jsksjosk199-lang/caption-pace">GitHub 项目 ↗</a></div></footer>
+</article></main>
+</body>
+</html>

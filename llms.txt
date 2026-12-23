@@ -25,3 +25,5 @@
 - [字幕空行排错及 20 份公开字幕复测](https://jsksjosk199-lang.github.io/caption-pace/zh/guides/subtitle-blank-lines/)
 - [Subtitle reading speed calculator with SRT and WebVTT input](https://jsksjosk199-lang.github.io/caption-pace/guides/subtitle-reading-speed/)
 - [字幕读速计算器，换行、精简与时长对照](https://jsksjosk199-lang.github.io/caption-pace/zh/guides/subtitle-reading-speed/)
+- [Compare four Agent Video Toolkit exports and see why the gap shrinks](https://jsksjosk199-lang.github.io/caption-pace/guides/agent-video-toolkit/)
+- [四次字幕导出实测，1.6 秒的设置为什么留下 40 毫秒间隔](https://jsksjosk199-lang.github.io/caption-pace/zh/guides/agent-video-toolkit/)
