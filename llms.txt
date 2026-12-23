@@ -4,6 +4,8 @@
 
 - [Clean a batch of SRT and VTT files locally](https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/?example=batch)
 - [批量去重和导出字幕](https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/?example=batch)
+- [Turn SRT and WebVTT into PNG cards and timestamped Markdown notes](https://jsksjosk199-lang.github.io/caption-pace/notes/?lang=en)
+- [字幕摘录与台词卡片](https://jsksjosk199-lang.github.io/caption-pace/notes/?lang=zh)
 - [Browser checker](https://jsksjosk199-lang.github.io/caption-pace/)
 - [中文版字幕检查器](https://jsksjosk199-lang.github.io/caption-pace/zh/)
 - [Find subtitle overlaps](https://jsksjosk199-lang.github.io/caption-pace/guides/subtitle-overlap/)
