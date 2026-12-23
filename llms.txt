@@ -29,3 +29,5 @@
 - [四次字幕导出实测，1.6 秒的设置为什么留下 40 毫秒间隔](https://jsksjosk199-lang.github.io/caption-pace/zh/guides/agent-video-toolkit/)
 - [Whisper 逐词高亮转普通字幕](https://jsksjosk199-lang.github.io/caption-pace/zh/whisper-highlights/)
 - [Convert Whisper word highlights to plain SRT or WebVTT](https://jsksjosk199-lang.github.io/caption-pace/whisper-highlights/)
+- [七组 SRT 和 WebVTT 离线练习](https://jsksjosk199-lang.github.io/caption-pace/zh/practice/)
+- [Seven SRT and WebVTT exercises with an offline ZIP](https://jsksjosk199-lang.github.io/caption-pace/practice/)

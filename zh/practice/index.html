@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-yS3VJueuzH9ZQQo1FmJPG6HQDzNnw2jawFxMA5Oso3k='; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,"><title>字幕练习室 · Caption Pace</title><meta name="description" content="用七组示例学习处理 SRT 与 WebVTT。逐词还原、滚动去重、时间轴检查和台词摘录都能在浏览器里完成。"><link rel="canonical" href="https://jsksjosk199-lang.github.io/caption-pace/zh/practice/">
+<link rel="alternate" hreflang="en" href="https://jsksjosk199-lang.github.io/caption-pace/practice/"><link rel="alternate" hreflang="zh-CN" href="https://jsksjosk199-lang.github.io/caption-pace/zh/practice/"><link rel="alternate" hreflang="x-default" href="https://jsksjosk199-lang.github.io/caption-pace/practice/">
+<meta property="og:description" content="用七组示例学习处理 SRT 与 WebVTT。逐词还原、滚动去重、时间轴检查和台词摘录都能在浏览器里完成。"><meta property="og:title" content="字幕练习室 · Caption Pace"><meta property="og:url" content="https://jsksjosk199-lang.github.io/caption-pace/zh/practice/"><meta property="og:type" content="website">
+<style>:root{color-scheme:dark;--bg:#0c1421;--panel:#131f31;--line:#2d405c;--ink:#f3f7fe;--muted:#b6c6db;--green:#d0fb8b;--amber:#ffd7ac;font-family:system-ui,"Microsoft YaHei UI","PingFang SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+#fallback img{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--line);border-radius:.75rem}
+#replay{display:block;font:inherit;font-weight:700;cursor:pointer;min-height:44px;margin:0 0 .7rem;padding:.5rem 1rem;border:0;border-radius:.6rem;color:var(--bg);background:var(--green)}
+#replay:focus-visible{outline:3px solid #f9c780;outline-offset:4px}
+body{margin:0;font-size:16px}
+main,header,footer{width:min(1140px,91%);margin:auto}
+a{color:var(--green);text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:white}
+a:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid #f9c780;outline-offset:5px}
+header,nav,.tools,.links,.brand{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+header{padding:1.1rem 0;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{color:var(--ink);font-weight:790;letter-spacing:-.03em;font-size:1.15rem;gap:.7rem}
+.mark{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:32px;width:32px;background:var(--green);border-radius:10px}
+.mark i{width:3px;height:9px;background:var(--bg);border-radius:1rem}.mark i:nth-child(2){height:20px}.mark i:nth-child(3){height:14px}
+nav a{font-size:.94rem;padding:.35rem 0}
+.hero,.cards{display:grid;gap:clamp(24px,4vw,64px);align-items:center}
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);padding:clamp(2.1rem,6.5vw,5.5rem) 0 2.6rem}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2.1rem,4.4vw,3.9rem);font-weight:810;line-height:1.14;letter-spacing:-.045em;margin:.65rem 0 1.1rem;text-wrap:balance}
+h2{font-size:clamp(1.4rem,2.25vw,2rem);letter-spacing:-.035em;line-height:1.25}
+h3{font-size:1.22rem;line-height:1.4;margin:.5rem 0}
+p,li,figcaption,footer{color:var(--muted)}
+strong{color:var(--ink)}
+.kicker,.number{color:var(--green);font-size:.8rem;letter-spacing:.08em;font-weight:720}
+.lead{font-size:1.08rem;line-height:1.7}
+.tools{margin:1.4rem 0 .9rem;gap:.6rem}
+.cta{padding:.7rem 1.05rem;border:1px solid #576f8f;border-radius:.6rem;display:inline-block;color:var(--ink);text-decoration:none;font-weight:730}
+.primary,.primary:hover{background:var(--green);color:#182608;border-color:var(--green)}
+.cta:hover{box-shadow:0 0 0 2px #85c98e}
+.small,figcaption,footer{font-size:.92rem}
+figure{margin:0}
+video{width:100%;height:auto;aspect-ratio:16/9;display:block;background:var(--panel);border-radius:.75rem;border:1px solid var(--line)}
+figcaption{margin-top:.5rem}
+section{border-top:1px solid var(--line);padding:2.25rem 0;scroll-margin:1rem}
+.cards{margin-top:1.4rem;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem;align-items:stretch}
+article{display:flex;flex-direction:column;border-top:3px solid #6d89ad;background:var(--panel);border-radius:0 0 .65rem .65rem;padding:1.3rem;min-width:0;overflow-wrap:anywhere}
+article:nth-child(2){border-top-color:var(--amber)}
+article:nth-child(3){border-top-color:var(--green)}
+article:nth-child(4){border-top-color:#bba6ff}
+article p{margin-bottom:1rem}
+article a{margin-top:auto;align-self:start;font-weight:650}
+aside{padding:1.2rem 0 0;max-width:90ch;color:var(--muted)}
+details{padding:1rem 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:660}
+summary::marker{color:var(--green)}
+details p,details .links{margin-top:.65rem;max-width:85ch}
+.links{gap:.45rem 1.2rem}
+code{font-family:ui-monospace,Consolas,monospace;background:#1d2d43;border-radius:.25rem;padding:.12rem .3rem;color:var(--ink);font-size:.93em;overflow-wrap:anywhere}
+ol{padding-left:1.5rem}li{padding:.25em 0}
+footer{padding:1.25rem 0 3.4rem}
+@media(max-width:930px){.hero{grid-template-columns:1fr}.hero h1{max-width:20ch}.cards{grid-template-columns:1fr}article{padding:1.1rem}.lead{max-width:62ch}.hero{gap:1.75rem}.hero figure{max-width:710px}}
+@media(max-width:540px){body{font-size:15px}header{gap:.5rem}nav{width:100%;justify-content:space-between;gap:.5rem}nav a{font-size:.9rem}.hero{padding:1.9rem 0}.lead{font-size:1rem}.cta{padding:.72rem .8rem}.small,figcaption,footer{font-size:.88rem}section{padding:1.65rem 0}h1{font-size:2.15rem}}
+@media (min-width:680px) and (max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.sheet{padding:1.1rem 1.4rem;background:#101e30;border:1px solid var(--line);border-radius:.8rem}
+.sheet p{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem 1rem;color:var(--ink);margin:.4rem 0}
+.sheet time{min-width:7.3rem;color:#b4cbe7;font: .91rem/1.5 ui-monospace,Consolas,monospace}
+.sheet u{text-decoration:underline 3px var(--green);text-underline-offset:.3rem}
+.sheet .n{padding:.55rem 0;color:var(--green);font-size:.82rem;font-weight:700;letter-spacing:.06em}
+.sheet .n.after{margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--line)}
+.sheet .after+p,.sheet .after+p+p{color:var(--green)}
+.hero{padding-top:clamp(1.5rem,4.1vw,3.35rem);gap:clamp(1.35rem,3vw,3rem)}
+.hero h1{font-size:clamp(1.95rem,4.1vw,3.45rem);line-height:1.15}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+article details{border-bottom:0;padding:.1rem 0 1.05rem}article summary{color:var(--muted);font-size:.94rem}
+article details p{margin-bottom:.25rem;color:var(--ink);font-size:.94rem}
+article a{padding-top:.5rem}
+article:nth-child(5){border-color:#65c9d9}article:nth-child(6){border-color:#f2afab}
+.brand{font-size:1.12rem}h2,.lead{text-wrap:balance}#checksum{white-space:nowrap}
+#files h2{margin-bottom:.78rem}#files>p+p,#files>.links{margin-top:.64rem}
+@media(max-width:950px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:670px){.cards{grid-template-columns:1fr}.sheet{padding:.85rem 1rem}.sheet p{gap:.15rem .6rem}.sheet time{font-size:.85rem}.sheet .n{padding-top:.25rem}.sheet .n.after{margin-top:.8rem}.hero h1{font-size:clamp(1.85rem,7.3vw,2.45rem)}}
+@media(max-width:380px){.sheet p{display:grid;gap:.1rem}.hero h1{font-size:1.8rem}}
+</style></head><body>
+<header><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Caption Pace</div><nav>
+<a href="#more" rel="noreferrer">更多练习</a><a href="#files" rel="noreferrer">文件说明</a><a id="other" href="https://jsksjosk199-lang.github.io/caption-pace/practice/" rel="noreferrer">English</a><a href="https://github.com/jsksjosk199-lang/caption-pace" rel="noreferrer">GitHub ↗</a></nav></header>
+<main>
+<div class="hero">
+<div><div class="kicker">在线练习 · 附离线工具 · SRT / WebVTT</div>
+<h1>字幕有 12 条。<br>到底说了几句？</h1>
+<p class="lead">合成语音说了两遍“请关门”，接着说“宝宝在睡觉”。Whisper 每高亮一个词就重复整句。试着保留两次请求的时间。</p>
+<div class="tools"><a id="word" class="cta primary" href="https://jsksjosk199-lang.github.io/caption-pace/zh/whisper-highlights/" rel="noreferrer">01 · 还原逐词字幕</a><a id="archive" class="cta" href="https://jsksjosk199-lang.github.io/caption-pace/practice/Caption-Pace-Offline-Lab.zip" rel="noreferrer">下载离线包 · 410 KiB</a></div>
+<p class="small">解压 ZIP，打开 index.html 即可离线练习。 <a id="checksum" href="https://jsksjosk199-lang.github.io/caption-pace/practice/Caption-Pace-Offline-Lab.zip.sha256" rel="noreferrer">核对 SHA-256</a></p></div>
+<div class="sheet"><div class="n">第一句话 · 四次高亮的起点</div><p><time>00.000 s</time><span lang="en"><u>Please</u> close the door.</span></p><p><time>00.800 s</time><span lang="en">Please <u>close</u> the door.</span></p><p><time>01.160 s</time><span lang="en">Please close <u>the</u> door.</span></p><p><time>02.900 s</time><span lang="en">Please close the <u>door.</u></span></p>
+<div class="n after">还原后 · 三次发言的起止时间（秒）</div><p><time>00.000–02.900</time><span lang="en">Please close the door.</span></p><p><time>02.900–05.480</time><span lang="en">Please close the door.</span></p><p><time>05.500–06.880</time><span lang="en">The baby is sleeping.</span></p></div>
+</div>
+<section id="more"><h2>你的字幕遇到了哪种情况？</h2><div class="cards"><article><div class="number">02</div><h3>同一行又出现了</h3><p>一句话滚动出现，另一句“等等！”说了两遍。下载 ZIP，对照两个 TXT。</p><details><summary>看对照结果</summary><p>第一份由六行变三行，第二份保留两行。一共六个输出文件。</p></details><a id="batch" href="https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/?example=batch" rel="noreferrer">对比两份字幕 →</a></article><article><div class="number">03</div><h3>有一份字幕被跳过</h3><p>第一份 SRT 的时间码和台词之间有一个空行。确认第 3 行的修正，再试试撤销。</p><details><summary>看对照结果</summary><p>可导出数由 1 变 2，撤销后回到 1。只改副本。</p></details><a id="repair" href="https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/?example=repair" rel="noreferrer">试一次修正 →</a></article><article><div class="number">04</div><h3>字幕换行后还是读不完</h3><p>显示时间固定为 1.2 秒。先分行，再试精简，比较读速。</p><details><summary>看对照结果</summary><p>分行后仍是每秒 16.667 个字，精简后降至 8.333。</p></details><a id="reading" href="https://jsksjosk199-lang.github.io/caption-pace/zh/guides/subtitle-reading-speed/" rel="noreferrer">算一次读速 →</a></article><article><div class="number">05</div><h3>两句字幕撞在一起</h3><p>查看示例的重叠提示。再导入练习 01 还原的 SRT，检查两句之间的空隙。</p><details><summary>看对照结果</summary><p>示例里下一句提早 140 毫秒出现。练习 01 最后两句相隔 20 毫秒，仍需试听确认。</p></details><a id="timing" href="https://jsksjosk199-lang.github.io/caption-pace/zh/?example=overlap" rel="noreferrer">定位重叠 →</a></article><article><div class="number">06</div><h3>同样是 1.6 秒，结果却不同</h3><p>对比修改最后一个词的时间和设置最短显示时长，再看下一句前还剩多久。</p><details><summary>看对照结果</summary><p>改词尾留下 400 毫秒，设置最短时长留下 40 毫秒。第二句都在第 2 秒开始。</p></details><a id="gap" href="https://jsksjosk199-lang.github.io/caption-pace/zh/guides/agent-video-toolkit/" rel="noreferrer">核对四组导出 →</a></article><article><div class="number">07</div><h3>把原话做成可查的笔记</h3><p>用火车示例保存一张台词卡。回到笔记，选中所有行，导出 Markdown。</p><details><summary>看对照结果</summary><p>第 6 秒和第 8 秒各有一声“等等！”。两条时间码都在笔记里。</p></details><a id="notes" href="https://jsksjosk199-lang.github.io/caption-pace/notes/?lang=zh&amp;example=train" rel="noreferrer">摘录台词 →</a></article></div></section>
+<section id="files"><h2>用自己的字幕时</h2><p>每个工具都有示例。用自己的文件时请保留原件，并在发布前逐条核对改动。练习无需下载音频、模型或第三方字幕。</p>
+<p>逐词工具一次读一份 UTF-8 SRT 或 WebVTT，最多 5 MiB、2 万条。它只合并文字相同、时间相接且下划线移动完整的一组，普通重复句仍保留。</p><details><summary>离线包里有什么？</summary><p>examples 文件夹里有滚动字幕、重复说话和空行错误的原件与参考结果。whisper 文件夹里有移动下划线和普通字幕两种导出，附原始词级时间。timing 文件夹里有四组对照。</p><p>工具页内的外部链接和 GitHub 需要联网。离线切换中英文请回到本页。工具包不含命令行程序和教学视频。</p>
+<p>去重与空行修正采用浏览器预览版 0.4.0，时间轴检查器采用正式版 0.10.0。逐词还原和读速使用单独的网页工具。</p></details>
+<p class="links"><a href="https://github.com/jsksjosk199-lang/caption-pace" rel="noreferrer">在 GitHub 收藏项目 ↗</a><a href="https://github.com/jsksjosk199-lang/caption-pace/releases/tag/cleaner-v0.4.0" rel="noreferrer">带视频的原起步包 ↗</a><a href="https://github.com/jsksjosk199-lang/caption-pace/blob/35043d7eba471de6def274a3148d4dbbe72a9343/docs/workflows/whisper.zh-CN.md" rel="noreferrer">还原示例来源 ↗</a></p></section></main>
+<footer>Caption Pace · MIT · 练习使用自编台词。</footer>
+</body></html>

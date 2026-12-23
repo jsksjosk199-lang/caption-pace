@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'sha256-yS3VJueuzH9ZQQo1FmJPG6HQDzNnw2jawFxMA5Oso3k='; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,"><title>Subtitle practice lab · Caption Pace</title><meta name="description" content="Try seven hands-on SRT and WebVTT exercises in a browser. Recover Whisper highlights, clean rolling captions, check timing and save quotes."><link rel="canonical" href="https://jsksjosk199-lang.github.io/caption-pace/practice/">
+<link rel="alternate" hreflang="en" href="https://jsksjosk199-lang.github.io/caption-pace/practice/"><link rel="alternate" hreflang="zh-CN" href="https://jsksjosk199-lang.github.io/caption-pace/zh/practice/"><link rel="alternate" hreflang="x-default" href="https://jsksjosk199-lang.github.io/caption-pace/practice/">
+<meta property="og:description" content="Try seven hands-on SRT and WebVTT exercises in a browser. Recover Whisper highlights, clean rolling captions, check timing and save quotes."><meta property="og:title" content="Subtitle practice lab · Caption Pace"><meta property="og:url" content="https://jsksjosk199-lang.github.io/caption-pace/practice/"><meta property="og:type" content="website">
+<style>:root{color-scheme:dark;--bg:#0c1421;--panel:#131f31;--line:#2d405c;--ink:#f3f7fe;--muted:#b6c6db;--green:#d0fb8b;--amber:#ffd7ac;font-family:system-ui,"Microsoft YaHei UI","PingFang SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+#fallback img{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--line);border-radius:.75rem}
+#replay{display:block;font:inherit;font-weight:700;cursor:pointer;min-height:44px;margin:0 0 .7rem;padding:.5rem 1rem;border:0;border-radius:.6rem;color:var(--bg);background:var(--green)}
+#replay:focus-visible{outline:3px solid #f9c780;outline-offset:4px}
+body{margin:0;font-size:16px}
+main,header,footer{width:min(1140px,91%);margin:auto}
+a{color:var(--green);text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:white}
+a:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid #f9c780;outline-offset:5px}
+header,nav,.tools,.links,.brand{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+header{padding:1.1rem 0;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{color:var(--ink);font-weight:790;letter-spacing:-.03em;font-size:1.15rem;gap:.7rem}
+.mark{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:32px;width:32px;background:var(--green);border-radius:10px}
+.mark i{width:3px;height:9px;background:var(--bg);border-radius:1rem}.mark i:nth-child(2){height:20px}.mark i:nth-child(3){height:14px}
+nav a{font-size:.94rem;padding:.35rem 0}
+.hero,.cards{display:grid;gap:clamp(24px,4vw,64px);align-items:center}
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);padding:clamp(2.1rem,6.5vw,5.5rem) 0 2.6rem}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2.1rem,4.4vw,3.9rem);font-weight:810;line-height:1.14;letter-spacing:-.045em;margin:.65rem 0 1.1rem;text-wrap:balance}
+h2{font-size:clamp(1.4rem,2.25vw,2rem);letter-spacing:-.035em;line-height:1.25}
+h3{font-size:1.22rem;line-height:1.4;margin:.5rem 0}
+p,li,figcaption,footer{color:var(--muted)}
+strong{color:var(--ink)}
+.kicker,.number{color:var(--green);font-size:.8rem;letter-spacing:.08em;font-weight:720}
+.lead{font-size:1.08rem;line-height:1.7}
+.tools{margin:1.4rem 0 .9rem;gap:.6rem}
+.cta{padding:.7rem 1.05rem;border:1px solid #576f8f;border-radius:.6rem;display:inline-block;color:var(--ink);text-decoration:none;font-weight:730}
+.primary,.primary:hover{background:var(--green);color:#182608;border-color:var(--green)}
+.cta:hover{box-shadow:0 0 0 2px #85c98e}
+.small,figcaption,footer{font-size:.92rem}
+figure{margin:0}
+video{width:100%;height:auto;aspect-ratio:16/9;display:block;background:var(--panel);border-radius:.75rem;border:1px solid var(--line)}
+figcaption{margin-top:.5rem}
+section{border-top:1px solid var(--line);padding:2.25rem 0;scroll-margin:1rem}
+.cards{margin-top:1.4rem;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem;align-items:stretch}
+article{display:flex;flex-direction:column;border-top:3px solid #6d89ad;background:var(--panel);border-radius:0 0 .65rem .65rem;padding:1.3rem;min-width:0;overflow-wrap:anywhere}
+article:nth-child(2){border-top-color:var(--amber)}
+article:nth-child(3){border-top-color:var(--green)}
+article:nth-child(4){border-top-color:#bba6ff}
+article p{margin-bottom:1rem}
+article a{margin-top:auto;align-self:start;font-weight:650}
+aside{padding:1.2rem 0 0;max-width:90ch;color:var(--muted)}
+details{padding:1rem 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:660}
+summary::marker{color:var(--green)}
+details p,details .links{margin-top:.65rem;max-width:85ch}
+.links{gap:.45rem 1.2rem}
+code{font-family:ui-monospace,Consolas,monospace;background:#1d2d43;border-radius:.25rem;padding:.12rem .3rem;color:var(--ink);font-size:.93em;overflow-wrap:anywhere}
+ol{padding-left:1.5rem}li{padding:.25em 0}
+footer{padding:1.25rem 0 3.4rem}
+@media(max-width:930px){.hero{grid-template-columns:1fr}.hero h1{max-width:20ch}.cards{grid-template-columns:1fr}article{padding:1.1rem}.lead{max-width:62ch}.hero{gap:1.75rem}.hero figure{max-width:710px}}
+@media(max-width:540px){body{font-size:15px}header{gap:.5rem}nav{width:100%;justify-content:space-between;gap:.5rem}nav a{font-size:.9rem}.hero{padding:1.9rem 0}.lead{font-size:1rem}.cta{padding:.72rem .8rem}.small,figcaption,footer{font-size:.88rem}section{padding:1.65rem 0}h1{font-size:2.15rem}}
+@media (min-width:680px) and (max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.sheet{padding:1.1rem 1.4rem;background:#101e30;border:1px solid var(--line);border-radius:.8rem}
+.sheet p{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem 1rem;color:var(--ink);margin:.4rem 0}
+.sheet time{min-width:7.3rem;color:#b4cbe7;font: .91rem/1.5 ui-monospace,Consolas,monospace}
+.sheet u{text-decoration:underline 3px var(--green);text-underline-offset:.3rem}
+.sheet .n{padding:.55rem 0;color:var(--green);font-size:.82rem;font-weight:700;letter-spacing:.06em}
+.sheet .n.after{margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--line)}
+.sheet .after+p,.sheet .after+p+p{color:var(--green)}
+.hero{padding-top:clamp(1.5rem,4.1vw,3.35rem);gap:clamp(1.35rem,3vw,3rem)}
+.hero h1{font-size:clamp(1.95rem,4.1vw,3.45rem);line-height:1.15}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+article details{border-bottom:0;padding:.1rem 0 1.05rem}article summary{color:var(--muted);font-size:.94rem}
+article details p{margin-bottom:.25rem;color:var(--ink);font-size:.94rem}
+article a{padding-top:.5rem}
+article:nth-child(5){border-color:#65c9d9}article:nth-child(6){border-color:#f2afab}
+.brand{font-size:1.12rem}h2,.lead{text-wrap:balance}#checksum{white-space:nowrap}
+#files h2{margin-bottom:.78rem}#files>p+p,#files>.links{margin-top:.64rem}
+@media(max-width:950px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:670px){.cards{grid-template-columns:1fr}.sheet{padding:.85rem 1rem}.sheet p{gap:.15rem .6rem}.sheet time{font-size:.85rem}.sheet .n{padding-top:.25rem}.sheet .n.after{margin-top:.8rem}.hero h1{font-size:clamp(1.85rem,7.3vw,2.45rem)}}
+@media(max-width:380px){.sheet p{display:grid;gap:.1rem}.hero h1{font-size:1.8rem}}
+</style></head><body>
+<header><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Caption Pace</div><nav>
+<a href="#more" rel="noreferrer">Exercises</a><a href="#files" rel="noreferrer">Files</a><a id="other" href="https://jsksjosk199-lang.github.io/caption-pace/zh/practice/" rel="noreferrer">中文</a><a href="https://github.com/jsksjosk199-lang/caption-pace" rel="noreferrer">GitHub ↗</a></nav></header>
+<main>
+<div class="hero">
+<div><div class="kicker">ONLINE + OFFLINE · SRT / WebVTT</div>
+<h1>Twelve captions.<br>How many lines?</h1>
+<p class="lead">A synthetic voice says “Please close the door.” twice, then “The baby is sleeping.” Whisper repeats the sentence to underline each word. Keep both requests as you restore the lines.</p>
+<div class="tools"><a id="word" class="cta primary" href="https://jsksjosk199-lang.github.io/caption-pace/whisper-highlights/" rel="noreferrer">01 · Restore the lines</a><a id="archive" class="cta" href="https://jsksjosk199-lang.github.io/caption-pace/practice/Caption-Pace-Offline-Lab.zip" rel="noreferrer">Offline ZIP · 410 KiB</a></div>
+<p class="small">Extract the ZIP and open en.html to work offline. <a id="checksum" href="https://jsksjosk199-lang.github.io/caption-pace/practice/Caption-Pace-Offline-Lab.zip.sha256" rel="noreferrer">Verify SHA-256</a></p></div>
+<div class="sheet"><div class="n">FIRST SENTENCE · FOUR HIGHLIGHT STARTS</div><p><time>00.000 s</time><span lang="en"><u>Please</u> close the door.</span></p><p><time>00.800 s</time><span lang="en">Please <u>close</u> the door.</span></p><p><time>01.160 s</time><span lang="en">Please close <u>the</u> door.</span></p><p><time>02.900 s</time><span lang="en">Please close the <u>door.</u></span></p>
+<div class="n after">AFTER · THREE CUES IN SECONDS</div><p><time>00.000–02.900</time><span lang="en">Please close the door.</span></p><p><time>02.900–05.480</time><span lang="en">Please close the door.</span></p><p><time>05.500–06.880</time><span lang="en">The baby is sleeping.</span></p></div>
+</div>
+<section id="more"><h2>What happened to your subtitles?</h2><div class="cards"><article><div class="number">02</div><h3>A line keeps coming back</h3><p>One track scrolls. In the other, someone calls “Wait!” twice. Download the ZIP and compare the two TXT files.</p><details><summary>Check the result</summary><p>Six lines become three in the first track. Both calls stay in the second. The archive contains six files.</p></details><a id="batch" href="https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/?example=batch" rel="noreferrer">Compare two tracks →</a></article><article><div class="number">03</div><h3>One file was skipped</h3><p>Check line 3. A blank separates the timing from the dialogue. Accept the proposed edit, then undo it.</p><details><summary>Check the result</summary><p>The number of exportable tracks goes from one to two and back to one. The original stays intact.</p></details><a id="repair" href="https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/?example=repair" rel="noreferrer">Review the blank line →</a></article><article><div class="number">04</div><h3>The split line is still too fast</h3><p>Keep the display time at 1.2 seconds. Try splitting the line, then shorten it. Watch the reading speed.</p><details><summary>Check the result</summary><p>The split leaves the rate at 39.167 characters per second. The shorter line brings it down to 15.833.</p></details><a id="reading" href="https://jsksjosk199-lang.github.io/caption-pace/guides/subtitle-reading-speed/" rel="noreferrer">Try the calculator →</a></article><article><div class="number">05</div><h3>Two subtitles overlap</h3><p>Find the overlap in the sample. Then load the SRT saved in exercise 01 and check the gap between lines.</p><details><summary>Check the result</summary><p>The next sample cue starts 140 ms early. The last two lines from exercise 01 have a 20 ms gap worth reviewing.</p></details><a id="timing" href="https://jsksjosk199-lang.github.io/caption-pace/?example=overlap" rel="noreferrer">Find the overlap →</a></article><article><div class="number">06</div><h3>Two ways to set 1.6 seconds</h3><p>Compare editing a word end with choosing a minimum cue duration. Check the gap before the next line.</p><details><summary>Check the result</summary><p>Changing the word end leaves 400 ms. The minimum duration leaves 40 ms. Both second cues start at 2 seconds.</p></details><a id="gap" href="https://jsksjosk199-lang.github.io/caption-pace/guides/agent-video-toolkit/" rel="noreferrer">Compare four exports →</a></article><article><div class="number">07</div><h3>Keep a quote with its timestamp</h3><p>Save a quote card from the train example. Switch back to notes, select all lines and export Markdown.</p><details><summary>Check the result</summary><p>The two calls of “Wait!” keep their timestamps at 00:06 and 00:08.</p></details><a id="notes" href="https://jsksjosk199-lang.github.io/caption-pace/notes/?lang=en&amp;example=train" rel="noreferrer">Take notes →</a></article></div></section>
+<section id="files"><h2>Working with your own files</h2><p>Each tool includes examples. Keep originals and review all edits before publishing. No audio download, model or third-party subtitle file is needed for the exercises.</p>
+<p>The highlight tool accepts one UTF-8 SRT or WebVTT file, up to 5 MiB and 20,000 cues. It merges only a complete underline pass with matching text and touching times. Ordinary repeated lines stay separate.</p><details><summary>What is in the ZIP?</summary><p>The examples folder holds inputs and expected outputs for rolling lines, spoken repeats and blank-line repairs. The whisper folder contains highlighted and plain exports with the original word times. The timing folder holds four export comparisons.</p><p>External links and GitHub need a connection. Return here to switch languages offline. The practice ZIP contains no CLI programs or tutorial videos.</p>
+<p>The cleaner uses preview 0.4.0. The checker is stable 0.10.0. Highlight recovery and reading speed use separate browser tools.</p></details>
+<p class="links"><a href="https://github.com/jsksjosk199-lang/caption-pace" rel="noreferrer">Save the project on GitHub ↗</a><a href="https://github.com/jsksjosk199-lang/caption-pace/releases/tag/cleaner-v0.4.0" rel="noreferrer">Starter kit with videos ↗</a><a href="https://github.com/jsksjosk199-lang/caption-pace/blob/35043d7eba471de6def274a3148d4dbbe72a9343/docs/workflows/whisper.md" rel="noreferrer">Reproduce the example ↗</a></p></section></main>
+<footer>Caption Pace · MIT · All practice dialogue is fictional.</footer>
+</body></html>
