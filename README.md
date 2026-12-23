@@ -16,9 +16,21 @@ If a line keeps coming back at the top of the next caption, [open the working ex
 
 [Download the standalone English cleaner](https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.3.0/caption-pace-cleaner.en.html) · [中文离线版](https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.3.0/caption-pace-cleaner.zh-CN.html) · [Preview release and checksums](https://github.com/jsksjosk199-lang/caption-pace/releases/tag/cleaner-v0.3.0). Open either HTML file directly in your browser.
 
-For scripts, run the same cleanup from a checkout with Node.js 22+ and no npm install.
+## Clean files with Python or yt-dlp
+
+Download [caption-pace.pyz](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace.pyz) and run it with Python 3.10+. No installation step. Replace the two filenames with yours.
 
 ~~~sh
+python caption-pace.pyz clean lesson.en.vtt lesson.zh.srt --dry-run
+python caption-pace.pyz clean lesson.en.vtt lesson.zh.srt
+~~~
+
+The first command previews counts. The second saves TXT, SRT and VTT copies alongside each original. Existing files are protected. For a subtitle job in yt-dlp, [install the optional postprocessor and run its two-track offline test](docs/yt-dlp.md).
+
+From a source checkout, use Python or Node.js 22+.
+
+~~~sh
+python -m caption_pace clean examples/rolling.vtt --format txt --stdout
 node tools/clean-captions.mjs examples/rolling.vtt txt
 node tools/clean-captions.mjs examples/rolling.vtt srt > cleaned.srt
 ~~~
@@ -55,7 +67,7 @@ Listed in [Agent Video Toolkit's community add-ons](https://github.com/digitalsa
 
 ## Offline checker
 
-Download the [English HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.9.1/caption-pace-offline.en.html), [Simplified Chinese HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.9.1/caption-pace-offline.zh-CN.html), or [both languages in a ZIP](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.9.1/caption-pace-offline.zip). Open the HTML in your browser to check and export captions even when the first launch is offline. The ZIP includes both files. Extract it before opening them.
+Download the [English HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace-offline.en.html), [Simplified Chinese HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace-offline.zh-CN.html), or [both languages in a ZIP](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace-offline.zip). Open the HTML in your browser to check and export captions even when the first launch is offline. The ZIP includes both files. Extract it before opening them.
 
 To build the two pages from source, run `python site/build-offline.py --output dist` from the repository root.
 
@@ -64,7 +76,7 @@ To build the two pages from source, run `python site/build-offline.py --output d
 Run Caption Pace on a local subtitle file with `uvx`. The first run fetches the pinned wheel from GitHub. [Install uv to get `uvx`](https://docs.astral.sh/uv/getting-started/installation/)
 
 ~~~sh
-uvx --no-index --from https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.9.1/caption_pace-0.9.1-py3-none-any.whl caption-pace episode.srt --format html -o review.html
+uvx --no-index --from https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption_pace-0.10.0-py3-none-any.whl caption-pace episode.srt --format html -o review.html
 ~~~
 
 Replace `episode.srt` with your file path and open `review.html` in a browser. Exit code `1` means the report was written with findings.

@@ -106,6 +106,33 @@ test("the browser entry point parses before bundling", () => {
   assert.equal(result.status, 0, result.stderr);
 });
 
+test("the Python cleaner and browser export the same multilingual fixtures", () => {
+  const samples = [
+    input,
+    track(cue(0, 1000, "等等！"), cue(1000, 2000, "等等！")),
+    track(cue(0, 1000, "Cafe\u0301"), cue(1250, 2100, "Café\n撮りましょう")),
+    track(cue(0, 1200, "١\n٢\n٣"), cue(1200, 2200, "٢\n٣\n٤")),
+    track(cue(0, 1100, "<v A>Wait</v>"), cue(1100, 2500, "<v B>Wait</v>\nOK")),
+    track(cue(0, 1000, "R&amp;D &lt;b&gt;"), cue(1251, 2100, "R&amp;D &lt;b&gt;\nEnd")),
+    "1\n123:01:03,123 --> 123:01:05,001\n<i>Yes</i>\n\n2\n123:01:05,001 --> 123:01:06,201\nYes\nNo",
+  ];
+  const expected = samples.map(source => {
+    const {cues, removed} = run(source);
+    return [removed, ...["txt", "srt", "vtt"].map(fmt => renderTrack(cues, fmt))];
+  });
+  const python = process.env.PYTHON ?? (process.platform === "win32" ? "python" : "python3");
+  const compare = [
+    "import json, sys",
+    "from caption_pace.cleaner import clean, render, FORMATS",
+    "data = json.load(sys.stdin.buffer)",
+    "print(json.dumps([[t.removed, *(render(t, f) for f in FORMATS)] for t in map(clean, data)]))",
+  ].join("\n");
+  const result = spawnSync(python, ["-c", compare], {cwd: fileURLToPath(new URL("..", import.meta.url)),
+    input: JSON.stringify(samples), encoding: "utf8"});
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(JSON.parse(result.stdout), expected);
+});
+
 test("batch outputs use flat, unique names and preserve real repeats", async () => {
   const bytes = new TextEncoder();
   const twice = track(cue(0, 1000, "Wait!"), cue(1000, 2000, "Wait!"));

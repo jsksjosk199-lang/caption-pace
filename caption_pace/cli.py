@@ -10,6 +10,7 @@ from tempfile import NamedTemporaryFile
 
 from . import __version__
 from .audit import Limits, analyze
+from .cleaner import FORMATS, read_track, render, write_copies
 from .report import html_report, text_report
 
 MAX_FILE_BYTES = 10 * 1024 * 1024
@@ -54,7 +55,9 @@ def _write(path: Path, content: str) -> None:
 
 
 def _parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Review timing and reading pace in SRT and WebVTT subtitles.")
+    parser = argparse.ArgumentParser(
+        description="Review timing and reading pace in SRT and WebVTT subtitles.",
+        epilog="To remove rolling subtitle lines instead, run caption-pace clean --help.")
     parser.add_argument("--version", action="version", version=f"caption-pace {__version__}")
     parser.add_argument("files", type=Path, nargs="+", help=".srt and UTF-8 .vtt files")
     parser.add_argument("--srt-encoding", choices=SRT_ENCODINGS, default="utf-8",
@@ -70,7 +73,50 @@ def _parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _clean(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser(
+        prog="caption-pace clean", description="Make clean copies of rolling SRT and WebVTT subtitles.",
+        epilog="Originals are retained. All matching lines are removed automatically. Review before publishing.")
+    parser.add_argument("files", nargs="+", type=Path, help="UTF-8 .srt or .vtt files, up to 5 MiB each")
+    parser.add_argument("--format", choices=(*FORMATS, "all"), default="all",
+                        help="copy format (default: all three)")
+    dest = parser.add_mutually_exclusive_group()
+    dest.add_argument("--output-dir", type=Path, help="existing folder for new files (default: beside each input)")
+    dest.add_argument("--stdout", action="store_true", help="print a single track, with one explicit format")
+    dest.add_argument("--dry-run", action="store_true", help="show counts only, without writing copies")
+    args = parser.parse_args(argv)
+    if args.stdout and (len(args.files) != 1 or args.format == "all"):
+        parser.error("--stdout requires one file and --format txt, srt or vtt")
+    if args.output_dir and not args.output_dir.is_dir():
+        parser.error("--output-dir must be an existing folder")
+    formats = FORMATS if args.format == "all" else (args.format,)
+    if hasattr(sys.stderr, "reconfigure"):
+        sys.stderr.reconfigure(encoding="utf-8", errors="backslashreplace")
+    failed = False
+    for file in args.files:
+        try:
+            track = read_track(file)
+            count = f"{track.source_cues} -> {len(track.cues)} cues, {track.removed} lines removed"
+            if args.stdout:
+                if hasattr(sys.stdout, "reconfigure"):
+                    sys.stdout.reconfigure(encoding="utf-8", newline="\n")
+                sys.stdout.write(render(track, args.format))
+            elif not args.dry_run:
+                base = args.output_dir / file.name if args.output_dir else file
+                written = write_copies(track, base, formats)
+                count += " | " + ", ".join(map(str, written))
+            print(f"{file}: {count}", file=sys.stderr)
+        except (OSError, ValueError) as error:
+            print(f"{file}: skipped: {error}", file=sys.stderr)
+            failed = True
+    return 2 if failed else 0
+
+
 def main(argv: list[str] | None = None) -> int:
+    if argv is None:
+        argv = sys.argv[1:]
+    if argv[:1] == ["clean"]:
+        return _clean(argv[1:])
     parser = _parser()
     args = parser.parse_args(argv)
     limit_values = asdict(PROFILES[args.profile])

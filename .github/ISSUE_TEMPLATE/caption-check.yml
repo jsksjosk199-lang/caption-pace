@@ -10,7 +10,9 @@ body:
       label: Where did you try Caption Pace?
       options:
         - Browser
+        - Batch ZIP export
         - Python CLI
+        - yt-dlp postprocessor
         - GitHub Actions
         - pre-commit
         - More than one
@@ -33,4 +35,4 @@ body:
     id: environment
     attributes:
       label: Version or browser (optional)
-      placeholder: Caption Pace 0.7.0 or Firefox
+      placeholder: Caption Pace 0.10.0, yt-dlp version or browser

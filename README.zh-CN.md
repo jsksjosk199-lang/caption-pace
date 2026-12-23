@@ -18,9 +18,21 @@
 
 [下载中文去重工具](https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.3.0/caption-pace-cleaner.zh-CN.html) · [English offline HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.3.0/caption-pace-cleaner.en.html) · [预览版说明和校验值](https://github.com/jsksjosk199-lang/caption-pace/releases/tag/cleaner-v0.3.0)。下载后用浏览器打开单个 HTML 文件即可。
 
-本地脚本可在项目根目录用 Node.js 22 或更新版本运行，无需安装 npm 依赖。
+## 用 Python 或 yt-dlp 处理字幕
+
+下载 [caption-pace.pyz 单文件版](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace.pyz)，用 Python 3.10 或更新版本运行。把文件名换成自己的字幕。
 
 ~~~sh
+python caption-pace.pyz clean lesson.en.vtt lesson.zh.srt --dry-run
+python caption-pace.pyz clean lesson.en.vtt lesson.zh.srt
+~~~
+
+第一条预览去重数量，第二条在原件旁生成 TXT、SRT、VTT 三份副本。输出重名会跳过。已有 yt-dlp 工作流可以[安装可选插件并用两份自编字幕验证](docs/yt-dlp.zh-CN.md)。
+
+下载源码后，在项目根目录用 Python 或 Node.js 22 以上版本运行示例。
+
+~~~sh
+python -m caption_pace clean examples/rolling.vtt --format txt --stdout
 node tools/clean-captions.mjs examples/rolling.vtt txt
 node tools/clean-captions.mjs examples/rolling.vtt srt > cleaned.srt
 ~~~
@@ -49,7 +61,7 @@ node tools/clean-captions.mjs examples/rolling.vtt srt > cleaned.srt
 
 ## 离线检查器
 
-下载[中文版 HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.9.1/caption-pace-offline.zh-CN.html)、[英文版 HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.9.1/caption-pace-offline.en.html)或[双语 ZIP](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.9.1/caption-pace-offline.zip)。用浏览器打开 HTML 即可检查字幕、导出报告，首次打开也支持断网。下载 ZIP 后先解压。
+下载[中文版 HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace-offline.zh-CN.html)、[英文版 HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace-offline.en.html)或[双语 ZIP](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace-offline.zip)。用浏览器打开 HTML 即可检查字幕、导出报告，首次打开也支持断网。下载 ZIP 后先解压。
 
 如需从源码生成双语离线页，在仓库根目录运行 `python site/build-offline.py --output dist`。
 
@@ -58,7 +70,7 @@ node tools/clean-captions.mjs examples/rolling.vtt srt > cleaned.srt
 用 `uvx` 检查本地字幕。首次运行会从 GitHub 下载指定版本的安装包。[安装 uv（含 uvx）](https://docs.astral.sh/uv/getting-started/installation/)
 
 ~~~sh
-uvx --no-index --from https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.9.1/caption_pace-0.9.1-py3-none-any.whl caption-pace episode.srt --profile zh-hans --format html -o review.html
+uvx --no-index --from https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption_pace-0.10.0-py3-none-any.whl caption-pace episode.srt --profile zh-hans --format html -o review.html
 ~~~
 
 将 `episode.srt` 换成你的字幕路径，再用浏览器打开 `review.html`。退出码 `1` 表示报告已生成，里面有待复查的项目。

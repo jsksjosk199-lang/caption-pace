@@ -50,6 +50,10 @@ node --test tests/cleaner.mjs
 
 Standard output contains only the result. Counts and errors go to standard error. Invalid input or usage returns status 2. A shell can truncate a redirected destination even if the command fails, so always use a new path.
 
+## Python and yt-dlp
+
+The Python command can make three local copies per input. The optional yt-dlp postprocessor uses the same Python module to process subtitle sidecars. [Setup and a reproducible two-track example](yt-dlp.md).
+
 ## Open the cleaner offline
 
 Choose the English or Simplified Chinese cleaner HTML from the [project releases](https://github.com/jsksjosk199-lang/caption-pace/releases) and open it in a modern browser. Each file includes the parser, interface, styles and sample. Opening navigation links requires a connection. The demo link always points to the public sample.
