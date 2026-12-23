@@ -19,3 +19,5 @@
 - [字幕去重演示、两份原件和六份对照结果](https://jsksjosk199-lang.github.io/caption-pace/zh/demo/cleaner/)
 - [Clean local tracks with Python or a yt-dlp postprocessor](https://github.com/jsksjosk199-lang/caption-pace/blob/v0.10.0/docs/yt-dlp.md)
 - [命令行与 yt-dlp 插件说明](https://github.com/jsksjosk199-lang/caption-pace/blob/v0.10.0/docs/yt-dlp.zh-CN.md)
+- [Repair a subtitle separator and replay a 20-file test](https://jsksjosk199-lang.github.io/caption-pace/guides/subtitle-blank-lines/)
+- [字幕空行排错及 20 份公开字幕复测](https://jsksjosk199-lang.github.io/caption-pace/zh/guides/subtitle-blank-lines/)

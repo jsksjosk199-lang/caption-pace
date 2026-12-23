@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://raw.githubusercontent.com; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Edit two small examples, then reproduce a 20-file test. See why one extra blank line made a subtitle file fail and how to check it safely.">
+  <meta name="theme-color" content="#0e1524">
+  <title>Fix an extra or missing blank line in SRT and WebVTT | Caption Pace</title>
+  <link rel="canonical" href="https://jsksjosk199-lang.github.io/caption-pace/guides/subtitle-blank-lines/">
+  <link rel="alternate" hreflang="en" href="https://jsksjosk199-lang.github.io/caption-pace/guides/subtitle-blank-lines/">
+  <link rel="alternate" hreflang="zh-CN" href="https://jsksjosk199-lang.github.io/caption-pace/zh/guides/subtitle-blank-lines/">
+  <link rel="alternate" hreflang="x-default" href="https://jsksjosk199-lang.github.io/caption-pace/guides/subtitle-blank-lines/">
+  <meta property="og:title" content="Fix an extra or missing blank line in SRT and WebVTT">
+  <meta property="og:description" content="Edit two small examples, then reproduce a 20-file test. See why one extra blank line made a subtitle file fail and how to check it safely.">
+  <meta property="og:url" content="https://jsksjosk199-lang.github.io/caption-pace/guides/subtitle-blank-lines/">
+  <link rel="stylesheet" href="../../guide.css">
+  <link rel="stylesheet" href="../../guides/subtitle-blank-lines/lesson.css">
+  <script type="module" src="../../guides/subtitle-blank-lines/lesson.js"></script>
+</head>
+<body>
+<header><nav aria-label="Caption Pace"><a href="../../youtube-subtitle-cleaner/">Caption Pace</a><a href="../../zh/guides/subtitle-blank-lines/" lang="zh-CN" hreflang="zh-CN">中文</a><a href="https://github.com/jsksjosk199-lang/caption-pace">GitHub ↗</a></nav></header>
+<main><article>
+  <p class="kicker">Subtitle repair · SRT / WebVTT</p>
+  <h1>Where does the blank line go?</h1>
+  <p class="lead">One extra blank line can detach words from a timestamp. One missing line can turn the next timestamp into dialogue. Try both fixes.</p>
+  <p id="no-script">Enable JavaScript to try the two examples. The field notes below work without it.</p>
+  <section hidden id="sample" aria-label="Interactive examples">
+    <div class="bar modes" role="group" aria-label="Choose an example">
+      <button type="button" id="srt" aria-pressed="true">SRT · Extra line</button>
+      <button type="button" id="vtt" aria-pressed="false">VTT · Missing line</button>
+    </div>
+    <p id="explain"></p>
+    <ol id="lines" aria-label="Numbered lines"></ol>
+    <div role="status" aria-live="polite" aria-atomic="true"><h2 id="diagnosis"></h2><p id="stats"></p></div>
+    <div class="bar"><button type="button" class="primary" id="fix">Fix one line</button><a id="save" download>Download example</a></div>
+  </section>
+  <p class="small">These examples use invented dialogue and the same parser as the cleaner. Only the examples change. Keep your original files.</p>
+  <h2>Where to look in your own file</h2>
+  <ol class="steps">
+    <li>Work on a copy. Inspect the reported line and the lines just before it. The warning may point to the first line the parser could no longer place.</li>
+    <li>Look for a time range with an arrow. The first line of dialogue belongs directly under it. Separate the next cue with an empty line. Keep line breaks within a multi-line cue.</li>
+    <li>Check again and compare with the video. A successful export says nothing about whether a viewer can finish reading in time.</li>
+  </ol>
+  <p><a href="../../">Check a local file</a> · <a href="../../youtube-subtitle-cleaner/?example=batch">Try the two-file cleaner</a></p>
+  <h2 id="field">What one empty line cost in a 20-file batch</h2>
+  <p>We tested ten English WebVTT tracks from the <a href="https://www.w3.org/WAI/perspective-videos/">W3C WAI Perspectives videos</a> and ten SRT tracks from <a href="https://github.com/inrialearninglab/ai4t">AI4T</a> (the first two Walk through AI videos in German, English, French, Italian and Slovenian).</p>
+  <dl class="metrics"><div><dt>Tracks exported</dt><dd>19 → 20</dd></div><div><dt>Timed cues</dt><dd>802</dd></div><div><dt>Files in final ZIP</dt><dd>60</dd></div></dl>
+  <p>In one <a href="https://github.com/inrialearninglab/ai4t/blob/5090a38bd4fbadc6855150b74c3a0daee12638fb/sources-to-download/Subtitles/SRT-videos-AI4T-dissemination/SRT-1-1-Walk-through-AI/A-walk-through-AI-DE/1-1-2-Walk-through-AI2-DE.srt#L254-L258">German SRT file, lines 254–258</a>, the warning pointed to line 257. Cue 57 had an extra empty line at 256. We removed those two newline bytes in a temporary copy. The text and timing lines stayed byte-for-byte identical.</p>
+  <p>All 57 earlier outputs stayed identical. The repaired file added TXT, SRT and VTT copies. The two structural warnings cleared. Using the default thresholds, that track still had 38 short gaps and 5 fast-reading alerts. These need editorial judgment.</p>
+  <p>No rolling lines were removed in this batch. It tests parsing and export. For an example with repeating speech,<a href="../../demo/cleaner/"> watch the 18-second comparison</a>.</p>
+  <section id="replay">
+    <h2>Reproduce the check in your browser</h2>
+    <p>Only when you click the button, your browser requests 20 public text files from GitHub (63,003 bytes of subtitles). It verifies their checksums, changes one in-memory copy and compares the 60 outputs with the Python CLI. No local file is requested or uploaded.</p>
+    <div class="bar"><button id="run" type="button" class="primary" disabled>Run the 20-file check</button><button type="button" id="stop" hidden>Stop</button></div>
+    <progress id="progress" aria-label="Files checked" hidden max="20" value="0"></progress>
+    <p id="log" role="status" aria-live="polite"></p>
+    <details hidden id="evidence"><summary>See all 20 results</summary><ol id="results"></ol></details>
+    <p class="small"><a href="../../guides/subtitle-blank-lines/sources.json">Sources and SHA-256 checksums</a> · <a href="https://github.com/jsksjosk199-lang/caption-pace/releases/tag/v0.10.0">Caption Pace 0.10.0</a></p>
+  </section>
+  <h2>The opposite problem in WebVTT</h2>
+  <p>In a separate <a href="https://github.com/glut23/webvtt-py/blob/038f9023ae635ce1ee7af54271d6706afb4aa3f6/tests/samples/youtube_dl.vtt#L16-L24">webvtt-py test file</a>, inserting a separator between lines 18 and 19 let Caption Pace read four cues instead of three. Inspect each boundary before making changes. Never strip every empty line.</p>
+  <footer><a class="primary" href="../../youtube-subtitle-cleaner/">Open the subtitle cleaner →</a><a href="https://github.com/jsksjosk199-lang/caption-pace">View on GitHub ↗</a></footer>
+</article></main>
+</body>
+</html>

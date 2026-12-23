@@ -1,0 +1,273 @@
+{
+  "reference": "https://github.com/jsksjosk199-lang/caption-pace/releases/tag/v0.10.0",
+  "format": "SHA-256",
+  "before": "d2841d8f64f2e661fd04357efd29773bf8d67e1a802ca44bed6d0f9a70f88f01",
+  "after": "7b95e838c3f52ffc5f23d695e4cbe6639fa912c4f7ef6fee59c2be9d7f933d8d",
+  "edit": {
+    "original": "e866034561d9dada3ec803e419c7b70b08a153e21f87414e229e445e3a605227",
+    "changed": "51fe19bb4a82598059554ede4b9fee6ff442922b9a19d17471e18f7570516281",
+    "remove": "CRLF at line 256 in the matching file only"
+  },
+  "inputs": [
+    {
+      "name": "perspectives_captions.en.vtt",
+      "url": "https://raw.githubusercontent.com/w3c/wai-website/5832e3e36066f3113916b26747d4b63f0561eb4b/wai-videos/perspectives/en/perspectives_captions.en.vtt",
+      "size": 780,
+      "language": "en",
+      "sha256": "70905d47b28ee568f6be836001be4892c064b8890387c6e4c32ff87d91e71c7d",
+      "cues": 10,
+      "outputs": {
+        "srt": "f9057828e8d6b306383ff69c1e7d0b1f57c622cfb19f929a3ee3e503f4b4b2f5",
+        "txt": "fcd469eea19e48185f7187ad0b34b31d11df73859fd4d9700ffce2a5660191f5",
+        "vtt": "13c894b79a56d547bbb6c364fbbfab4d47202c9b49357baa847f54d4518f9a00"
+      }
+    },
+    {
+      "name": "perspectives_contrast.en.vtt",
+      "url": "https://raw.githubusercontent.com/w3c/wai-website/5832e3e36066f3113916b26747d4b63f0561eb4b/wai-videos/perspectives/en/perspectives_contrast.en.vtt",
+      "size": 1174,
+      "language": "en",
+      "sha256": "ae5b7ad80ad25926aed28eb2f3d42fa9851b259dd96f9aad3019fe285f89b599",
+      "cues": 13,
+      "outputs": {
+        "srt": "e71933dcd07fb4f6a31552bb0bfdb2df602353632a26c9fc2dee3d4a70b91adb",
+        "txt": "223817de059759c4126bb92edbbf6be8d680c4c00be7e66c655d7c822851fe40",
+        "vtt": "7b9c67a54672520fbafcbdce0a5a07d3ef49e3eae0916069600f46a9d0c87f6d"
+      }
+    },
+    {
+      "name": "perspectives_controls.en.vtt",
+      "url": "https://raw.githubusercontent.com/w3c/wai-website/5832e3e36066f3113916b26747d4b63f0561eb4b/wai-videos/perspectives/en/perspectives_controls.en.vtt",
+      "size": 636,
+      "language": "en",
+      "sha256": "eeb22cc240271fabecb076bd4e7c5eb9eb7aaa1e68b34d19a932879d29d24092",
+      "cues": 7,
+      "outputs": {
+        "srt": "d550c3bdb9c96f9b2cf30f5246367ecb972b015cddc9bb45ed9b9db446bf1256",
+        "txt": "142747117e3548774d388f649400560843c01642c535070ffbc9caf13b12e829",
+        "vtt": "5bda9997b4a375a07c03e29f8509ca213f0784dcf0711ca390da194f9a37250d"
+      }
+    },
+    {
+      "name": "perspectives_customizable.en.vtt",
+      "url": "https://raw.githubusercontent.com/w3c/wai-website/5832e3e36066f3113916b26747d4b63f0561eb4b/wai-videos/perspectives/en/perspectives_customizable.en.vtt",
+      "size": 770,
+      "language": "en",
+      "sha256": "d51415e3d32c72616e05ca72e7e3b721adae3d678367c3fab86266f3578a3584",
+      "cues": 9,
+      "outputs": {
+        "srt": "40355de39919a11c8f197ff6819df96cd3a6e3305d446b887c348d77521562e2",
+        "txt": "3544b7d48d768d7576267d57eb7fdb0df3b20cc8899c87aea2e8323682e2880a",
+        "vtt": "4191321fa83ae00b97d1e5f8024cb6fe9c5de928bdf59d01d023451c1ff75017"
+      }
+    },
+    {
+      "name": "perspectives_keyboard.en.vtt",
+      "url": "https://raw.githubusercontent.com/w3c/wai-website/5832e3e36066f3113916b26747d4b63f0561eb4b/wai-videos/perspectives/en/perspectives_keyboard.en.vtt",
+      "size": 761,
+      "language": "en",
+      "sha256": "95c95094c35eebd7f77c9be0a0fd4203e7f5efe372c01c5dcb887d4c9ba9c93b",
+      "cues": 10,
+      "outputs": {
+        "srt": "1d9387045bf6dd19d705f72f32c71aa383ae29c392a41e414707a01ea28bfc87",
+        "txt": "96b069eb590090eb3e27ab81027e50e6df93dc463e9c2db87393f978336e7bfb",
+        "vtt": "89c6520faec775c8eec2b39338ba18d4badc47e898eb7eebd8fbe1cc81ba2b10"
+      }
+    },
+    {
+      "name": "perspectives_layout.en.vtt",
+      "url": "https://raw.githubusercontent.com/w3c/wai-website/5832e3e36066f3113916b26747d4b63f0561eb4b/wai-videos/perspectives/en/perspectives_layout.en.vtt",
+      "size": 1063,
+      "language": "en",
+      "sha256": "6ce905a4217134b2459eb85aaa774aadabdfaac4e618d075bbdae556a96755c1",
+      "cues": 12,
+      "outputs": {
+        "srt": "3690be5ba6f26c09fe8b14776d1470fd6ca5b98e0bd341c57e0b70c8f0adea18",
+        "txt": "32a798ed8fa82e6d06a83ae086a57c7ebc983cdf1bc24616a480e4ce94d21a0f",
+        "vtt": "5c8d0de344b806b1db5662a9f995c6defcc1762dc19f069ee9ce77727d902157"
+      }
+    },
+    {
+      "name": "perspectives_notifications.en.vtt",
+      "url": "https://raw.githubusercontent.com/w3c/wai-website/5832e3e36066f3113916b26747d4b63f0561eb4b/wai-videos/perspectives/en/perspectives_notifications.en.vtt",
+      "size": 1193,
+      "language": "en",
+      "sha256": "decd3d989cebb1e11251e24a7c86dd6df585716447f626a1b579edfba902113f",
+      "cues": 14,
+      "outputs": {
+        "srt": "8ec7ed3e16b914cbda76a917ffa08a31aa8e779feffb23e82415eb66ced63042",
+        "txt": "031327bc758f9085cfe9d6ad2aa4024e078cda7ae99278400f33df4bc5cf04e6",
+        "vtt": "c1ef912c8d222a3bb460f9a2af3540975e29adeff516fd3452e7053c95d99ca7"
+      }
+    },
+    {
+      "name": "perspectives_speech-recognition.en.vtt",
+      "url": "https://raw.githubusercontent.com/w3c/wai-website/5832e3e36066f3113916b26747d4b63f0561eb4b/wai-videos/perspectives/en/perspectives_speech-recognition.en.vtt",
+      "size": 1666,
+      "language": "en",
+      "sha256": "7bde15ca5c2dd47290406f94d60815d068e89f0e8651b9ad9cca60215f708466",
+      "cues": 22,
+      "outputs": {
+        "srt": "60ca769cc64f0ffa15dc384a0eea489ac39914943f50f5f01ad8f18d8f0250b2",
+        "txt": "f847989bd0cb818e72292856ca770bb23060d340f5e4edf1313fae92033b3bea",
+        "vtt": "8ed2cf62a8af9841e6cde102211dd724831529e9bffc5107fbee44be6a0991a9"
+      }
+    },
+    {
+      "name": "perspectives_text-to-speech.en.vtt",
+      "url": "https://raw.githubusercontent.com/w3c/wai-website/5832e3e36066f3113916b26747d4b63f0561eb4b/wai-videos/perspectives/en/perspectives_text-to-speech.en.vtt",
+      "size": 930,
+      "language": "en",
+      "sha256": "dc3eefbf9443e53ba04f304b04e61b44c57296e23f9e8356ab32aad47114dc01",
+      "cues": 10,
+      "outputs": {
+        "srt": "eb639953a4476ebce3ff6610eee58e5bab859cd49a6b93a3e18d785eae12856e",
+        "txt": "ad6e6ad3a6fddaea3791f94c775c83e9cc0d2219b510127e0a95fc051381182d",
+        "vtt": "ea03765a18253a17d13512e84a5e6e7b4b71ce0464eb2af2742a11ff2f450cd1"
+      }
+    },
+    {
+      "name": "perspectives_understandable.en.vtt",
+      "url": "https://raw.githubusercontent.com/w3c/wai-website/5832e3e36066f3113916b26747d4b63f0561eb4b/wai-videos/perspectives/en/perspectives_understandable.en.vtt",
+      "size": 1065,
+      "language": "en",
+      "sha256": "687bf2bcf2144d7293a996bb63a98f2ff66a7d54980f482231287becc4a6950d",
+      "cues": 14,
+      "outputs": {
+        "srt": "4650b11ad7b5183d5f0216a596fc80b6eb8cf03e3f55e4275e1edaba82e9d086",
+        "txt": "2fddbf8f1b8ccd8b9f2e59e9c6f9f4a2f5b3cafba0936801a079ef176f2bbc28",
+        "vtt": "42e889651218b230bd31db0dae64675327f50f51bfb1ea6d62b4137ee41375ef"
+      }
+    },
+    {
+      "name": "1-1-1-Walk-through-AI1-DE.srt",
+      "url": "https://raw.githubusercontent.com/inrialearninglab/ai4t/5090a38bd4fbadc6855150b74c3a0daee12638fb/sources-to-download/Subtitles/SRT-videos-AI4T-dissemination/SRT-1-1-Walk-through-AI/A-walk-through-AI-DE/1-1-1-Walk-through-AI1-DE.srt",
+      "size": 4813,
+      "language": "de",
+      "sha256": "eb5ffb65f2780263991ce6762256638efa4bf17ae855ee4d872dce55d73cd3ac",
+      "cues": 61,
+      "outputs": {
+        "srt": "a74eec256a898a54128bbcc5561fa3249372ba91472f33d3f6ce00fe5ec21e87",
+        "txt": "8e82387c56bc2795e50a774aa6b60617ec432c57ad2cc3b596926d62d5507fab",
+        "vtt": "395dea8e3d707e9424f06118706ee9f3a6f9f16818a0177ca1608bcab1eb7823"
+      }
+    },
+    {
+      "name": "1-1-2-Walk-through-AI2-DE.srt",
+      "url": "https://raw.githubusercontent.com/inrialearninglab/ai4t/5090a38bd4fbadc6855150b74c3a0daee12638fb/sources-to-download/Subtitles/SRT-videos-AI4T-dissemination/SRT-1-1-Walk-through-AI/A-walk-through-AI-DE/1-1-2-Walk-through-AI2-DE.srt",
+      "size": 5459,
+      "language": "de",
+      "sha256": "e866034561d9dada3ec803e419c7b70b08a153e21f87414e229e445e3a605227",
+      "cues": 65,
+      "outputs": {
+        "srt": "abbc6db51496bccf5322b3b5c6e447d72d3833461afe79209f57e36c0922d580",
+        "txt": "757fc86cdde25acf9dd31d4bc1150a167d844ca0b4e9204af3479df49a276dca",
+        "vtt": "d625bec61eb8e1e86a58bfe179d29dbe7354cc5269fcf3637ea2f894efcb69a8"
+      }
+    },
+    {
+      "name": "1-1-1-Walk-through-AI-1-EN.srt",
+      "url": "https://raw.githubusercontent.com/inrialearninglab/ai4t/5090a38bd4fbadc6855150b74c3a0daee12638fb/sources-to-download/Subtitles/SRT-videos-AI4T-dissemination/SRT-1-1-Walk-through-AI/A-walk-through-AI-EN/1-1-1-Walk-through-AI-1-EN.srt",
+      "size": 5154,
+      "language": "en",
+      "sha256": "2955f43370571a1b0ea8a909ce2e1c9e8630bf053cd055f25ef80fe0cf350e4a",
+      "cues": 73,
+      "outputs": {
+        "srt": "9ecf517d33fe792a992bec88ee14ed622322a52a3db7354896d7ce6c606bcad0",
+        "txt": "90cb3489344b7633402d27daa905f9aa01a14ec06b9e9217d5e7c12fd2d3a51e",
+        "vtt": "9797399acd9f1db0a938facc2366ea0e74bb281819e60e90aeb3855c24be4d55"
+      }
+    },
+    {
+      "name": "1-1-2-Walk-through-AI-2-EN.srt",
+      "url": "https://raw.githubusercontent.com/inrialearninglab/ai4t/5090a38bd4fbadc6855150b74c3a0daee12638fb/sources-to-download/Subtitles/SRT-videos-AI4T-dissemination/SRT-1-1-Walk-through-AI/A-walk-through-AI-EN/1-1-2-Walk-through-AI-2-EN.srt",
+      "size": 5671,
+      "language": "en",
+      "sha256": "660bd43aad0344dded19af55bebb0bbb1be9735584c1024e7902c7b49dc40a93",
+      "cues": 79,
+      "outputs": {
+        "srt": "67e62b85ca6e003acac0efe170a9c3768e2b0d1090c986e1b6103fdeb3e675e1",
+        "txt": "e2839424af089095957d5c541e52d8277eeab060591e2f3dc28972c3b0789439",
+        "vtt": "fc78febba00dbac0065161cd9d72c8094f644073aa416ab44a7066ba6491e410"
+      }
+    },
+    {
+      "name": "1-1-1-Walk-through-AI1-FR-OK.srt",
+      "url": "https://raw.githubusercontent.com/inrialearninglab/ai4t/5090a38bd4fbadc6855150b74c3a0daee12638fb/sources-to-download/Subtitles/SRT-videos-AI4T-dissemination/SRT-1-1-Walk-through-AI/A-walk-through-AI-FR/1-1-1-Walk-through-AI1-FR-OK.srt",
+      "size": 4984,
+      "language": "fr",
+      "sha256": "2978696082f073c11ef5577f8ffc2f97186ecbf9c6bcef16b478206bd662f554",
+      "cues": 65,
+      "outputs": {
+        "srt": "1f757ca99bb4757654e8539ec20a5ef24e14c4b3ac588a321f4090a3ded27ef6",
+        "txt": "ecb484d18d51860744af66c8367261619ba9498e8d49c0feda67768627469170",
+        "vtt": "8b0558dd6130a5f342b54fd570721659f879df22598ed5bb4384e270b9a64ba3"
+      }
+    },
+    {
+      "name": "1-1-2-Walk-through-AI2-FR-OK.srt",
+      "url": "https://raw.githubusercontent.com/inrialearninglab/ai4t/5090a38bd4fbadc6855150b74c3a0daee12638fb/sources-to-download/Subtitles/SRT-videos-AI4T-dissemination/SRT-1-1-Walk-through-AI/A-walk-through-AI-FR/1-1-2-Walk-through-AI2-FR-OK.srt",
+      "size": 5711,
+      "language": "fr",
+      "sha256": "0a9d899da596bc1fe2ed8776bbe98139f808025c0b51f50428a0ce1d19e68ec2",
+      "cues": 68,
+      "outputs": {
+        "srt": "2bd4a9536cc0f5e227090cc9667463c9572cb162cae3bd8217c503f273dcbfe2",
+        "txt": "7586833c8792c7c033f0c6ad07f290bdc66100b55bee2b5b2879977ca7d5e48d",
+        "vtt": "bdbfbf009c4644898f955c0c34b4749dbc7ba1a7f96bd2edf9bd2e24e82d3843"
+      }
+    },
+    {
+      "name": "1-1-1-Walk-through-AI1-IT.srt",
+      "url": "https://raw.githubusercontent.com/inrialearninglab/ai4t/5090a38bd4fbadc6855150b74c3a0daee12638fb/sources-to-download/Subtitles/SRT-videos-AI4T-dissemination/SRT-1-1-Walk-through-AI/A-walk-through-AI-IT/1-1-1-Walk-through-AI1-IT.srt",
+      "size": 5463,
+      "language": "it",
+      "sha256": "8814e918c6a18e60699f6eabc4c23b155654ddf0da947d489118abc8436b9909",
+      "cues": 74,
+      "outputs": {
+        "srt": "880001324eba48d294c4c768c042f14e181c65a56972b6248925d141d6f65284",
+        "txt": "6cc27063a64b52b4ade079184b9bccf08717cda32996d9d643f9696a8dce1618",
+        "vtt": "79c440eb23f6591f69d2d09050d032bf4f98388cb421245518aa0d8b1207295e"
+      }
+    },
+    {
+      "name": "1-1-2-Walk-through-AI2-IT.srt",
+      "url": "https://raw.githubusercontent.com/inrialearninglab/ai4t/5090a38bd4fbadc6855150b74c3a0daee12638fb/sources-to-download/Subtitles/SRT-videos-AI4T-dissemination/SRT-1-1-Walk-through-AI/A-walk-through-AI-IT/1-1-2-Walk-through-AI2-IT.srt",
+      "size": 6160,
+      "language": "it",
+      "sha256": "232c637998de327f3dbb03e2272b7e98ecfefe7c8ec2436ed34d1dd77fb87e86",
+      "cues": 81,
+      "outputs": {
+        "srt": "66453d304871f7b600364365d773cf4baf40113b24ed2c92aead84d0605669b1",
+        "txt": "5739a22bdc203ec25025bd3a4478926f38192ff8494815eea77e9e340ebc5c80",
+        "vtt": "87d8e5d5dc21b9aaac4dc328208a7365f96e47ea074217b726f48cb134adaaf5"
+      }
+    },
+    {
+      "name": "1-1-1-Walk-through-AI-1-SL.srt",
+      "url": "https://raw.githubusercontent.com/inrialearninglab/ai4t/5090a38bd4fbadc6855150b74c3a0daee12638fb/sources-to-download/Subtitles/SRT-videos-AI4T-dissemination/SRT-1-1-Walk-through-AI/A-walk-through-AI-SL/1-1-1-Walk-through-AI-1-SL.srt",
+      "size": 4771,
+      "language": "sl",
+      "sha256": "7e0a08309a053b7d7a2ba3522b5f2d8587bd51a4dd85cb815b9640582265b4b6",
+      "cues": 60,
+      "outputs": {
+        "srt": "9963e2ea61507385f1e31da41461fd4c969c44c5e9d5ae3347e1f3cb392e3624",
+        "txt": "7f89094cc72b492f7906c3c8112feed3d50f9fcbbd8f7ea5122ad8d566b1e624",
+        "vtt": "82cfbbfa6998bc1cf09522a58d8bac9637bf7adbc0c79e360b59409703763ecf"
+      }
+    },
+    {
+      "name": "1-1-2-Walk-through-AI-2-SL.srt",
+      "url": "https://raw.githubusercontent.com/inrialearninglab/ai4t/5090a38bd4fbadc6855150b74c3a0daee12638fb/sources-to-download/Subtitles/SRT-videos-AI4T-dissemination/SRT-1-1-Walk-through-AI/A-walk-through-AI-SL/1-1-2-Walk-through-AI-2-SL.srt",
+      "size": 4779,
+      "language": "sl",
+      "sha256": "83967436e506c3b069e2ac31553ef3d70191c43c87ec434195d4efffc3dafaeb",
+      "cues": 55,
+      "outputs": {
+        "srt": "0be81613c3230f7bafa45e993091347a20e7ca529d15f16cc50647a63a4355e3",
+        "txt": "7d257a1e6ca81ef9a79f61a8efae0840fcad84aea8de0a9c9f4acc6873e169b5",
+        "vtt": "9013ab427d73d62c5d58431cd2aed4cabbb520b952df4cb9a113f34a6879f5ce"
+      }
+    }
+  ]
+}

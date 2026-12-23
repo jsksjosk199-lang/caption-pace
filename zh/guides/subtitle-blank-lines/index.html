@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://raw.githubusercontent.com; form-action 'none'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="时间码没写错，字幕为什么会被跳过？亲手调整两份样例中的空行，再用 20 份公开字幕复现实测结果。">
+  <meta name="theme-color" content="#0e1524">
+  <title>SRT 和 VTT 字幕解析失败，检查多余或缺少的空行 | Caption Pace</title>
+  <link rel="canonical" href="https://jsksjosk199-lang.github.io/caption-pace/zh/guides/subtitle-blank-lines/">
+  <link rel="alternate" hreflang="en" href="https://jsksjosk199-lang.github.io/caption-pace/guides/subtitle-blank-lines/">
+  <link rel="alternate" hreflang="zh-CN" href="https://jsksjosk199-lang.github.io/caption-pace/zh/guides/subtitle-blank-lines/">
+  <link rel="alternate" hreflang="x-default" href="https://jsksjosk199-lang.github.io/caption-pace/guides/subtitle-blank-lines/">
+  <meta property="og:title" content="SRT 和 VTT 字幕解析失败，检查多余或缺少的空行">
+  <meta property="og:description" content="时间码没写错，字幕为什么会被跳过？亲手调整两份样例中的空行，再用 20 份公开字幕复现实测结果。">
+  <meta property="og:url" content="https://jsksjosk199-lang.github.io/caption-pace/zh/guides/subtitle-blank-lines/">
+  <link rel="stylesheet" href="../../../guide.css">
+  <link rel="stylesheet" href="../../../guides/subtitle-blank-lines/lesson.css">
+  <script type="module" src="../../../guides/subtitle-blank-lines/lesson.js"></script>
+</head>
+<body>
+<header><nav aria-label="Caption Pace"><a href="../../youtube-subtitle-cleaner/">Caption Pace</a><a href="../../../guides/subtitle-blank-lines/" lang="en" hreflang="en">English</a><a href="https://github.com/jsksjosk199-lang/caption-pace">GitHub ↗</a></nav></header>
+<main><article>
+  <p class="kicker">字幕排错 · SRT / WebVTT</p>
+  <h1>字幕为什么被跳过？</h1>
+  <p class="lead">空行决定一段字幕在哪里结束。放错位置，时间码就会和台词分开。选一个例子，试着改一行。</p>
+  <p id="no-script">启用 JavaScript 即可试用两份样例。下方实测记录可直接阅读。</p>
+  <section hidden id="sample" aria-label="互动样例">
+    <div class="bar modes" role="group" aria-label="选择一个例子">
+      <button type="button" id="srt" aria-pressed="true">SRT · 多了空行</button>
+      <button type="button" id="vtt" aria-pressed="false">VTT · 少了空行</button>
+    </div>
+    <p id="explain"></p>
+    <ol id="lines" aria-label="带行号的字幕"></ol>
+    <div role="status" aria-live="polite" aria-atomic="true"><h2 id="diagnosis"></h2><p id="stats"></p></div>
+    <div class="bar"><button type="button" class="primary" id="fix">改一行</button><a id="save" download>下载样例</a></div>
+  </section>
+  <p class="small">上面是自编台词，调用清理工具实际使用的解析器。按钮只改样例，请保留自己的原件。</p>
+  <h2>在自己的字幕里怎么找</h2>
+  <ol class="steps">
+    <li>先复制原件。找到工具提示的行号，再往上看两三行。提示有时指向解析器最先读不懂的那一行。</li>
+    <li>找到带箭头的时间码，让台词紧跟在下一行。下一段字幕之前保留一个空行。多行台词内部的正常换行要保留。</li>
+    <li>重新检查，再对照视频复核。能顺利导出后，还要看每句话在屏幕上停留得够不够久。</li>
+  </ol>
+  <p><a href="../../">检查本地字幕</a> · <a href="../../youtube-subtitle-cleaner/?example=batch">试用批量去重</a></p>
+  <h2 id="field">20 份公开字幕，为什么只导出了 19 份？</h2>
+  <p>我们测试了 <a href="https://www.w3.org/WAI/perspective-videos/">W3C WAI 的 10 份英语 VTT</a> 和 <a href="https://github.com/inrialearninglab/ai4t">AI4T 的 10 份 SRT</a>。后者选取 Walk through AI 前两段视频的德、英、法、意、斯洛文尼亚语字幕。</p>
+  <dl class="metrics"><div><dt>可导出字幕</dt><dd>19 → 20</dd></div><div><dt>字幕条目</dt><dd>802</dd></div><div><dt>最终 ZIP 内文件</dt><dd>60</dd></div></dl>
+  <p>在一份 <a href="https://github.com/inrialearninglab/ai4t/blob/5090a38bd4fbadc6855150b74c3a0daee12638fb/sources-to-download/Subtitles/SRT-videos-AI4T-dissemination/SRT-1-1-Walk-through-AI/A-walk-through-AI-DE/1-1-2-Walk-through-AI2-DE.srt#L254-L258">德语 SRT 的第 254–258 行</a>，工具提示第 257 行无法单独解析。第 57 条字幕的时间码下方，也就是第 256 行，多了一个空行。我们只在临时副本里删掉了这两个换行字节。所有非空行的文字和时间码逐字节保持原样。</p>
+  <p>原有 57 个输出文件保持一致。修正后新增 TXT、SRT 和 VTT 各一份，两条格式提示消失。按默认阈值，这份德语字幕仍有 38 处间隔过短、5 处读速过快，需结合画面判断。</p>
+  <p>这批字幕没有触发滚动去重。它能检验解析和导出。要看重复台词的处理效果，<a href="../../demo/cleaner/">可以看 18 秒对照演示</a>。</p>
+  <section id="replay">
+    <h2>在浏览器里复现结果</h2>
+    <p>点击下面的按钮后，浏览器才会从 GitHub 读取 20 份公开文本，共 63,003 字节。它会核对来源，在内存中调整一个副本，再把 60 个文件逐个与 Python 命令行的结果比对。全程无需选择或上传你的字幕。</p>
+    <div class="bar"><button id="run" type="button" class="primary" disabled>复测 20 份公开字幕</button><button type="button" id="stop" hidden>停止</button></div>
+    <progress id="progress" aria-label="已核对文件数" hidden max="20" value="0"></progress>
+    <p id="log" role="status" aria-live="polite"></p>
+    <details hidden id="evidence"><summary>查看这 20 份文件的结果</summary><ol id="results"></ol></details>
+    <p class="small"><a href="../../../guides/subtitle-blank-lines/sources.json">原始链接与 SHA-256 校验值</a> · <a href="https://github.com/jsksjosk199-lang/caption-pace/releases/tag/v0.10.0">Caption Pace 0.10.0</a></p>
+  </section>
+  <h2>另一个例子，VTT 少了一行</h2>
+  <p>在另一份 <a href="https://github.com/glut23/webvtt-py/blob/038f9023ae635ce1ee7af54271d6706afb4aa3f6/tests/samples/youtube_dl.vtt#L16-L24">webvtt-py 测试文件</a>中，给第 18、19 行之间补一个空行后，Caption Pace 从读到三条变成读到四条。请逐段判断空行的位置，避免整份文件批量删除空行。</p>
+  <footer><a class="primary" href="../../youtube-subtitle-cleaner/">打开字幕去重工具 →</a><a href="https://github.com/jsksjosk199-lang/caption-pace">在 GitHub 查看源码 ↗</a></footer>
+</article></main>
+</body>
+</html>
