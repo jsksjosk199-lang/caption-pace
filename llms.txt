@@ -23,3 +23,5 @@
 - [命令行与 yt-dlp 插件说明](https://github.com/jsksjosk199-lang/caption-pace/blob/v0.10.0/docs/yt-dlp.zh-CN.md)
 - [Repair a subtitle separator and replay a 20-file test](https://jsksjosk199-lang.github.io/caption-pace/guides/subtitle-blank-lines/)
 - [字幕空行排错及 20 份公开字幕复测](https://jsksjosk199-lang.github.io/caption-pace/zh/guides/subtitle-blank-lines/)
+- [Subtitle reading speed calculator with SRT and WebVTT input](https://jsksjosk199-lang.github.io/caption-pace/guides/subtitle-reading-speed/)
+- [字幕读速计算器，换行、精简与时长对照](https://jsksjosk199-lang.github.io/caption-pace/zh/guides/subtitle-reading-speed/)

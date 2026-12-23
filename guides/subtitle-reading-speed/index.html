@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'sha256-oZDZjgY5+GNZ4NnBKGm16Q8DQzLnh7uJ0lztNkxF50I='; style-src 'sha256-XmFQPCJwnylOXH2S9pR3xXCh8tmBadg7AJyag4xaAhg='; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0e1524">
+<title>Subtitle reading speed calculator · How long should a cue stay up? | Caption Pace</title>
+<meta name="description" content="Compare a line break with a shorter rewrite. Calculate characters per second (CPS), minimum display time and space before the next subtitle. Works offline.">
+<link rel="canonical" href="https://jsksjosk199-lang.github.io/caption-pace/guides/subtitle-reading-speed/">
+<link rel="alternate" hreflang="en" href="https://jsksjosk199-lang.github.io/caption-pace/guides/subtitle-reading-speed/">
+<link rel="alternate" hreflang="zh-CN" href="https://jsksjosk199-lang.github.io/caption-pace/zh/guides/subtitle-reading-speed/">
+<link rel="alternate" hreflang="x-default" href="https://jsksjosk199-lang.github.io/caption-pace/guides/subtitle-reading-speed/">
+<meta property="og:title" content="Subtitle reading speed calculator · How long should a cue stay up?">
+<meta property="og:description" content="Compare a line break with a shorter rewrite. Calculate characters per second (CPS), minimum display time and space before the next subtitle. Works offline.">
+<meta property="og:url" content="https://jsksjosk199-lang.github.io/caption-pace/guides/subtitle-reading-speed/">
+<style>
+:root{color-scheme:dark;--base:#0e1524;--panel:#151f31;--ink:#f3f6fb;--muted:#c5d0e0;--accent:#cefa83;--line:#34435a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--base);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{border-bottom:1px solid var(--line);padding:.85rem 1.2rem}
+nav{max-width:47rem;margin:auto;display:flex;justify-content:space-between;gap:1rem}
+main{padding:clamp(1.6rem,6vw,4rem) 1.2rem}
+article{max-width:47rem;margin:auto}
+h1{font-size:clamp(2.15rem,6.3vw,3.9rem);line-height:1.08;letter-spacing:-.043em;margin:0 0 .9em}
+h2{font-size:clamp(1.3rem,3.5vw,1.6rem);line-height:1.22;margin:1.7em 0 .65em}
+p,li{color:var(--muted)}
+strong{color:var(--ink)}
+li{margin:.4em 0}
+ol{padding-inline-start:1.6em}
+a{color:var(--accent);text-underline-offset:.18em}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+pre{padding:1rem 1.2rem;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:.55rem;font-size:.9rem}
+.primary{display:inline-block;margin:1.25rem .8rem .25rem 0;padding:.55rem .8rem;background:var(--accent);color:#17210a;font-weight:750;border-radius:.35rem}
+.source{white-space:nowrap}
+
+/* Single-cue exercise. Keep legible values at 320px and at browser zoom. */
+:root{--warm:#ffcf9c;--paper:#10192a;--border:#52627c;--dim:#a0b3ca;--mono:ui-monospace,Consolas,"Liberation Mono",monospace}
+[hidden]{display:none!important}
+nav,article{max-width:64rem}
+nav a:first-child{color:var(--ink);text-decoration:none;font-weight:800}
+nav a:first-child::before{content:"";display:inline-block;width:.68em;height:.68em;margin-right:.46em;border-radius:50%;background:var(--accent)}
+nav a:last-child{margin-left:.3rem}
+nav a:nth-child(2){margin-left:auto}
+main{padding:clamp(1.4rem,4vw,2.8rem) clamp(.9rem,3vw,1.6rem) 3rem}
+h1{font-size:clamp(2rem,4.3vw,3rem);margin:.23em 0 .26em;line-height:1.2;letter-spacing:-.035em;text-wrap:balance}
+:lang(zh-CN) h1{letter-spacing:.01em}
+.kicker{font:700 .78rem/1.3 var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.09em}
+.lead{margin:.4rem 0 1.3rem;font-size:1.04rem}
+.workspace{display:grid;grid-template-columns:1fr 1.06fr;border:1px solid var(--line);border-radius:.85rem;overflow:hidden;background:var(--panel)}
+.work,.answer{padding:clamp(1.1rem,2.6vw,1.65rem);min-width:0}
+.answer{background:var(--paper);border-left:1px solid var(--line)}
+.actions,.modes,.links{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}
+.modes{margin:0 0 1rem}
+button,input,textarea,select{font:inherit;color:inherit;border:1px solid var(--border);border-radius:.42rem;background:var(--base);min-height:2.65rem;max-width:100%}
+button{padding:.42rem .85rem;font-size:.94rem;font-weight:650;cursor:pointer}
+button:enabled:hover{border-color:var(--accent)}
+button:disabled{opacity:.55;cursor:default}
+button[aria-pressed=true]{color:var(--accent);border-color:var(--accent);background:#23352c}
+button.primary{margin:0}
+button.primary:enabled:hover{background:#e2ffb2}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+textarea,input,select{display:block;width:100%;padding:.42rem .7rem;line-height:1.5}
+input{font-variant-numeric:tabular-nums}
+textarea{resize:vertical;min-height:5rem;line-height:1.48;font-size:1.125rem}
+label{display:block;font-size:.9rem;color:var(--muted);font-weight:600;margin-bottom:.25rem}
+.fields{display:grid;grid-template-columns:1.18fr 1fr;gap:.9rem 1rem;margin-top:1rem}
+.fields>div{min-width:0;display:flex;flex-direction:column;justify-content:space-between}
+.small{font-size:.9rem;color:var(--muted);line-height:1.6}
+#hint{margin:.5rem 0 0}
+[aria-invalid=true]{border-color:var(--warm)}
+#validation{color:var(--warm);margin:0}
+#stats{display:flex;gap:.5rem;align-items:baseline;justify-content:space-between;color:var(--muted);font-size:.92rem;font-variant-numeric:tabular-nums}
+#speed{font:bold clamp(2rem,4.2vw,3.2rem)/1.1 var(--mono);letter-spacing:-.06em;color:var(--accent);overflow-wrap:anywhere}
+#speed.hot{color:var(--warm)}
+#stats>div{min-width:0}
+#count{text-align:right;max-width:50%}
+h2#verdict{font-size:1.26rem;margin:.95rem 0 .45rem;line-height:1.38;overflow-wrap:anywhere}
+#plan,#lineWarning,#gapWarning{font-size:.98rem;margin:.45rem 0 0;line-height:1.55}
+#gapWarning,#lineWarning{color:var(--warm)}
+.meter{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:.8rem 0;margin:1rem 0}
+.scale{display:grid;grid-template-columns:minmax(6.6rem,auto) 1fr minmax(4.6rem,auto);align-items:center;gap:.44rem .72rem;line-height:1.35;font-size:.87rem;color:var(--muted)}
+.scale strong{font:600 .9rem/1.4 var(--mono);text-align:right}
+.scale>div:not([hidden]){display:contents}
+@media(max-width:31rem){#stats{flex-wrap:wrap}#count{max-width:100%;text-align:left}}
+.track{display:flex;border-radius:2rem;background:#2a3750;height:.42rem;overflow:hidden}
+.track span{border-radius:inherit;background:#a5c2ea;min-width:0}
+#availableBar{background:var(--accent)}
+#requiredBar{background:var(--warm)}
+#apply{margin-top:.85rem}
+.links{margin:.85rem 0 2rem;justify-content:space-between}
+.links p{margin:0}
+#report{background:none;border:none;padding:0;min-height:2rem;font-weight:400;text-decoration:underline;text-underline-offset:.2em;color:var(--accent)}
+.playback{margin-top:1rem;position:relative}
+.stage{border:1px solid var(--line);margin:.7rem 0 .3rem;background:#050913;color:#fff;display:grid;place-items:center;padding:1.1rem .75rem;min-height:8rem;border-radius:.5rem;line-height:1.46;text-align:center;font-size:1.26rem;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600}
+#playNote{font-size:.9rem;margin:0}
+.guide{max-width:46rem}
+.guide h2{margin-top:1.6em}
+.guide p{margin:.6em 0}
+footer{margin-top:2.4rem;border-top:1px solid var(--line);padding:1rem 0}
+footer a,.guide a{display:inline-block;max-width:100%}
+@media(max-width:47rem){
+ .workspace{display:block}.answer{border-left:none;border-top:1px solid var(--line)}.fields{gap:.75rem}
+ .links{justify-content:flex-start;gap:.4rem 1.15rem}
+ .work,.answer{padding:1rem}
+ .lead{font-size:.98rem;margin-bottom:1rem}
+ textarea{font-size:1.02rem;min-height:4rem}
+}
+@media(max-width:26rem){
+ nav{gap:.6rem;font-size:.91rem}
+ h1{font-size:1.83rem}
+ .work,.answer{padding:.9rem}
+ .modes{gap:.38rem}
+ button{font-size:.9rem;padding:.38rem .62rem}
+ .scale{grid-template-columns:auto 1fr auto;gap:.45rem}
+ select,input{padding:.43rem .45rem}
+ .fields{grid-template-columns:1fr 1fr;gap:.62rem}
+}
+@media(max-width:22rem){.modes button{padding:.4rem .48rem;font-size:.82rem}header{padding:.8rem}nav{gap:.35rem}.fields label{font-size:.82rem}}
+@media(forced-colors:active){button[aria-pressed=true]{outline:2px solid Highlight}.track{border:1px solid CanvasText}.track span{background:Highlight;forced-color-adjust:none}}
+
+</style>
+</head>
+<body>
+<header><nav aria-label="Caption Pace"><a href="https://jsksjosk199-lang.github.io/caption-pace/">Caption Pace</a><a href="https://jsksjosk199-lang.github.io/caption-pace/zh/guides/subtitle-reading-speed/" lang="zh-CN" hreflang="zh-CN">中文</a><a href="https://github.com/jsksjosk199-lang/caption-pace">GitHub ↗</a></nav></header>
+<main><article>
+<div class="kicker">Subtitle reading speed calculator</div>
+<h1>How long should this subtitle stay up?</h1>
+<p class="lead">Try a line break, then a shorter edit. Or enter one of your own lines. Your words stay in this browser.</p>
+<p id="noscript">Enable JavaScript for the calculator or read the worked example below.</p>
+<div id="editor" hidden>
+<div class="workspace">
+<section class="work" aria-label="Cue and timing">
+<div class="modes" role="group" aria-label="Change example text and keep timing">
+<button id="draft" type="button" aria-pressed="true">Original</button>
+<button id="split" type="button" aria-pressed="false">Two lines</button>
+<button id="short" type="button" aria-pressed="false">Shorter</button>
+<button id="restore" type="button" hidden>Restore my text</button>
+</div>
+<label for="caption">Text, or one or two SRT / VTT cues</label>
+<textarea id="caption" autocomplete="off" spellcheck="false" dir="auto" rows="3" aria-describedby="validation">Let's go through each of today's three checks one by one.</textarea>
+<div id="timed" hidden>
+<p class="small" role="status" id="importHint"></p>
+<button type="button" class="primary" id="importCue">Load first cue and timing</button>
+</div>
+<div class="fields">
+<div><label for="duration">Duration (s)</label><input inputmode="decimal" type="text" autocomplete="off" id="duration" value="1.200" aria-describedby="validation"></div>
+<div><label for="following">Next start (s)</label><input inputmode="decimal" type="text" autocomplete="off" id="following" value="1.400" placeholder="Optional" aria-describedby="hint validation"></div>
+<div><label for="profile">Preset</label><select autocomplete="off" id="profile"><option value="zh-hans">Chinese · 9</option><option value="general">General · 18</option><option value="en-us" selected>English · 20</option></select></div>
+<div><label for="limit">CPS limit</label><input inputmode="decimal" type="text" autocomplete="off" id="limit" value="20" aria-describedby="validation"></div>
+</div>
+<p id="hint" class="small">Measure the next start from the beginning of this cue. Leave it blank if unknown. Pick a preset, then adjust its speed limit.</p>
+</section>
+<section class="answer" aria-label="Timing results">
+<p id="validation" role="alert" hidden></p>
+<div id="result">
+<div role="status" aria-atomic="true">
+<div id="stats"><div><span id="speed"></span> CPS</div><span id="count"></span></div>
+<h2 id="verdict"></h2>
+<p id="plan"></p>
+<p id="gapWarning" hidden></p>
+<p id="lineWarning" hidden></p>
+</div>
+<div class="meter">
+<div class="scale">
+<div id="durationRow"><span>Current</span><span class="track" aria-hidden="true"><span id="durationBar"></span></span><strong id="durationTime"></strong></div>
+<div id="requiredRow"><span>Minimum</span><span class="track" aria-hidden="true"><span id="requiredBar"></span></span><strong id="requiredTime"></strong></div>
+<div id="availableRow"><span>Available</span><span class="track" aria-hidden="true"><span id="availableBar"></span></span><strong id="availableTime"></strong></div>
+</div>
+<button type="button" id="apply" hidden></button>
+</div>
+<div class="playback">
+<div class="actions">
+<button type="button" class="primary" id="play">Preview once</button>
+<span id="playNote" role="status"></span><span id="playLimit" class="small"></span>
+</div>
+<div class="stage" id="stage" hidden dir="auto"></div>
+</div>
+</div>
+</section>
+</div>
+<div class="links small">
+<a id="offline" href="./index.html" download="caption-pace-reading-en.html">Save offline calculator</a>
+<button type="button" id="report">Save results without text</button>
+<a href="https://jsksjosk199-lang.github.io/caption-pace/">Check a whole SRT or VTT file →</a>
+</div>
+</div>
+<section class="guide">
+<h2>Does wrapping the text give viewers time to read?</h2>
+<p>Try the invented line “Let's go through each of today's three checks one by one.” Count punctuation and skip spaces. That leaves 47 characters in 1.2 seconds, or about 39.17 characters per second (CPS).</p>
+<p>Choose <strong>Two lines</strong>. The longest line drops to 27 characters, under the English preset's 42-character limit. The viewer still has 47 characters to read. Choose <strong>Shorter</strong> to try “Check all three items.” It has 19 characters, or 15.83 CPS at the same timing. Listen again before dropping details such as “today” or “one by one”.</p>
+<h2>How much time does a cue need?</h2>
+<p>Divide the character count by your CPS limit. Round up to the next whole millisecond when needed and allow at least 650 ms. At 20 CPS the original needs <strong>2.350 seconds</strong>. If the next cue starts at 1.400 seconds, reserving an 80 ms gap leaves 1.320 seconds for at most 26 characters. Keeping the original end time gives you 24.</p>
+<p>Use the limits in your brief. The presets are examples. This exercise reserves a full gap even when two cues touch. The whole-file checker only flags a short gap when there is a positive gap below the threshold.</p>
+<h2>Already have SRT or WebVTT?</h2>
+<p>Paste two consecutive cues with a blank line between them. Choose <strong>Load first cue and timing</strong>. The calculator uses the first cue's duration and measures how long after its start the second cue appears. If you paste only one cue, the next start stays blank. Choose <strong>Restore my text</strong> to see the original excerpt again.</p>
+<h2>What gets counted?</h2>
+<p>Punctuation counts. Spaces, line breaks, common subtitle styling tags and combining marks do not. Automatic wrapping on a small screen does not change your line length. A single emoji may count as several characters. Watch the result with the original sound and picture to judge meaning, timing and line breaks. Browser preview timing is approximate.</p>
+<p>The calculator works locally. The text report includes numbers, thresholds and review codes, with no dialogue. The offline calculator keeps the original examples. If you select an example after entering your own text, use <strong>Restore my text</strong> to recover the last entry on this page. Keep your source file when you leave.</p>
+<p><a href="https://github.com/jsksjosk199-lang/caption-pace/tree/v0.10.0/examples/localized-subtitle-qa">Compare the Chinese and French SRT examples</a> · <a href="https://jsksjosk199-lang.github.io/caption-pace/demo/cleaner/">Try cleaning two practice tracks</a></p>
+
+</section>
+<footer><a href="https://github.com/jsksjosk199-lang/caption-pace">View Caption Pace on GitHub</a> · <a href="https://jsksjosk199-lang.github.io/caption-pace/guides/subtitle-overlap/">Find overlapping cues</a> · <a href="https://jsksjosk199-lang.github.io/caption-pace/guides/subtitle-blank-lines/">Check blank lines</a></footer>
+</article></main>
+<script>
+"use strict";
+/* Caption Pace's local subtitle parser and timing checks. */
+const DEFAULTS = Object.freeze({
+  max_cps: 18,
+  min_duration_ms: 650,
+  min_gap_ms: 80,
+  max_line_chars: 42,
+});
+
+const PROFILES = {
+  general: DEFAULTS,
+  "en-us": {...DEFAULTS, max_cps: 20},
+  "zh-hans": {...DEFAULTS, max_cps: 9, max_line_chars: 16},
+};
+const RULE_LABELS = {
+  "empty-cue": "Empty cue",
+  "fast-reading": "Fast reading",
+  "invalid-block": "Invalid WebVTT block",
+  "invalid-header": "Invalid WebVTT header",
+  "invalid-timing": "Invalid timing",
+  "long-line": "Long line",
+  "no-cues": "No cues",
+  "nonpositive-duration": "Nonpositive duration",
+  "out-of-order": "Out of order",
+  overlap: "Overlap",
+  "possible-missing-separator": "Possible missing blank line",
+  "short-duration": "Short cue",
+  "short-gap": "Short gap",
+};
+
+const SRT_TIME = /^([0-9]{2,9}):([0-5][0-9]):([0-5][0-9]),([0-9]{3})$/;
+const VTT_TIME = /^(?:([0-9]{1,9}):)?([0-5][0-9]):([0-5][0-9])\.([0-9]{3})$/;
+const TIME_LINE = /^\s*(\S+)[ \t]+-->[ \t]+(\S+)(?:[ \t]+.*?)?\s*$/;
+const VTT_HEADER = /^WEBVTT(?:[ \t].*)?$/;
+const NOTE_HEADER = /^NOTE(?:[ \t].*)?$/;
+const IGNORED_CHAR = /[\p{White_Space}\p{Mn}\p{Mc}\p{Me}\p{Cf}\x1c-\x1f]/u;
+const BASIC_NAMES = Object.freeze({
+  amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\u00a0",
+  lrm: "\u200e", rlm: "\u200f", copy: "\u00a9", reg: "\u00ae",
+  ndash: "\u2013", mdash: "\u2014", hellip: "\u2026", trade: "\u2122",
+});
+const C1_REFERENCES = Object.freeze({
+  128: 8364, 130: 8218, 131: 402, 132: 8222, 133: 8230, 134: 8224,
+  135: 8225, 136: 710, 137: 8240, 138: 352, 139: 8249, 140: 338,
+  142: 381, 145: 8216, 146: 8217, 147: 8220, 148: 8221, 149: 8226,
+  150: 8211, 151: 8212, 152: 732, 153: 8482, 154: 353, 155: 8250,
+  156: 339, 158: 382, 159: 376,
+});
+
+function finding(code, line, message, cue = null, evidence = {}) {
+  return { code, line, cue: cue?.number ?? null, message, evidence };
+}
+
+function* blocks(lines, start) {
+  let first = start;
+  let body = [];
+  for (let index = start; index < lines.length; index += 1) {
+    if (lines[index].trim()) {
+      if (body.length === 0) first = index;
+      body.push(lines[index]);
+    } else if (body.length > 0) {
+      yield [first + 1, body];
+      body = [];
+    }
+  }
+  if (body.length > 0) yield [first + 1, body];
+}
+
+function timestamp(token, format) {
+  const parts = (format === "vtt" ? VTT_TIME : SRT_TIME).exec(token);
+  if (!parts) return null;
+  const [hour, minute, second, millis] = parts.slice(1).map(part => Number(part || 0));
+  return ((hour * 60 + minute) * 60 + second) * 1000 + millis;
+}
+
+function parse(filename, text) {
+  if (typeof filename !== "string" || typeof text !== "string") {
+    throw new TypeError("Expected a filename and subtitle text.");
+  }
+  const extension = filename.slice(-4).toLowerCase();
+  if (extension !== ".srt" && extension !== ".vtt") throw new Error("Use an .srt or .vtt subtitle file.");
+  const format = extension.slice(1);
+
+  const lines = text.replace(/^\uFEFF/, "").split(/\r\n|\n|\r/);
+  const findings = [];
+  const cues = [];
+  let start = 0;
+  if (format === "vtt") {
+    if (!VTT_HEADER.test(lines[0]) || lines[0].includes("-->")) {
+      findings.push(finding("invalid-header", 1, "Expected a WEBVTT header on the first line."));
+    } else {
+      start = 1;
+      while (start < lines.length && lines[start].trim() && !lines[start].includes("-->")) start += 1;
+      if (start < lines.length && lines[start].trim()) {
+        findings.push(finding("invalid-header", start + 1, "Insert an empty line before the first cue."));
+        if (start > 1 && !lines[start - 1].includes(":")) start -= 1;
+      }
+    }
+  }
+
+  let number = 0;
+  for (const [firstLine, block] of blocks(lines, start)) {
+    const first = block[0].trim();
+    if (format === "vtt") {
+      if (NOTE_HEADER.test(first)) continue;
+      if ((first === "STYLE" || first === "REGION") && !block[1]?.includes("-->")) {
+        if (number > 0) findings.push(finding("invalid-block", firstLine, "Move this " + first + " block before the first cue."));
+        continue;
+      }
+    }
+
+    number += 1;
+    const offset = first.includes("-->") ? 0 : 1;
+    const line = firstLine + Math.min(offset, block.length - 1);
+    if (offset >= block.length) {
+      findings.push(finding("invalid-timing", line, "This cue has no timing line."));
+      continue;
+    }
+    const range = TIME_LINE.exec(block[offset]);
+    if (!range) {
+      findings.push(finding("invalid-timing", line, "Expected a start time, -->, and an end time."));
+      continue;
+    }
+    const start_ms = timestamp(range[1], format);
+    const end_ms = timestamp(range[2], format);
+    if (start_ms === null || end_ms === null) {
+      const template = format === "srt" ? "HH:MM:SS,mmm" : "[HH:]MM:SS.mmm";
+      findings.push(finding("invalid-timing", line, "Expected " + template + " timestamps."));
+      continue;
+    }
+    const payload = block.slice(offset + 1);
+    const cue = { number, line, identifier: offset ? first : null, start_ms, end_ms, text: payload.join("\n") };
+    // WebVTT playback parsing recovers one-digit hours. Source timestamps need at least two.
+    if (format === "vtt" && (range[1].indexOf(":") === 1 || range[2].indexOf(":") === 1)) {
+      findings.push(finding("invalid-timing", line, "WebVTT hours need at least two digits. Add a leading zero.", cue));
+    }
+    if (payload.some(value => value.includes("-->"))) {
+      findings.push(finding("possible-missing-separator", line, "Cue payload contains -->. Check for a missing blank line."));
+    }
+    cues.push(cue);
+  }
+  if (number === 0) findings.push(finding("no-cues", 1, "No timed cues found."));
+  return { file: filename, format, cues, findings };
+}
+
+function decodeNumeric(reference) {
+  const hex = reference[1]?.toLowerCase() === "x";
+  const point = Number.parseInt(reference.slice(hex ? 2 : 1), hex ? 16 : 10);
+  if (point === 0 || point > 0x10ffff || (point >= 0xd800 && point <= 0xdfff)) return "\ufffd";
+  if ((point >= 1 && point <= 8) || point === 11 || (point >= 14 && point <= 31) ||
+      point === 127 || (point >= 0xfdd0 && point <= 0xfdef) || (point & 0xffff) >= 0xfffe) return "";
+  return String.fromCodePoint(C1_REFERENCES[point] ?? point);
+}
+
+function decodeReferences(text) {
+  // Only ampersand-plus-alphanumeric named references enter the inert
+  // decoder. Raw caption markup never enters any HTML parser.
+  let decoder;
+  return text.replace(/&(#(?:[xX][0-9a-fA-F]+|[0-9]+);?|[A-Za-z][A-Za-z0-9]{0,31};?)/g,
+    (raw, reference) => {
+      if (reference.startsWith("#")) return decodeNumeric(reference);
+      const name = reference.replace(/;$/, "");
+      if (Object.hasOwn(BASIC_NAMES, name) && reference.endsWith(";")) return BASIC_NAMES[name];
+      if (typeof document === "undefined") return Object.hasOwn(BASIC_NAMES, name) ? BASIC_NAMES[name] : raw;
+      decoder ??= document.createElement("textarea");
+      decoder.innerHTML = raw;
+      return decoder.textContent;
+    });
+}
+
+function visibleText(text) {
+  return decodeReferences(text
+    .replace(/<br[ \t]*\/?[ \t]*>/gi, "\n")
+    .replace(/<\/?(?:b|i|u|c|v|lang|ruby|rt|font)(?:[. \t][^<>\n]*)?>/gi, "")
+    .replace(/<(?:[0-9]{2,9}:)?[0-9]{2}:[0-9]{2}\.[0-9]{3}>/g, "")
+    .replace(/\{\\[^{}\n]+\}/g, ""));
+}
+
+function countCharacters(line) {
+  let count = 0;
+  for (const char of line) if (!IGNORED_CHAR.test(char)) count += 1;
+  return count;
+}
+
+function validatedLimits(overrides) {
+  if (!overrides || typeof overrides !== "object" || Array.isArray(overrides)) {
+    throw new TypeError("Expected an object containing numeric thresholds.");
+  }
+  const limits = { ...DEFAULTS, ...overrides };
+  const { max_cps, min_duration_ms, min_gap_ms, max_line_chars } = limits;
+  if (!Number.isFinite(max_cps) || max_cps <= 0) {
+    throw new RangeError("Maximum reading pace must be finite and positive.");
+  }
+  if (!Number.isSafeInteger(min_duration_ms) || min_duration_ms < 0 ||
+      !Number.isSafeInteger(min_gap_ms) || min_gap_ms < 0 ||
+      !Number.isSafeInteger(max_line_chars) || max_line_chars < 1) {
+    throw new RangeError("Duration and gap must be nonnegative integers, and line length must be a positive integer.");
+  }
+  return limits;
+}
+
+function formatPace(value, precision) {
+  // Match Python's even-digit rule for exact decimal halfway values.
+  const scale = 10 ** precision;
+  const scaled = value * scale;
+  const lower = Math.floor(scaled);
+  if (scaled - lower === 0.5 && lower % 2 === 0 &&
+      Number.isInteger(value * 2 ** (precision + 1))) {
+    return (lower / scale).toFixed(precision);
+  }
+  return value.toFixed(precision);
+}
+
+function cueMetrics(cue, preceding, limits, findings) {
+  const text = visibleText(cue.text);
+  const lengths = text.split("\n").map(countCharacters);
+  const characters = lengths.reduce((sum, length) => sum + length, 0);
+  const duration_ms = cue.end_ms - cue.start_ms;
+  const cps = duration_ms > 0 ? characters * 1000 / duration_ms : null;
+
+  if (preceding && cue.start_ms < preceding.start_ms) {
+    findings.push(finding("out-of-order", cue.line, "This cue starts before cue " + preceding.number + ".",
+      cue, { other_cue: preceding.number }));
+  }
+  if (!characters) findings.push(finding("empty-cue", cue.line, "This cue has no visible characters.", cue));
+  if (duration_ms <= 0) {
+    findings.push(finding("nonpositive-duration", cue.line, "End time must be later than start time.", cue, { duration_ms }));
+  } else if (duration_ms < limits.min_duration_ms) {
+    findings.push(finding("short-duration", cue.line, "Cue is displayed for only " + duration_ms + " ms.", cue, { duration_ms }));
+  }
+  if (cps !== null && cps > limits.max_cps) {
+    const target = characters * 1000 / limits.max_cps;
+    const durationHint = Number.isFinite(target) && target <= 1e15
+      ? "Add " + (Math.ceil(target) - duration_ms) + " ms or shorten the text."
+      : "Shorten the text or use a longer display time.";
+    findings.push(finding("fast-reading", cue.line, formatPace(cps, 2) + " chars/s. " + durationHint,
+      cue, { cps: Number(formatPace(cps, 3)) }));
+  }
+  for (const [index, length] of lengths.entries()) {
+    if (length > limits.max_line_chars) {
+      const line = index + 1;
+      findings.push(finding("long-line", cue.line, "Display line " + line + " has " + length + " counted characters.",
+        cue, { display_line: line, characters: length }));
+    }
+  }
+  return { ...cue, text, characters, duration_ms, cps: cps === null ? null : Number(formatPace(cps, 3)) };
+}
+
+function timelineFindings(cues, limits, findings) {
+  const ordered = [...cues].sort((left, right) => left.start_ms - right.start_ms || left.number - right.number);
+  // The cue whose end extends furthest remains active when a shorter cue
+  // is entirely inside it. A single frontier also keeps this sweep linear.
+  let frontier = null;
+  for (const cue of ordered) {
+    if (cue.end_ms <= cue.start_ms) continue;
+    if (frontier !== null) {
+      const gap = cue.start_ms - frontier.end_ms;
+      if (gap < 0) {
+        const overlap_ms = Math.min(cue.end_ms, frontier.end_ms) - cue.start_ms;
+        const description = "Cues " + frontier.number + " and " + cue.number + " share " + overlap_ms + " ms.";
+        findings.push(finding("overlap", cue.line, description, cue, { other_cue: frontier.number, overlap_ms }));
+      } else if (gap > 0 && gap < limits.min_gap_ms) {
+        const description = "Only " + gap + " ms of blank screen after cue " + frontier.number + ".";
+        findings.push(finding("short-gap", cue.line, description, cue, { other_cue: frontier.number, gap_ms: gap }));
+      }
+    }
+    if (frontier === null || frontier.end_ms < cue.end_ms) frontier = cue;
+  }
+}
+
+function analyze(parsed, overrides = {}) {
+  const limits = validatedLimits(overrides);
+  const findings = [...parsed.findings];
+  const metrics = parsed.cues.map((cue, index) => cueMetrics(cue, parsed.cues[index - 1], limits, findings));
+  timelineFindings(parsed.cues, limits, findings);
+  findings.sort((left, right) => left.line - right.line ||
+    (left.code < right.code ? -1 : left.code > right.code ? 1 : 0));
+  const counts = {};
+  for (const issue of findings) counts[issue.code] = (counts[issue.code] ?? 0) + 1;
+  const finding_counts = Object.fromEntries(Object.keys(counts).sort().map(code => [code, counts[code]]));
+  return { file: parsed.file, format: parsed.format, cue_count: metrics.length, finding_counts, cues: metrics, findings };
+}
+
+function audit(filename, text, overrides = {}) {
+  return analyze(parse(filename, text), overrides);
+}
+
+(function readingLab(){
+  "use strict";
+  const zh=document.documentElement.lang==="zh-CN";
+  const say=(cn,en)=>zh?cn:en;
+  const id=name=>document.getElementById(name);
+  const text=(name,value)=>{id(name).textContent=value;};
+  const example=zh?[
+    "我们先把今天的三个检查项目逐一确认清楚。",
+    "我们先把今天的三个检查项目\n逐一确认清楚。",
+    "先逐一确认三项检查。"
+  ]:[
+    "Let's go through each of today's three checks one by one.",
+    "Let's go through each of today's\nthree checks one by one.",
+    "Check all three items."
+  ];
+  const inputs=["caption","duration","following","profile","limit"];
+  const modes=["draft","split","short"];
+  const sec=n=>(n/1000).toFixed(3);
+  const chars=n=>say(n+" 个字",n+(n===1?" character":" characters"));
+  const unit=say(" 秒"," s");
+  const label=n=>sec(n)+unit;
+  const stopLabel=say("停止试读","Stop");
+  const playLabel=say("试读一次","Preview once");
+  const snapshot=()=>inputs.map(key=>id(key).value);
+  let stored=null;
+  let timer=null;
+  let current=null;
+  let pending=null;
+  function readTimed(raw){
+    if(!/(?:\d+:\d+(?::\d+)?[.,]\d+\s*-->|-->\s*\d+:\d+|^WEBVTT(?:\s|$))/m.test(raw))return null;
+    const src=raw.trim();
+    const vtt=/^WEBVTT(?:\s|$)/.test(src);
+    const isSrt=!vtt&&/\d+:\d+:\d+,\d+\s*-->/.test(src);
+    const parsed=parse(isSrt?"clip.srt":"clip.vtt",isSrt||vtt?src:"WEBVTT\n\n"+src);
+    if(parsed.findings.length||parsed.cues.length>2)return false;
+    if(parsed.cues.some(c=>c.end_ms<=c.start_ms||c.text.includes("-->")||!countCharacters(visibleText(c.text))))return false;
+    const [first,following]=parsed.cues;
+    if(!first)return false;
+    const duration=first.end_ms-first.start_ms;
+    const next=following?following.start_ms-first.start_ms:null;
+    if(duration>3600000||next<0||next>3600000)return false;
+    return {text:first.text,duration,next};
+  }
+  function stopPreview(){
+    clearTimeout(timer);
+    timer=null;
+    text("play",playLabel);
+    text("stage","");
+    text("playNote","");
+    id("stage").hidden=true;
+  }
+  function number(key,lo,hi){
+    const raw=id(key).value.trim().replace(",",".").replace("。",".");
+    if(!/^(?:\d{1,5}(?:\.\d{0,3})?|\.\d{1,3})$/.test(raw))return null;
+    const [a,b=""]=raw.split(".");
+    const thousandths=Number(a)*1000+Number(b.padEnd(3,"0"));
+    return thousandths>=lo&&thousandths<=hi?thousandths:null;
+  }
+  function put(key,millis,max){
+    text(key+"Time",millis===null?"—":label(millis));
+    id(key+"Bar").style.width=(millis===null?0:100*millis/max)+"%";
+  }
+  function refresh(){
+    stopPreview();
+    const raw=id("caption").value;
+    pending=raw.length<=4000?readTimed(raw):null;
+    id("timed").hidden=!pending;
+    if(pending){
+      const {duration,next}=pending;
+      text("importHint",say("本句显示 "+label(duration)+"。","First cue lasts "+label(duration)+". ")+
+        (next===null?say("只有一条，下一句起点将留空。","No next cue. Its start will be left blank."):
+          say("下一句在 "+label(next)+" 后出现。","The next cue starts "+label(next)+" later.")));
+    }else text("importHint","");
+    const duration=number("duration",1,3600000);
+    const rate=number("limit",1000,100000);
+    const useNext=id("following").value.trim()!=="";
+    const next=useNext?number("following",0,3600000):null;
+    const errors=[];
+    const check=(key,ok,message)=>{
+      id(key).setAttribute("aria-invalid",String(!ok));
+      if(!ok)errors.push(message);
+    };
+    modes.forEach((key,i)=>id(key).setAttribute("aria-pressed",String(example[i]===raw)));
+    id("restore").hidden=!stored;
+    const option=id("profile").value;
+    const limits={...PROFILES[option],max_cps:rate?rate/1000:1};
+    const result=analyze({file:"single.vtt",format:"vtt",findings:[],cues:[
+      {number:1,line:1,start_ms:0,end_ms:duration||1,text:raw}
+    ]},limits);
+    const cue=result.cues[0];
+    const n=cue.characters;
+    if(pending===false){
+      check("caption",false,say("请检查时间码，只粘贴按时间排列的完整一至两条字幕。两条之间要有空行。","Check the timestamps. Paste one or two complete cues in time order, with a blank line between them."));
+    }else{
+      check("caption",n>0&&raw.length<=4000,say("请输入一句有可见文字的字幕，最多 4,000 个字符。","Enter a cue with visible text, up to 4,000 characters."));
+    }
+    check("duration",duration!==null,say("显示时长应为 0.001 至 3600 秒，最多三位小数。","Use 0.001 to 3600 seconds for the duration, with up to three decimal places."));
+    check("following",!useNext||next!==null,say("下一句起点请留空或填 0 至 3600 秒，最多三位小数。","Leave the next start blank or use 0 to 3600 seconds, with up to three decimal places."));
+    check("limit",rate!==null,say("读速上限应为每秒 1 至 100 个字，最多三位小数。","Use a speed limit of 1 to 100 characters per second, with up to three decimal places."));
+    current=null;
+    id("validation").hidden=!errors.length&&!pending;
+    text("validation",pending?say("已识别时间码。请确认后读入第一句，时间码不计入字数。","Timing detected. Load the first cue to count only the dialogue."):errors.join(" "));
+    id("result").hidden=!!errors.length||!!pending;
+    id("report").disabled=!!errors.length||!!pending;
+    if(errors.length||pending)return;
+    const {min_duration_ms:floor,min_gap_ms:gap,max_line_chars:width}=limits;
+    // Integer arithmetic throughout. A rounded speed is for display only.
+    const need=Math.max(floor,Math.ceil(n*1000000/rate));
+    const available=useNext?Math.max(0,next-gap):null;
+    const usable=useNext?Math.min(available,duration):duration;
+    const capacity=t=>t<floor?0:Math.floor(t*rate/1000000);
+    const lengths=cue.text.split("\n").map(countCharacters);
+    const longest=Math.max(...lengths);
+    const tooFast=n*1000000>duration*rate;
+    const early=duration<floor;
+    const conflict=useNext&&duration>available;
+    const blocked=useNext&&need>available;
+    const equal=useNext&&duration===next;
+    const ms=useNext?next-duration:null;
+    const long=longest>width;
+    const fits=!(early||tooFast||conflict||long);
+    const flags=Object.keys(result.finding_counts);
+    if(conflict)flags.push(ms<0?"overlap":ms===0?"adjacent":"short-gap");
+    current={duration,next,need,n,limits,available,usable,longest,flags,fits,cue,option,ms};
+    const rounded=formatPace(n*1000/duration,3);
+    const shown=tooFast&&Number(rounded)<=limits.max_cps?">"+limits.max_cps:String(Number(rounded));
+    text("speed",shown);
+    id("speed").classList.toggle("hot",tooFast);
+    text("count",say(n+" 字 · 最长一行 "+longest+" 字",chars(n)+" · longest line "+longest));
+    const max=Math.max(duration,need,available||0);
+    put("duration",duration,max);
+    put("required",need,max);
+    put("available",available,max);
+    id("availableRow").hidden=!useNext;
+    let verdict,plan;
+    if(blocked){
+      verdict=say("留出 "+gap+" 毫秒后，还差 "+(need-available)+" 毫秒","Short by "+(need-available)+" ms after reserving "+gap+" ms");
+      if(available<floor){
+        plan=say("可用时间不到 "+label(floor)+"。即使只写一个字，也要先调整时间轴。","Less than the "+label(floor)+" minimum is available. Even a one-character cue needs a timing change.");
+      }else if(!capacity(available)){
+        plan=say("可用时间连一个字都不够。请核对时间轴和读速上限。","There is too little time for one character. Review the timing and your speed limit.");
+      }else{
+        plan=say("这句至少要 "+label(need)+"。保留下一句起点，最多能放 "+capacity(available)+" 个字。","This cue needs at least "+label(need)+". At most "+chars(capacity(available))+" fit before the next cue with the gap.");
+        if(!early&&!conflict&&capacity(duration)<capacity(available))plan+=say("保持当前时长，最多 "+capacity(duration)+" 个字。"," At the current duration, the limit is "+chars(capacity(duration))+".");
+      }
+    }else if(early||tooFast){
+      verdict=say("再留 "+(need-duration)+" 毫秒","Allow "+(need-duration)+" ms more");
+      plan=early?say("每句至少显示 "+label(floor)+"。按这句字数和所选上限，至少需要 "+label(need)+"。","The minimum display time is "+label(floor)+". Allow at least "+label(need)+" for this cue."):
+        say("这一句至少要 "+label(need)+"。时长不变时最多 "+capacity(duration)+" 个字。","This cue needs at least "+label(need)+". The current duration allows "+chars(capacity(duration))+".");
+    }else if(conflict){
+      verdict=say("读速合适，需给下一句留空","The pace fits. Leave a gap.");
+      plan=say("保留这句文字，可以把显示时长改到 "+label(need)+" 至 "+label(available)+" 之间。","Keep the words and choose a duration between "+label(need)+" and "+label(available)+".");
+    }else{
+      verdict=long?say("读速合适，检查断行","The pace fits. Check line breaks."):say("这句在所选范围内","Fits these limits");
+      plan=say("最短显示 "+label(need)+"。当前时长比它多 "+(duration-need)+" 毫秒。","Minimum duration "+label(need)+". The current duration leaves "+(duration-need)+" ms to spare.");
+    }
+    if(!useNext)plan+=say("未填下一句起点，延长前先听原声。"," Next start unknown. Check the audio before extending.");
+    let gapMessage="";
+    if(conflict){
+      gapMessage=ms<0?say("当前结束点越过下一句起点 "+(-ms)+" 毫秒。","This cue ends "+(-ms)+" ms after the next one starts."):
+        equal?say("两句首尾相接。此处预留 "+gap+" 毫秒。","The cues touch. This exercise reserves "+gap+" ms."):
+          say("现有间隔只有 "+ms+" 毫秒。","Only "+ms+" ms between cues.");
+    }
+    text("verdict",verdict);
+    text("plan",plan);
+    text("lineWarning",long?say("单行上限 "+width+" 字。可尝试换行，整句读速不变。","The line limit is "+width+". A line break will not slow the cue down."):"");
+    text("gapWarning",gapMessage);
+    id("lineWarning").hidden=!long;
+    id("gapWarning").hidden=!conflict;
+    id("apply").hidden=blocked||need>3600000||!(conflict||early||tooFast);
+    text("apply",say("试用 "+label(need),"Try "+label(need)));
+    id("play").disabled=duration>60000||raw.length>420;
+    text("playLimit",id("play").disabled?say("试读适合 60 秒以内、最多 420 个字符的单句。","Preview is available for cues up to 60 s and 420 characters."):"");
+  }
+  modes.forEach((key,i)=>id(key).addEventListener("click",()=>{
+    const from=snapshot();
+    if(!example.includes(from[0]))stored=from;
+    id("caption").value=example[i];
+    refresh();
+  }));
+  id("restore").addEventListener("click",()=>{
+    if(!stored)return;
+    inputs.forEach((key,i)=>id(key).value=stored[i]);
+    stored=null;
+    refresh();
+    id("caption").focus();
+  });
+  id("importCue").addEventListener("click",()=>{
+    if(!pending)return;
+    stored=snapshot();
+    id("caption").value=pending.text;
+    id("duration").value=sec(pending.duration);
+    id("following").value=pending.next===null?"":sec(pending.next);
+    refresh();
+    id("caption").focus();
+  });
+  id("profile").addEventListener("change",()=>{
+    id("limit").value=PROFILES[id("profile").value].max_cps;
+    refresh();
+  });
+  inputs.filter(k=>k!=="profile").forEach(k=>id(k).addEventListener("input",refresh));
+  id("apply").addEventListener("click",()=>{
+    if(!current||id("apply").hidden)return;
+    id("duration").value=sec(current.need);
+    refresh();
+    id("duration").focus();
+  });
+  id("play").addEventListener("click",()=>{
+    if(!current)return;
+    if(timer!==null){stopPreview();return;}
+    const {duration,cue}=current;
+    id("stage").hidden=false;
+    text("stage",cue.text);
+    text("play",stopLabel);
+    text("playNote",say("试读 "+label(duration),"Showing for "+label(duration)));
+    id("stage").scrollIntoView({block:"nearest"});
+    timer=setTimeout(()=>{
+      text("stage","");
+      text("play",playLabel);
+      text("playNote",say("时间到。读完了吗？","Time. Did you finish?"));
+      timer=null;
+    },duration);
+  });
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stopPreview();});
+  window.addEventListener("pagehide",stopPreview);
+  id("report").addEventListener("click",()=>{
+    if(!current)return;
+    const {n,cue,duration,next,need,available,limits,option,longest,flags}=current;
+    // Deliberately omit the caption and all raw inputs, including the filename.
+    const rows=[
+      ["Caption Pace",say("单句读速记录","Single-cue timing")],
+      [say("预设","Profile"),option],
+      [say("计数字符","Counted characters"),n],
+      [say("最长一行","Longest line"),longest],
+      [say("单行上限","Line limit"),limits.max_line_chars],
+      [say("每秒字数","Characters per second"),cue.cps],
+      [say("每秒字数上限","Speed limit"),limits.max_cps],
+      [say("最短显示（毫秒）","Minimum display (ms)"),limits.min_duration_ms],
+      [say("预留间隔（毫秒）","Reserved gap (ms)"),limits.min_gap_ms],
+      [say("当前时长（毫秒）","Current (ms)"),duration],
+      [say("所需时长（毫秒）","Required (ms)"),need],
+      [say("下一句相对起点（毫秒）","Next start offset (ms)"),next??"—"],
+      [say("可用时长（毫秒）","Available (ms)"),available??"—"],
+      [say("待复核","Review"),flags.join(", ")||"—"]
+    ];
+    const a=document.createElement("a");
+    const address=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.join("\t")).join("\r\n")+"\r\n"],{type:"text/plain;charset=utf-8"}));
+    a.download="caption-pace-"+say("zh-CN","en")+"-timing.txt";
+    a.href=address;
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(address),60000);
+  });
+  id("noscript").hidden=true;
+  id("editor").hidden=false;
+  id("offline").hidden=location.protocol==="file:";
+  refresh();
+})();
+
+</script>
+</body>
+</html>
