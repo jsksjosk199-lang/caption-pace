@@ -35,17 +35,31 @@ class Cue:
     text: str
 
 
-def _blocks(lines: list[str], start: int) -> Iterator[tuple[int, list[str]]]:
+def _blocks(lines: list[str], start: int, vtt: bool) -> Iterator[tuple[int, list[str]]]:
     body: list[str] = []
     first = start
+    timed = False
     for index in range(start, len(lines)):
-        if lines[index].strip():
+        line = lines[index]
+        # WebVTT uses an empty string to end a cue. YouTube also emits
+        # space-only display rows. Still tolerate padded separators before
+        # the next timing line or identifier, as we do for SRT.
+        padding = False
+        if vtt and timed and line and not line.strip(" \t"):
+            after = lines[index + 1] if index + 1 < len(lines) else ""
+            identifier = after.strip() and index + 2 < len(lines) and "-->" in lines[index + 2]
+            marker = NOTE_BLOCK.fullmatch(after.strip()) or after.strip() in ("STYLE", "REGION")
+            padding = "-->" not in after and not identifier and not marker
+        if line.strip() or padding:
             if not body:
                 first = index
-            body.append(lines[index])
+            body.append(line)
+            if len(body) <= 2 and "-->" in line:
+                timed = True
         elif body:
             yield first + 1, body
             body = []
+            timed = False
     if body:
         yield first + 1, body
 
@@ -83,7 +97,7 @@ def _parse(text: str, file_format: str) -> tuple[list[Cue], list[dict]]:
     cues = []
     number = 0
     seen_cue = False
-    for first_line, block in _blocks(lines, start):
+    for first_line, block in _blocks(lines, start, file_format == "vtt"):
         first = block[0].strip()
         if file_format == "vtt":
             if NOTE_BLOCK.fullmatch(first):

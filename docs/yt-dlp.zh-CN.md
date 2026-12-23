@@ -2,7 +2,7 @@
 
 手里已经有 SRT 或 VTT，可以[直接在中文网页试两份字幕](https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/?example=batch)。网页会在本机处理文件。经常用命令行的人可以选择下面两种用法。
 
-[English](yt-dlp.md) · [下载 Python 单文件版](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace.pyz) · [下载 yt-dlp 插件 ZIP](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace-yt-dlp.zip)
+[English](yt-dlp.md) · [下载 Python 单文件版](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.1/caption-pace.pyz) · [下载 yt-dlp 插件 ZIP](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.1/caption-pace-yt-dlp.zip)
 
 ## 已有字幕，直接整理
 

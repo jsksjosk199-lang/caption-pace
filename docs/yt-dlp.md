@@ -2,11 +2,11 @@
 
 Caption Pace is an independent postprocessor for subtitles you have permission to process. It works from the VTT or SRT files that yt-dlp writes. It does not fetch subtitles, edit video or require FFmpeg for the cleanup step.
 
-[Try two caption files in your browser](https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/?example=batch) · [中文说明](yt-dlp.zh-CN.md) · [Download the plugin ZIP](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace-yt-dlp.zip)
+[Try two caption files in your browser](https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/?example=batch) · [中文说明](yt-dlp.zh-CN.md) · [Download the plugin ZIP](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.1/caption-pace-yt-dlp.zip)
 
 ## Already have the subtitle files?
 
-You can skip the plugin. Download [caption-pace.pyz](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace.pyz) and run with Python 3.10 or newer. For a source checkout, replace `python caption-pace.pyz` with `python -m caption_pace`.
+You can skip the plugin. Download [caption-pace.pyz](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.1/caption-pace.pyz) and run with Python 3.10 or newer. For a source checkout, replace `python caption-pace.pyz` with `python -m caption_pace`.
 
 ~~~sh
 python caption-pace.pyz clean lesson.en.vtt lesson.zh.srt --dry-run

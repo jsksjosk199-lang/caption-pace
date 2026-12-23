@@ -17,6 +17,21 @@ class AuditTests(unittest.TestCase):
     def run_audit(self, text, file_format="srt"):
         return analyze(text, file_format, "example." + file_format, Limits())
 
+    def test_vtt_space_rows_keep_their_text_line_numbers_and_empty_screen(self):
+        vtt = ("WEBVTT\nKind: captions\n\n00:00.000 --> 00:01.300 align:start\n \n42\n\n"
+               "00:01.300 --> 00:01.310\n \n \n\n00:01.310 --> 00:03.000\nA\n\t\nB\n")
+        result = self.run_audit(vtt, "vtt")
+        self.assertEqual(result["finding_counts"], {"empty-cue": 1, "short-duration": 1})
+        self.assertEqual([c["line"] for c in result["cues"]], [4, 8, 12])
+        self.assertEqual([c["text"] for c in result["cues"]], [" \n42", " \n ", "A\n\t\nB"])
+        # Tolerate whitespace as an accidental separator before the next cue or identifier.
+        for gap in [" \n", "\t\n \n", " \nnext\n", " \nNOTE private reminder\n\n"]:
+            data = "WEBVTT\n\n00:00.000 --> 00:01.000\nOne\n" + gap + "00:01.000 --> 00:02.000\nTwo"
+            report = self.run_audit(data, "vtt")
+            self.assertEqual(report["finding_counts"], {})
+            self.assertEqual(report["cue_count"], 2)
+            self.assertEqual([c["text"].strip() for c in report["cues"]], ["One", "Two"])
+
     def test_count_labels_in_text_and_html(self):
         first = "1\n00:00:00,000 --> 00:00:01,000\nOkay."
         for snippet, cues, findings in [

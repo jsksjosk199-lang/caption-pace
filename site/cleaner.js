@@ -46,6 +46,14 @@ export function inspectTrack(source) {
   const blocks = cues.map((cue, i) => {
     const line = cue.line + offset;
     if (cue.end_ms <= cue.start_ms || i && cues[i - 1].start_ms > cue.start_ms) fail("time", line);
+    // Keep a 10 ms YouTube clear screen as a boundary during comparison.
+    // Neither a missing payload nor an empty styling tag is a spacer.
+    if (vtt && cue.identifier === null && cue.end_ms - cue.start_ms === 10 &&
+        i > 0 && i + 1 < cues.length && /^[ \t]+(?:\n[ \t]+)*$/.test(cue.text) &&
+        cues[i - 1].end_ms === cue.start_ms && cue.end_ms === cues[i + 1].start_ms &&
+        cues[i - 1].text.trim() && cues[i + 1].text.trim()) {
+      return { ...cue, line, voiced: false, lines: [], keys: [], spacer: true };
+    }
     const voiced = /<v[. \t]/i.test(cue.text);
     const payload = cue.text.replace(/<v(?:\.[^\s<>]+)*[ \t]+([^<>\n]+)>/gi, "[$1] ");
     const lines = visibleText(payload).split(/\r\n?|\n/).map(s => s.trim()).filter(Boolean);
@@ -54,6 +62,7 @@ export function inspectTrack(source) {
     return { ...cue, line, voiced, lines, keys };
   });
   return blocks.map((block, i) => {
+    if (block.spacer) return { ...block, cut: 0 };
     const current = block.lines.length;
     const match = overlap(blocks[i - 1], block);
     // A roll-up track often has a very short, unchanged cue between two line updates.
@@ -70,7 +79,12 @@ export function inspectTrack(source) {
 export function cleanTrack(blocks, keep = new Set()) {
   const cues = [];
   let removed = 0;
+  let spacers = 0;
   for (const b of blocks) {
+    if (b.spacer) {
+      spacers++;
+      continue;
+    }
     const cut = keep.has(b.number) ? 0 : b.cut;
     removed += cut;
     if (cut === b.lines.length) {
@@ -81,7 +95,7 @@ export function cleanTrack(blocks, keep = new Set()) {
         text: b.lines.slice(cut).join("\n") });
     }
   }
-  return { cues, removed };
+  return { cues, removed, spacers };
 }
 
 export function renderTrack(cues, format) {

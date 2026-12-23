@@ -6,7 +6,7 @@
 
 [![滚动字幕从 6 行整理成 3 行，连续说两遍的“等等！”两句都保留。点击打开示例。](docs/batch-preview-zh.png)](https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/?example=batch)
 
-[看 18 秒演示](https://jsksjosk199-lang.github.io/caption-pace/zh/demo/cleaner/) · [下载两份原字幕和六份对照文件](https://jsksjosk199-lang.github.io/caption-pace/demo/cleaner/caption-pace-example-zh.zip) · [接入 yt-dlp](docs/yt-dlp.zh-CN.md)
+[看 18 秒演示](https://jsksjosk199-lang.github.io/caption-pace/zh/demo/cleaner/) · [下载两份原字幕和六份对照文件](https://jsksjosk199-lang.github.io/caption-pace/demo/cleaner/caption-pace-example-zh.zip) · [接入 yt-dlp](docs/yt-dlp.zh-CN.md) · [七组离线练习](https://jsksjosk199-lang.github.io/caption-pace/zh/practice/)
 
 **一批字幕，一个 ZIP。** 一次拖入最多 20 份 UTF-8 字幕（单份不超过 5 MiB，合计不超过 10 MiB）。每份可读取的文件生成 TXT、SRT、VTT 三种副本。下载前能预览开头几行，也能看到哪些文件被跳过。批量处理会应用全部去重建议，需要逐行确认时请单独打开该文件。
 
@@ -20,7 +20,9 @@
 
 **不用下载再导入，就能查去重后的字幕。** 展开「检查时间轴和读速」，在示例里恢复 **00:00:04.000** 那行「等云散开。」。这条字幕只显示 10 毫秒，页面会提示读速过快、显示时间过短。点问题旁的时间码可定位到原文，再点「去掉」，两项提醒就会消失。可下载独立 HTML 报告交给剪辑师，报告中包含去重后的完整字幕。
 
-[下载中文去重工具](https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.4.0/caption-pace-cleaner.zh-CN.html) · [English offline HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.4.0/caption-pace-cleaner.en.html) · [浏览器预览版说明和校验值](https://github.com/jsksjosk199-lang/caption-pace/releases/tag/cleaner-v0.4.0)。下载后用浏览器打开单个 HTML 文件即可。[正式版和 Python 工具](https://github.com/jsksjosk199-lang/caption-pace/releases/tag/v0.10.0)。
+**数字 42 出现三次，该保留几次？** [打开带空格行的 WebVTT](https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/?example=padding)。同一个数字滚动显示，只留一次。两声“准备”中间有一个清屏画面，两次都保留。[三份公开样本，3,180 条字幕的逐条对照](docs/webvtt-display-rows.zh-CN.md)。
+
+[下载中文去重工具](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.1/caption-pace-cleaner.zh-CN.html) · [English offline HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.1/caption-pace-cleaner.en.html) · [正式版、Python 工具和校验值](https://github.com/jsksjosk199-lang/caption-pace/releases/tag/v0.10.1)。下载后用浏览器打开单个 HTML 文件即可。
 
 ## 从字幕摘一句原话
 
@@ -32,7 +34,7 @@
 
 ## 用 Python 或 yt-dlp 处理字幕
 
-下载 [caption-pace.pyz 单文件版](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace.pyz)，用 Python 3.10 或更新版本运行。把文件名换成自己的字幕。
+下载 [caption-pace.pyz 单文件版](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.1/caption-pace.pyz)，用 Python 3.10 或更新版本运行。把文件名换成自己的字幕。
 
 ~~~sh
 python caption-pace.pyz clean lesson.en.vtt lesson.zh.srt --dry-run
@@ -73,7 +75,7 @@ node tools/clean-captions.mjs examples/rolling.vtt srt > cleaned.srt
 
 ## 离线检查器
 
-下载[中文版 HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace-offline.zh-CN.html)、[英文版 HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace-offline.en.html)或[双语 ZIP](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace-offline.zip)。用浏览器打开 HTML 即可检查字幕、导出报告，首次打开也支持断网。下载 ZIP 后先解压。
+下载[中文版 HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.1/caption-pace-offline.zh-CN.html)、[英文版 HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.1/caption-pace-offline.en.html)或[双语 ZIP](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.1/caption-pace-offline.zip)。用浏览器打开 HTML 即可检查字幕、导出报告，首次打开也支持断网。下载 ZIP 后先解压。
 
 如需从源码生成双语离线页，在仓库根目录运行 `python site/build-offline.py --output dist`。
 
@@ -82,7 +84,7 @@ node tools/clean-captions.mjs examples/rolling.vtt srt > cleaned.srt
 用 `uvx` 检查本地字幕。首次运行会从 GitHub 下载指定版本的安装包。[安装 uv（含 uvx）](https://docs.astral.sh/uv/getting-started/installation/)
 
 ~~~sh
-uvx --no-index --from https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption_pace-0.10.0-py3-none-any.whl caption-pace episode.srt --profile zh-hans --format html -o review.html
+uvx --no-index --from https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.1/caption_pace-0.10.1-py3-none-any.whl caption-pace episode.srt --profile zh-hans --format html -o review.html
 ~~~
 
 将 `episode.srt` 换成你的字幕路径，再用浏览器打开 `review.html`。退出码 `1` 表示报告已生成，里面有待复查的项目。

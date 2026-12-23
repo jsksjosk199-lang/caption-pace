@@ -15,6 +15,22 @@ const { parse, stamp, videoId, format } = context.CPNotes;
 const drops = source => Array.from(parse(source).cues, cue => cue.drop);
 const id = "Ab-cD_01234";
 
+test("padded WebVTT notes keep speech, digits and the boundary at a blank screen", () => {
+  const source = "WEBVTT\nKind: captions\n\n00:00.000 --> 00:01.000\n \n42\n\n" +
+    "00:01.000 --> 00:01.010\n \n \n\n00:01.010 --> 00:03.000\n \n42\nReady.";
+  for (const eol of ["\n","\r","\r\n"]) {
+    const { cues, skipped } = parse(source.replaceAll("\n",eol));
+    assert.equal(skipped,1);
+    assert.deepEqual(Array.from(cues,c => [c.text,c.drop]), [["42",0], ["42\nReady.",0]]);
+  }
+  const head = "WEBVTT\n\n00:00.000 --> 00:01.000\nOne\n \n";
+  for (const s of ["","name\n","NOTE private reminder\n\n"]) {
+    const { cues, skipped } = parse(head + s + "00:01.000 --> 00:02.000\nTwo");
+    assert.equal(skipped,0);
+    assert.deepEqual(Array.from(cues,c => c.text), ["One","Two"]);
+  }
+});
+
 test("the train example trims one rolling line but keeps both calls of Wait!", () => {
   const { cues, skipped } = parse(`WEBVTT
 

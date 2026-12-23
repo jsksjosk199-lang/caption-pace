@@ -11,6 +11,47 @@ const input = track(cue(0, 2000, "A"), cue(2000, 4000, "A\nB"), cue(4000, 4010, 
 const run = (s, keep) => cleanTrack(inspectTrack(s), keep);
 const txt = s => renderTrack(run(s).cues, "txt");
 
+test("space-padded WebVTT preserves numbers and doesn't cut across a 10 ms clear screen", () => {
+  const data = track(cue(0,1000," \n42"), cue(1000,1010,"42\n "),
+    cue(1010,2000,"42\nWait<00:01.300><c> here.</c>"), cue(2000,2010," \n "),
+    cue(2010,3000,"\t\nWait here.\nReady."));
+  for (const eol of ["\n", "\r\n", "\r"]) {
+    const source = "\uFEFF" + data.replaceAll("\n", eol);
+    const blocks = inspectTrack(source);
+    const { cues, removed, spacers } = cleanTrack(blocks);
+    assert.deepEqual([blocks.length, removed, spacers], [5, 2, 1]);
+    assert.deepEqual(cues.map(c => [c.number, c.start_ms, c.end_ms]), [[1,0,1010],[3,1010,2000],[5,2010,3000]]);
+    assert.equal(renderTrack(cues, "txt"), "42\nWait here.\nWait here.\nReady.\n");
+    const restored = cleanTrack(blocks, new Set([2,3]));
+    assert.equal(restored.removed, 0);
+    assert.equal(restored.spacers, 1);
+    assert.equal(restored.cues.length, 4);
+    const batch = prepareFile({name:"42.vtt"}, 0, new TextEncoder().encode(source));
+    assert.deepEqual([batch.sourceLines, batch.removed, batch.spacers], [6,2,1]);
+    assert.equal(suggestSeparator(source), null);
+    const report = audit("42.vtt", source);
+    assert.equal(report.cue_count, 5);
+    assert.equal(report.finding_counts["empty-cue"], 1);
+    assert.equal(report.finding_counts["invalid-timing"], undefined);
+  }
+});
+
+test("a clear screen must be unnamed, padded, 10 ms and touching two visible VTT cues", () => {
+  const a = cue(0,1000,"A"), mid = cue(1000,1010," \n "), b = cue(1010,2000,"B");
+  for (const input of [
+    track(mid,b), track(a,mid), track(a,"id\n"+mid,b),
+    track(a,mid,cue(1011,2000,"B")), track(cue(0,999,"A"),mid,b),
+    track(a,cue(1000,1011," "),cue(1011,2000,"B")),
+    track(a,cue(1000,1000," "),b), track(a,cue(1000,1010,""),b),
+    track(a,cue(1000,1010,"<c></c>"),b), track(a,cue(1000,1010,"\u00a0"),b),
+    track(a,mid,cue(1010,1020," "),cue(1020,2000,"B")),
+    [a,mid,b].join("\n\n").replaceAll(".", ","),
+  ]) assert.throws(() => run(input));
+  for (const gap of [" \n", "\t\n \n", " \nnext\n", " \nNOTE private reminder\n\n"]) {
+    assert.equal(txt("WEBVTT\n\n"+a+"\n"+gap+b), "A\nB\n");
+  }
+});
+
 test("a rolling window removes three lines and carries bridge duration", () => {
   const { cues, removed } = run(input);
   assert.equal(removed, 3);

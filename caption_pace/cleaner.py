@@ -30,6 +30,7 @@ class Track:
     cues: tuple[Cue, ...]
     removed: int
     source_cues: int
+    spacers: int = 0
 
 
 def _block(cue: Cue) -> _Block:
@@ -67,15 +68,27 @@ def clean(text: str) -> Track:
         problem = findings[0]
         raise ValueError(f"Line {problem['line'] + leading}: {problem['message']}")
     blocks = []
-    for cue in cues:
+    for i, cue in enumerate(cues):
         cue = replace(cue, line=cue.line + leading)
         if cue.end_ms <= cue.start_ms or (blocks and cue.start_ms < blocks[-1].cue.start_ms):
             raise ValueError(f"Line {cue.line}: check subtitle order and duration.")
-        blocks.append(_block(cue))
+        # YouTube may insert an unnamed, space-only 10 ms screen between
+        # two displays. It is a boundary, never a line to match across.
+        if (fmt == "vtt" and cue.identifier is None and cue.end_ms - cue.start_ms == 10
+                and 0 < i < len(cues) - 1 and re.fullmatch(r"[ \t]+(?:\n[ \t]+)*", cue.text)
+                and cues[i - 1].end_ms == cue.start_ms and cue.end_ms == cues[i + 1].start_ms
+                and cues[i - 1].text.strip() and cues[i + 1].text.strip()):
+            blocks.append(_Block(cue, (), (), False))
+        else:
+            blocks.append(_block(cue))
 
     result = []
     removed = 0
+    spacers = 0
     for i, block in enumerate(blocks):
+        if not block.lines:
+            spacers += 1
+            continue
         cue = block.cue
         n = _overlap(blocks[i - 1], block) if i else 0
         if n == len(block.lines):
@@ -92,7 +105,7 @@ def clean(text: str) -> Track:
             n = 0
         removed += n
         result.append(replace(cue, text="\n".join(block.lines[n:])))
-    return Track(tuple(result), removed, len(cues))
+    return Track(tuple(result), removed, len(cues), spacers)
 
 
 def _stamp(ms: int, sep: str) -> str:

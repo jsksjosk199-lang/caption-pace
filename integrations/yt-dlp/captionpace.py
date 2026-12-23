@@ -43,7 +43,8 @@ class CaptionPacePP(PostProcessor):
             except (OSError, ValueError) as error:
                 self.report_warning(f"Caption Pace skipped {source.name}: {error}")
                 continue
-            self.to_screen(f"{source.name}: {cleaned.removed} lines removed, "
+            spaces = f"{cleaned.spacers} blank 10 ms screen(s) omitted, " if cleaned.spacers else ""
+            self.to_screen(f"{source.name}: {cleaned.removed} lines removed, {spaces}"
                            f"{len(written)} clean copies in {target.parent}")
         # Delete nothing and do not replace the subtitles selected for embedding.
         return [], info

@@ -97,6 +97,8 @@ def _clean(argv: list[str]) -> int:
         try:
             track = read_track(file)
             count = f"{track.source_cues} -> {counted(len(track.cues), 'cue')}, {counted(track.removed, 'line')} removed"
+            if track.spacers:
+                count += f", {counted(track.spacers, 'blank screen')} omitted (10 ms each)"
             if args.stdout:
                 if hasattr(sys.stdout, "reconfigure"):
                     sys.stdout.reconfigure(encoding="utf-8", newline="\n")

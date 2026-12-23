@@ -50,16 +50,29 @@ function finding(code, line, message, cue = null, evidence = {}) {
   return { code, line, cue: cue?.number ?? null, message, evidence };
 }
 
-function* blocks(lines, start) {
+function* blocks(lines, start, vtt) {
   let first = start;
   let body = [];
+  let timed = false;
   for (let index = start; index < lines.length; index += 1) {
-    if (lines[index].trim()) {
+    const line = lines[index];
+    // A space-only WebVTT display row isn't empty. Continue accepting
+    // padded separators before the next timecode or cue identifier.
+    let padding = false;
+    if (vtt && timed && /^[ \t]+$/.test(line)) {
+      const after = lines[index + 1] ?? "";
+      const identifier = after.trim() && lines[index + 2]?.includes("-->");
+      const marker = NOTE_HEADER.test(after.trim()) || ["STYLE", "REGION"].includes(after.trim());
+      padding = !after.includes("-->") && !identifier && !marker;
+    }
+    if (line.trim() || padding) {
       if (body.length === 0) first = index;
-      body.push(lines[index]);
+      body.push(line);
+      if (body.length <= 2 && line.includes("-->")) timed = true;
     } else if (body.length > 0) {
       yield [first + 1, body];
       body = [];
+      timed = false;
     }
   }
   if (body.length > 0) yield [first + 1, body];
@@ -98,7 +111,7 @@ export function parse(filename, text) {
   }
 
   let number = 0;
-  for (const [firstLine, block] of blocks(lines, start)) {
+  for (const [firstLine, block] of blocks(lines, start, format === "vtt")) {
     const first = block[0].trim();
     if (format === "vtt") {
       if (NOTE_HEADER.test(first)) continue;

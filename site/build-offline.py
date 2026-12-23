@@ -95,7 +95,7 @@ def offline_page(locale, script, style, notice):
     other_filename = OUTPUTS[other_locale][1]
     online = PUBLIC_SITE if locale == "en" else PUBLIC_SITE + "zh/"
     language_route = "zh/" if locale == "en" else "../"
-    html = re.sub(r'^ +<link rel="(?:canonical|alternate)"[^>]*>\n', "", html, flags=re.MULTILINE)
+    html = re.sub(r'^ +<link rel="(?:canonical|alternate|icon)"[^>]*>\n', "", html, flags=re.MULTILINE)
     html = re.sub(r'\s*<a\b(?=[^>]*\bid="offline-download")[^>]*>[^<]*</a>', "", html)
 
     def offline_href(match):
@@ -133,6 +133,7 @@ def cleaner_pages(notice):
     for locale, prefix in (("en", ""), ("zh-CN", "zh/")):
         route = prefix + "youtube-subtitle-cleaner/"
         html = (SITE / route / "index.html").read_text(encoding="utf-8")
+        html = re.sub(r'^ +<link rel="icon"[^>]*>\n', "", html, flags=re.MULTILINE)
         html = replace_once(html, r'<meta http-equiv="Content-Security-Policy" content="[^"]*">',
                             lambda _: f'<meta http-equiv="Content-Security-Policy" content="{policy}">')
         html = replace_once(html, r'<link rel="stylesheet" href="[^"]*/cleaner\.css">',

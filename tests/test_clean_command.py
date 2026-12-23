@@ -21,6 +21,42 @@ def track(*cues):
 
 
 class CleanerTests(unittest.TestCase):
+    def test_vtt_space_rows_and_clear_frame_keep_numbers_and_both_readings(self):
+        content = track(("00.000", "01.000", " \n42"),
+                        ("01.000", "01.010", "42\n "),
+                        ("01.010", "02.000", "42\nWait<00:01.300><c> here.</c>"),
+                        ("02.000", "02.010", " \n "),
+                        ("02.010", "03.000", "\t\nWait here.\nReady."))
+        for eol in ["\n", "\r\n", "\r"]:
+            result = clean("\ufeff" + content.replace("\n", eol))
+            self.assertEqual((result.source_cues, result.removed, result.spacers), (5, 2, 1))
+            self.assertEqual(render(result, "txt"), "42\nWait here.\nWait here.\nReady.\n")
+            self.assertEqual([(c.start_ms, c.end_ms) for c in result.cues],
+                             [(0, 1010), (1010, 2000), (2010, 3000)])
+            self.assertEqual([c.number for c in result.cues], [1, 3, 5])
+            for fmt in ("srt", "vtt"):
+                self.assertEqual(render(result, fmt).count("-->"), 3)
+
+    def test_spacer_exception_never_hides_other_empty_or_invalid_cues(self):
+        first = ("00.000", "01.000", "A")
+        pad = ("01.000", "01.010", " \n ")
+        last = ("01.010", "02.000", "B")
+        for s in [
+            track(pad, last), track(first, pad),
+            track(first, ("01.000", "01.011", " "), ("01.011", "02.000", "B")),
+            track(first, ("01.000", "01.010", ""), last),
+            track(first, ("01.000", "01.010", "<c></c>"), last),
+            track(first, ("01.000", "01.010", "\u00a0"), last),
+            track(first, ("01.000", "01.000", " "), last),
+            track(first, pad, ("01.011", "02.000", "B")),
+            track(("00.000", "00.999", "A"), pad, last),
+            track(first, pad, last).replace("00:01.000 -->", "named\n00:01.000 -->"),
+            track(first, pad, last).removeprefix("WEBVTT\n\n").replace(".", ","),
+            track(first, pad, ("01.010", "01.020", " "), ("01.020", "03.000", "B")),
+        ]:
+            with self.subTest(source=s), self.assertRaises(ValueError):
+                clean(s)
+
     def test_bridge_and_timed_round_trip(self):
         result = read_track(EXAMPLE)
         self.assertEqual(result.source_cues, 4)
@@ -106,6 +142,16 @@ class CommandTests(unittest.TestCase):
                 result = self.run_cli("clean", path, "--format", "txt", "--stdout")
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertIn(expected, result.stderr)
+
+    def test_clear_frames_are_reported_separately_on_stderr(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "screen.vtt"
+            path.write_text(track(("00.000", "01.000", " \nGo."), ("01.000", "01.010", " \n "),
+                                  ("01.010", "02.000", "Go.\nNow.")), encoding="utf-8")
+            result = self.run_cli("clean", path, "--format", "txt", "--stdout")
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stdout, "Go.\nGo.\nNow.\n")
+            self.assertIn("0 lines removed, 1 blank screen omitted (10 ms each)", result.stderr)
 
     def test_stdout_is_only_text_and_requires_explicit_format(self):
         result = self.run_cli("clean", EXAMPLE, "--format", "txt", "--stdout")

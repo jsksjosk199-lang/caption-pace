@@ -6,7 +6,7 @@
 
 [![Two subtitle files. The rolling display goes from six lines to three. Both separate calls of “Wait!” remain. Try it in your browser.](docs/batch-preview.png)](https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/?example=batch)
 
-[Watch the 18-second demo](https://jsksjosk199-lang.github.io/caption-pace/demo/cleaner/) · [Download both examples and all six outputs](https://jsksjosk199-lang.github.io/caption-pace/demo/cleaner/caption-pace-example-en.zip) · [Set up yt-dlp](docs/yt-dlp.md)
+[Watch the 18-second demo](https://jsksjosk199-lang.github.io/caption-pace/demo/cleaner/) · [Download both examples and all six outputs](https://jsksjosk199-lang.github.io/caption-pace/demo/cleaner/caption-pace-example-en.zip) · [Set up yt-dlp](docs/yt-dlp.md) · [Seven offline exercises](https://jsksjosk199-lang.github.io/caption-pace/practice/)
 
 **Up to 20 subtitle files in one ZIP.** Drop UTF-8 files together (5 MiB each, 10 MiB total). Each readable track gets TXT, SRT and VTT copies. Preview the first lines and check which files were skipped before downloading. Batch mode applies all suggested cuts. For line-by-line control, open the file on its own.
 
@@ -18,7 +18,9 @@ If a line keeps coming back at the top of the next caption, [open the working ex
 
 **Check the result before downloading.** Expand **Check timing and reading speed**, then restore the sample line at **00:00:04.000**. The restored cue lasts just 10 ms. Select its timestamp to find it in the original, or remove it again and watch the warnings clear. Save a standalone HTML report for your editor. It includes the cleaned subtitles.
 
-[Download the English cleaner](https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.4.0/caption-pace-cleaner.en.html) · [中文离线版](https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.4.0/caption-pace-cleaner.zh-CN.html) · [Browser preview notes and checksums](https://github.com/jsksjosk199-lang/caption-pace/releases/tag/cleaner-v0.4.0). Open either HTML file directly in your browser. [Stable release with the Python tools](https://github.com/jsksjosk199-lang/caption-pace/releases/tag/v0.10.0).
+**The number 42 appears three times.** [Try a space-padded WebVTT](https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/?example=padding). Keep the number once and both calls of “Stand by” across a blank screen. [See the 3,180-cue comparison](docs/webvtt-display-rows.md).
+
+[Download the English cleaner](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.1/caption-pace-cleaner.en.html) · [中文离线版](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.1/caption-pace-cleaner.zh-CN.html) · [Release, Python tools and checksums](https://github.com/jsksjosk199-lang/caption-pace/releases/tag/v0.10.1). Open either HTML file directly in your browser.
 
 ## Save a quote or find it again later
 
@@ -30,7 +32,7 @@ If a line keeps coming back at the top of the next caption, [open the working ex
 
 ## Clean files with Python or yt-dlp
 
-Download [caption-pace.pyz](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace.pyz) and run it with Python 3.10+. No installation step. Replace the two filenames with yours.
+Download [caption-pace.pyz](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.1/caption-pace.pyz) and run it with Python 3.10+. No installation step. Replace the two filenames with yours.
 
 ~~~sh
 python caption-pace.pyz clean lesson.en.vtt lesson.zh.srt --dry-run
@@ -79,7 +81,7 @@ Use it on editor exports, translated tracks, or caption files in a pull request.
 
 ## Offline checker
 
-Download the [English HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace-offline.en.html), [Simplified Chinese HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace-offline.zh-CN.html), or [both languages in a ZIP](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace-offline.zip). Open the HTML in your browser to check and export captions even when the first launch is offline. The ZIP includes both files. Extract it before opening them.
+Download the [English HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.1/caption-pace-offline.en.html), [Simplified Chinese HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.1/caption-pace-offline.zh-CN.html), or [both languages in a ZIP](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.1/caption-pace-offline.zip). Open the HTML in your browser to check and export captions even when the first launch is offline. The ZIP includes both files. Extract it before opening them.
 
 To build the two pages from source, run `python site/build-offline.py --output dist` from the repository root.
 
@@ -88,7 +90,7 @@ To build the two pages from source, run `python site/build-offline.py --output d
 Run Caption Pace on a local subtitle file with `uvx`. The first run fetches the pinned wheel from GitHub. [Install uv to get `uvx`](https://docs.astral.sh/uv/getting-started/installation/)
 
 ~~~sh
-uvx --no-index --from https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption_pace-0.10.0-py3-none-any.whl caption-pace episode.srt --format html -o review.html
+uvx --no-index --from https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.1/caption_pace-0.10.1-py3-none-any.whl caption-pace episode.srt --format html -o review.html
 ~~~
 
 Replace `episode.srt` with your file path and open `review.html` in a browser. Exit code `1` means the report was written with findings.
