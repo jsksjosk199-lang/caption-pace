@@ -332,17 +332,33 @@ dialog::backdrop{background:#0c21279e}
     // Scan blanks incrementally so millions of empty lines do not allocate a
     // giant array. A damaged block cannot become a note in the preceding cue.
     const source = raw.replace(/^\ufeff/, '').replace(/\r\n?/g, '\n');
+    const vtt = /^\s*WEBVTT(?:\s|$)/.test(source);
+    let timed = false;
     for (let start = 0; start < source.length;) {
       let end = source.indexOf('\n', start);
       if (end < 0) end = source.length;
-      const line = source.slice(start, end).trim();
+      const rawLine = source.slice(start, end);
+      const line = rawLine.trim();
       start = end + 1;
-      if (line) {
+      // In a timed WebVTT cue an all-space display row is not a separator.
+      // Preserve the old tolerance for a padded gap before another block.
+      if (line && block.length && block[block.length - 1] === '') {
+        const stop = source.indexOf('\n', start);
+        const next = source.slice(start, stop < 0 ? source.length : stop);
+        if (line.includes('-->') || next.includes('-->') || /^(?:NOTE(?:[ \t]|$)|STYLE$|REGION$)/.test(line)) {
+          readBlock(block);
+          block = [];
+          timed = false;
+        }
+      }
+      if (line || (vtt && timed && /^[ \t]+$/.test(rawLine))) {
         if (block.length >= maxLinesPerCue + 2) throw new Error('limit');
         block.push(line);
+        if (block.length <= 2 && timing.test(line)) timed = true;
       } else if (block.length) {
         readBlock(block);
         block = [];
+        timed = false;
       }
     }
     if (block.length) readBlock(block);
@@ -851,7 +867,7 @@ function paintAll(){
  $('example').hidden=!isDemo;$('reset').hidden=isDemo;
  const last=cues.reduce((n,c)=>Math.max(n,c.end),0);
  const drops=cues.reduce((n,c,i)=>n+(restored.has(i)?0:c.drop),0);
- at('detail',zh?cues.length+' 条字幕 · '+stamp(last)+' · 已略去 '+drops+' 行重复'+(skipped?' · 跳过 '+skipped+' 个无效块':''):cues.length+' cues · '+stamp(last)+' · '+drops+' repeated line'+(drops===1?'':'s')+' omitted'+(skipped?' · '+skipped+' invalid blocks skipped':''));
+ at('detail',zh?cues.length+' 条字幕 · '+stamp(last)+' · 已略去 '+drops+' 行重复'+(skipped?' · 跳过 '+skipped+' 个空白或无效块':''):cues.length+' cues · '+stamp(last)+' · '+drops+' repeated line'+(drops===1?'':'s')+' omitted'+(skipped?' · '+skipped+' empty or invalid block'+(skipped===1?'':'s')+' skipped':''));
  filter();refresh();
 }
 function filter(){

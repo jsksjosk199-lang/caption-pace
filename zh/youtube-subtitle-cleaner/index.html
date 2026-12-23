@@ -7,6 +7,7 @@
   <title>YouTube 自动字幕去重工具 · SRT、VTT 转纯文本 | Caption Pace</title>
   <meta name="description" content="在浏览器本地清理 YouTube 自动字幕的滚动重复行。单份可逐行恢复并检查时间轴，批量可一次把最多 20 份 SRT、VTT 转为文稿和字幕，打包下载 ZIP。无需上传。">
   <meta name="theme-color" content="#0e1524">
+  <link rel="icon" href="../../caption-pace.svg" type="image/svg+xml">
   <link rel="canonical" href="https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/">
   <link rel="alternate" hreflang="en" href="https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/">
   <link rel="alternate" hreflang="zh-CN" href="https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/">
@@ -50,7 +51,7 @@
   <main>
     <div class="intro">
       <div class="kicker">YOUTUBE 自动字幕去重</div>
-      <h1>去掉字幕里重复的上一行。</h1>
+      <h1><span>去掉字幕里</span><span>重复的上一行。</span></h1>
       <p>拖入 SRT 或 VTT，或直接粘贴字幕。单份可以逐行恢复、检查读速，多份可以一次打包。</p>
     </div>
     <noscript>请启用 JavaScript 以便在本机处理字幕。</noscript>
@@ -134,7 +135,7 @@
       <div class="subline">
         <span>本机处理 · 无需上传</span>
         <span id="total"></span>
-        <a href="https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.4.0/caption-pace-cleaner.zh-CN.html">下载离线版 HTML（预览版） ↗</a>
+        <a href="https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.1/caption-pace-cleaner.zh-CN.html">下载离线版 HTML ↗</a>
         <button class="minor" id="share">复制演示链接</button>
       </div>
       <div id="notice" role="status"></div>
@@ -155,7 +156,10 @@
     </section>
     <section class="guide">
       <h2>为什么自动字幕会重复？</h2>
-      <p>YouTube 自动字幕有时会把上一句留在屏幕上，再把新的一句接在下面。直接转成文稿，旧句就会反复出现。工具会对照相邻字幕的末尾和开头，找出重复的整行。上面的示例把 6 行滚动字幕还原成 3 句话。</p>
+      <p>YouTube 自动字幕有时会把上一句留在屏幕上，再把新的一句接在下面。工具会对照相邻字幕的末尾和开头，找出重复的整行。相机示例把 6 行滚动字幕还原成 3 句话。</p>
+      <details><summary>为什么有一行只有空格？</summary>
+        <p>WebVTT 可以用空格占住一行。遇到一条没有标识、只有空格或制表符、恰好持续 10 毫秒且与前后两条无缝相接的字幕，导出时会留下这段空隙。工具不会跨过空隙去重。<a href="?example=padding" target="_blank" rel="noopener noreferrer">试试数字和两次重复说话 ↗</a></p>
+      </details>
       <details><summary>为什么有一份字幕被跳过？</summary>
         <p>多一个空行就可能把台词和时间码分开。看到空行建议时，请先核对上下两行，确认后还可以撤销。单独另存修正版能保留样式和时间码，ZIP 里的去重副本只保留纯文本台词。<a href="https://jsksjosk199-lang.github.io/caption-pace/zh/guides/subtitle-blank-lines/" target="_blank" rel="noopener noreferrer">试试多一个和少一个空行的区别 ↗</a></p>
       </details>

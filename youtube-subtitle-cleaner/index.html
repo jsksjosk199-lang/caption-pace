@@ -7,6 +7,7 @@
   <title>YouTube subtitle cleaner · Remove repeated lines from VTT & SRT | Caption Pace</title>
   <meta name="description" content="Remove repeated lines from YouTube captions in your browser. Review a single track or turn up to 20 SRT and VTT files into transcripts and timed copies in one ZIP.">
   <meta name="theme-color" content="#0e1524">
+  <link rel="icon" href="../caption-pace.svg" type="image/svg+xml">
   <link rel="canonical" href="https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/">
   <link rel="alternate" hreflang="en" href="https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/">
   <link rel="alternate" hreflang="zh-CN" href="https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/">
@@ -134,7 +135,7 @@
       <div class="subline">
         <span>Processed on this device · No uploads</span>
         <span id="total"></span>
-        <a href="https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.4.0/caption-pace-cleaner.en.html">Download offline HTML (preview) ↗</a>
+        <a href="https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.1/caption-pace-cleaner.en.html">Download offline HTML ↗</a>
         <button class="minor" id="share">Copy demo link</button>
       </div>
       <div id="notice" role="status"></div>
@@ -155,7 +156,10 @@
     </section>
     <section class="guide">
       <h2>How rolling captions work</h2>
-      <p>YouTube auto-captions can keep an old line on screen while a new one appears underneath. In a plain transcript you read both lines twice. Caption Pace looks for matching whole lines at the boundary between two nearby cues. The sample turns six displayed lines into three lines of dialogue.</p>
+      <p>YouTube captions can keep an old line on screen while a new one appears underneath. Caption Pace looks for matching whole lines between nearby cues. The camera example turns six displayed lines into three lines of dialogue.</p>
+      <details><summary>Why is there a space on a line by itself?</summary>
+        <p>A space can hold an empty display row in WebVTT. An unnamed 10 ms cue containing only spaces or tabs between two touching captions leaves a gap in the export. The cleaner never matches lines across that screen. <a href="?example=padding" target="_blank" rel="noopener noreferrer">Try a number and two spoken repeats ↗</a></p>
+      </details>
       <details><summary>Why was a file skipped?</summary>
         <p>A blank line can separate dialogue from its timestamp. If the tool finds a single likely fix, check the surrounding lines before accepting. Undo removes that change. Save the repaired file separately to keep timing settings and styles. The cleaned versions in the ZIP use plain text. <a href="https://jsksjosk199-lang.github.io/caption-pace/guides/subtitle-blank-lines/" target="_blank" rel="noopener noreferrer">See both kinds of blank line errors ↗</a></p>
       </details>

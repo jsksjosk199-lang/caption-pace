@@ -11,6 +11,8 @@ const tr = (en, cn) => zh ? cn : en;
 const el = id => document.getElementById(id);
 const input = el("input");
 const output = el("output");
+const example = new URLSearchParams(location.search).get("example");
+const padded = example === "padding";
 const PAGE = 12;
 let blocks = [], edits = [], cues = [], page = 0, revision = 0, timer;
 let filename = "captions";
@@ -115,12 +117,19 @@ el("profile").onchange = refreshCheck;
 el("earlier").onclick = () => { issuePage--; showIssues(); };
 el("later").onclick = () => { issuePage++; showIssues(); };
 
+function spacerNote(n) {
+  if (!n) return "";
+  return zh ? " · 另略过 " + n + " 个 10 毫秒空白画面" :
+    " · " + n + " blank 10 ms " + (n === 1 ? "screen" : "screens") + " omitted";
+}
+
 function stats() {
   const result = cleanTrack(blocks, keep);
   cues = result.cues;
   const n = result.removed;
   el("count").textContent = zh ? "去掉 " + n + " 行重复字幕" :
     n + (n === 1 ? " repeated line removed" : " repeated lines removed");
+  el("count").textContent += spacerNote(result.spacers);
   const sourceLines = blocks.reduce((sum, block) => sum + block.lines.length, 0);
   const transcriptLines = sourceLines - n;
   el("total").textContent = zh
@@ -298,7 +307,16 @@ function sampleText() {
     "00:04.000 --> 00:04.010\n" + b,
     "00:04.010 --> 00:06.500\n" + b + "\n" + c].join("\n\n");
 }
-function sample() { setSource(sampleText(), "sample"); }
+function paddedSample() {
+  const call = tr("Stand by.", "准备。");
+  return ["WEBVTT\nKind: captions",
+    "00:00.000 --> 00:01.000 align:start position:0%\n \n42",
+    "00:01.000 --> 00:01.010\n42\n ",
+    "00:01.010 --> 00:02.000\n42\n" + call,
+    "00:02.000 --> 00:02.010\n \n ",
+    "00:02.010 --> 00:04.000\n \n" + call + "\n" + tr("Go!", "开始！")].join("\n\n");
+}
+function sample() { setSource(padded ? paddedSample() : sampleText(), "sample"); }
 async function openFile(files) {
   if (files.length > 1) return openBatch(files);
   previousReview = null;
@@ -396,8 +414,20 @@ async function copyText(value, link) {
   }
 }
 el("copy").onclick = () => copyText(output.value, false);
-el("share").onclick = () => copyText(document.querySelector('link[rel="canonical"]').href +
-  (el("batch").open ? repairDemo ? "?example=repair" : "?example=batch" : ""), true);
+function sampleQuery() {
+  if (el("batch").open) return repairDemo ? "?example=repair" : "?example=batch";
+  return padded ? "?example=padding" : "";
+}
+el("share").onclick = () => copyText(document.querySelector('link[rel="canonical"]').href + sampleQuery(), true);
+if (padded) {
+  document.querySelector(".intro p").textContent = tr(
+    "The number 42 rolls across three displays. A blank 10 ms screen separates two calls of “Stand by”. Keep both calls.",
+    "字幕里的 42 滚动出现了三次。两声“准备”之间有 10 毫秒的空白画面，导出时两声都要留下。");
+}
+if (["padding", "batch", "repair"].includes(example)) {
+  const language = document.querySelector("nav a[lang]");
+  if (language) language.href += "?example=" + example;
+}
 sample();
 
 // A first paste replaces the example, even if the cursor is in the middle.
@@ -480,7 +510,8 @@ async function openBatch(selected, demo = false, repair = false) {
       results[index] = result;
       const count = result.sourceLines - result.removed;
       status.textContent = result.sourceLines + " → " + count + (zh ? " 行" : count === 1 ? " line" : " lines");
-      status.className = "";
+      status.textContent += spacerNote(result.spacers);
+      status.className = result.spacers ? "with-spacers" : "";
       status.after(previewTranscript(result, demo));
     }
     let bytes;
@@ -537,5 +568,4 @@ el("batch-download").onclick = () => {
     el("batch-thanks").hidden = false;
   }
 };
-const example = new URLSearchParams(location.search).get("example");
 if (example === "batch" || example === "repair") sampleBatch(example === "repair");

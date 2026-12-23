@@ -28,13 +28,13 @@ export function prepareFile(file, index, bytes) {
     throw new Error("encoding");
   }
   const blocks = inspectTrack(text);
-  const {cues, removed} = cleanTrack(blocks);
+  const {cues, removed, spacers} = cleanTrack(blocks);
   const stem = basename(file.name, index);
   const entries = ["txt", "srt", "vtt"].map(fmt => ({
     name: stem + ".clean." + fmt, bytes: encoder.encode(renderTrack(cues, fmt)),
   }));
   const sourceLines = blocks.reduce((sum, block) => sum + block.lines.length, 0);
-  return {stem, sourceLines, removed, entries};
+  return {stem, sourceLines, removed, spacers, entries};
 }
 
 // ZIP "store" method: no compression library, server or CDN. Input limits
