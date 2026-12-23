@@ -6,6 +6,8 @@
 
 [![Two subtitle files. The rolling display goes from six lines to three. Both separate calls of “Wait!” remain. Try it in your browser.](docs/batch-preview.png)](https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/?example=batch)
 
+[Watch the 18-second demo](https://jsksjosk199-lang.github.io/caption-pace/demo/cleaner/) · [Download both examples and all six outputs](https://jsksjosk199-lang.github.io/caption-pace/demo/cleaner/caption-pace-example-en.zip) · [Set up yt-dlp](docs/yt-dlp.md)
+
 **Up to 20 subtitle files in one ZIP.** Drop UTF-8 files together (5 MiB each, 10 MiB total). Each readable track gets TXT, SRT and VTT copies. Preview the first lines and check which files were skipped before downloading. Batch mode applies all suggested cuts. For line-by-line control, open the file on its own.
 
 ## Turn YouTube auto-captions into a transcript
@@ -14,7 +16,7 @@ If a line keeps coming back at the top of the next caption, [open the working ex
 
 **Check the result before downloading.** Expand **Check timing and reading speed**, then restore the sample line at **00:00:04.000**. The restored cue lasts just 10 ms. Select its timestamp to find it in the original, or remove it again and watch the warnings clear. Save a standalone HTML report for your editor. It includes the cleaned subtitles.
 
-[Download the standalone English cleaner](https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.3.0/caption-pace-cleaner.en.html) · [中文离线版](https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.3.0/caption-pace-cleaner.zh-CN.html) · [Preview release and checksums](https://github.com/jsksjosk199-lang/caption-pace/releases/tag/cleaner-v0.3.0). Open either HTML file directly in your browser.
+[Download the standalone English cleaner](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace-cleaner.en.html) · [中文离线版](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace-cleaner.zh-CN.html) · [Release notes and checksums](https://github.com/jsksjosk199-lang/caption-pace/releases/tag/v0.10.0). Open either HTML file directly in your browser.
 
 ## Clean files with Python or yt-dlp
 
