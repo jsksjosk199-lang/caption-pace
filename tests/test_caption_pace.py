@@ -8,7 +8,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from caption_pace.audit import Limits, analyze
-from caption_pace.report import html_report
+from caption_pace.report import html_report, text_report
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -16,6 +16,20 @@ ROOT = Path(__file__).resolve().parents[1]
 class AuditTests(unittest.TestCase):
     def run_audit(self, text, file_format="srt"):
         return analyze(text, file_format, "example." + file_format, Limits())
+
+    def test_count_labels_in_text_and_html(self):
+        first = "1\n00:00:00,000 --> 00:00:01,000\nOkay."
+        for snippet, cues, findings in [
+            ("", "0 cues", "1 finding"),
+            (first, "1 cue", "0 findings"),
+            (first.replace("01,000", "00,500"), "1 cue", "1 finding"),
+            (first.replace("01,000", "00,100"), "1 cue", "2 findings"),
+            (first + "\n\n2\n00:00:01,040 --> 00:00:03,000\nGo.", "2 cues", "1 finding"),
+        ]:
+            with self.subTest(snippet=snippet):
+                report = {"limits": asdict(Limits()), "files": [self.run_audit(snippet)]}
+                self.assertEqual(text_report(report).splitlines()[0], f"example.srt  {cues}, {findings}")
+                self.assertIn(f"<p>{cues} · {findings}</p>", html_report(report))
 
     def test_demo_codes_and_short_gap(self):
         example = (ROOT / "examples" / "field-notes.srt").read_text(encoding="utf-8")

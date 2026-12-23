@@ -63,11 +63,11 @@ Check SRT and WebVTT for fast reading, overlaps, short gaps and timing problems.
 
 Use it on editor exports, translated tracks, or caption files in a pull request. The same checks produce JSON and a CI exit status.
 
-[See a measured Chinese-profile and custom-CPS before/after review](examples/localized-subtitle-qa/README.md), including two downloadable standalone HTML reports.
+[Calculate reading time for one cue](https://jsksjosk199-lang.github.io/caption-pace/guides/subtitle-reading-speed/). Paste two neighboring cues to check how much time the first one has. Compare a line break with a shorter edit, or [check the Chinese and French CLI examples](examples/localized-subtitle-qa/README.md).
 
 **For editing and localization teams:** use the Simplified Chinese or English review profile, then send a standalone HTML review with the flagged cues and timing. The profiles are configurable starting points, not formal delivery certification. If you need repeatable subtitle QA, team-specific thresholds or batch integration, [describe a small workflow pilot](https://github.com/jsksjosk199-lang/jsksjosk199-lang/issues/new?template=collaboration.yml) using a public or synthetic example. The checker remains open source; keep unpublished subtitle text and client material out of public issues.
 
-Listed in [Agent Video Toolkit's community add-ons](https://github.com/digitalsamba/agent-video-toolkit#community-add-ons) ([listing PR #301](https://github.com/digitalsamba/agent-video-toolkit/pull/301)); the listing is not an upstream review or endorsement. [Review SRT and WebVTT after an Agent Video Toolkit export](docs/workflows/digital-samba-agent-video-toolkit.md) using a two-cue synthetic example.
+**Why did a 1.6 s minimum leave a 40 ms gap?** [Compare four exports](https://jsksjosk199-lang.github.io/caption-pace/guides/agent-video-toolkit/) · [Commands and practice files](docs/workflows/digital-samba-agent-video-toolkit.md). Caption Pace appears in [Agent Video Toolkit’s community add-ons](https://github.com/digitalsamba/agent-video-toolkit#community-add-ons) ([PR #301](https://github.com/digitalsamba/agent-video-toolkit/pull/301)). We ran the examples here. The [upstream maintainer](https://github.com/digitalsamba/agent-video-toolkit/issues/300#issuecomment-7510171959) confirmed the listing without reviewing the tool.
 
 [Review Whisper exports](docs/workflows/whisper.md) with its existing SRT and WebVTT writers, a saved synthetic result, and one HTML report.
 

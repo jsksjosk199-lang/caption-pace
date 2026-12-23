@@ -444,7 +444,7 @@ async function openBatch(selected, demo = false, repair = false) {
     batchStatus.className = ready.length === files.length ? "" : "skipped";
     batchStatus.textContent = ready.length + " / " + files.length + (zh
       ? " 份已就绪 · 合计去掉 " + removed + " 行"
-      : " ready · " + removed + " lines removed in total");
+      : " ready · " + removed + (removed === 1 ? " line" : " lines") + " removed in total");
     el("batch-download").disabled = !ready.length;
     el("batch-thanks").hidden = true;
   }

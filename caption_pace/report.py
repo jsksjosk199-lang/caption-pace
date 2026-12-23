@@ -11,12 +11,17 @@ def stamp(milliseconds: int) -> str:
     return f"{hours:02}:{minutes:02}:{seconds:02}.{ms:03}"
 
 
+def counted(number: int, noun: str) -> str:
+    """Format the regular English plurals used in human-readable reports."""
+    return f"{number} {noun}" + ("" if number == 1 else "s")
+
+
 def text_report(report: dict) -> str:
     lines = []
     for file in report["files"]:
         filename = "".join(char if char.isprintable() else ascii(char)[1:-1] for char in file["file"])
         total = len(file["findings"])
-        lines.append(f"{filename}  {file['cue_count']} cues, {total} findings")
+        lines.append(f"{filename}  {counted(file['cue_count'], 'cue')}, {counted(total, 'finding')}")
         cues = {cue["number"]: cue for cue in file["cues"]}
         for issue in file["findings"]:
             cue = cues.get(issue["cue"])
@@ -95,7 +100,7 @@ def _file_section(file: dict) -> str:
     name = escape(file["file"])
     return (
         f'<section class="track" data-track><header><h2>{name}</h2>'
-        f'<p>{file["cue_count"]} cues · {len(file["findings"])} findings</p></header>'
+        f'<p>{counted(file["cue_count"], "cue")} · {counted(len(file["findings"]), "finding")}</p></header>'
         f'{warnings}{timeline}{controls if rows else ""}{entries}</section>'
     )
 

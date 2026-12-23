@@ -82,7 +82,7 @@
           if (!row.hidden) visible += 1;
         }
         for (const button of bands) button.setAttribute("aria-pressed", String(button === band));
-        results.textContent = "Showing " + visible + " of " + rows.length + " cues";
+        results.textContent = "Showing " + visible + " of " + rows.length + (rows.length === 1 ? " cue" : " cues");
       }
       for (const button of bands) button.addEventListener("click", () => {
         band = band === button ? null : button;

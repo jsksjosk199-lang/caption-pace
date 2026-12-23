@@ -7,7 +7,8 @@ const ZH_SHELL = new Map([
   ['<html lang="en">', '<html lang="zh-CN">'],
   ["Caption Pace · Subtitle review", "Caption Pace · 字幕检查报告"],
   ["<p>Subtitle review</p>", "<p>字幕检查报告</p>"],
-  ['"Showing " + visible + " of " + rows.length + " cues"', '"显示 " + visible + " 条字幕，共 " + rows.length + " 条"'],
+  ['"Showing " + visible + " of " + rows.length + (rows.length === 1 ? " cue" : " cues")',
+    '"显示 " + visible + " 条字幕，共 " + rows.length + " 条"'],
 ]);
 
 function escape(value) {
@@ -80,6 +81,10 @@ function filters(findingCounts, zh) {
     '<output data-results aria-live="polite"></output></div>';
 }
 
+function counted(number, noun) {
+  return number + " " + noun + (number === 1 ? "" : "s");
+}
+
 function trackSection(file, zh) {
   const byCue = new Map();
   for (const issue of file.findings) {
@@ -95,7 +100,7 @@ function trackSection(file, zh) {
     ? `${filters(file.finding_counts, zh)}<ol class="cue-list">${rows.join("")}</ol>`
     : (zh ? "<p>没有可读取的字幕。</p>" : "<p>No readable cues.</p>");
   const summary = zh ? `${file.cues.length} 条字幕 · ${file.findings.length} 项问题` :
-    `${file.cues.length} cues · ${file.findings.length} findings`;
+    `${counted(file.cues.length, "cue")} · ${counted(file.findings.length, "finding")}`;
   return `<section class="track" data-track><header><h2>${escape(file.file)}</h2>` +
     `<p>${summary}</p></header>` +
     `${warnings.join("")}${timeBands(file.cues, byCue, zh)}${content}</section>`;

@@ -11,7 +11,7 @@ from tempfile import NamedTemporaryFile
 from . import __version__
 from .audit import Limits, analyze
 from .cleaner import FORMATS, read_track, render, write_copies
-from .report import html_report, text_report
+from .report import counted, html_report, text_report
 
 MAX_FILE_BYTES = 10 * 1024 * 1024
 SRT_ENCODINGS = ("utf-8", "gb18030", "big5")
@@ -96,7 +96,7 @@ def _clean(argv: list[str]) -> int:
     for file in args.files:
         try:
             track = read_track(file)
-            count = f"{track.source_cues} -> {len(track.cues)} cues, {track.removed} lines removed"
+            count = f"{track.source_cues} -> {counted(len(track.cues), 'cue')}, {counted(track.removed, 'line')} removed"
             if args.stdout:
                 if hasattr(sys.stdout, "reconfigure"):
                     sys.stdout.reconfigure(encoding="utf-8", newline="\n")

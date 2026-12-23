@@ -84,7 +84,7 @@ export const REPORT_TEMPLATE = [
   "          if (!row.hidden) visible += 1;\n",
   "        }\n",
   "        for (const button of bands) button.setAttribute(\"aria-pressed\", String(button === band));\n",
-  "        results.textContent = \"Showing \" + visible + \" of \" + rows.length + \" cues\";\n",
+  "        results.textContent = \"Showing \" + visible + \" of \" + rows.length + (rows.length === 1 ? \" cue\" : \" cues\");\n",
   "      }\n",
   "      for (const button of bands) button.addEventListener(\"click\", () => {\n",
   "        band = band === button ? null : button;\n",

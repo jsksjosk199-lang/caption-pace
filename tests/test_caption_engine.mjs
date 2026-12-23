@@ -9,6 +9,25 @@ import { DEFAULTS, analyze, audit, parse, visibleText } from "../site/caption-en
 import { htmlReport } from "../site/report.js";
 import { guideExample } from "../site/samples.js";
 
+test("report labels agree with the number of cues and findings in both locales", () => {
+  const first = "1\n00:00:00,000 --> 00:00:01,000\nOkay.";
+  for (const [source, expected] of [
+    ["", "0 cues · 1 finding"],
+    [first, "1 cue · 0 findings"],
+    [first.replace("01,000", "00,500"), "1 cue · 1 finding"],
+    [first.replace("01,000", "00,100"), "1 cue · 2 findings"],
+    [first + "\n\n2\n00:00:01,040 --> 00:00:03,000\nGo.", "2 cues · 1 finding"],
+  ]) {
+    const file = audit("example.srt", source);
+    const report = {limits: DEFAULTS, files: [file]};
+    assert.ok(htmlReport(report).includes("<p>" + expected + "</p>"), expected);
+    const translated = htmlReport(report, "zh-CN");
+    assert.ok(translated.includes(file.cues.length + " 条字幕 · " + file.findings.length + " 项问题"));
+    assert.ok(translated.includes('"显示 " + visible + " 条字幕，共 " + rows.length + " 条"'));
+    assert.ok(!translated.includes('"Showing " + visible'));
+  }
+});
+
 test("padding WebVTT hours clears format warnings and preserves the overlap", () => {
   for (const [key, expected] of [
     ["hour-width", {"invalid-timing": 2, overlap: 1}],

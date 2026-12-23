@@ -95,6 +95,18 @@ class CommandTests(unittest.TestCase):
         return subprocess.run([sys.executable, *entry, *map(str, args)], cwd=ROOT,
                               capture_output=True, encoding="utf-8", timeout=30)
 
+    def test_clean_summary_counts(self):
+        first = ("00.000", "01.500", "Alpha")
+        second = ("01.500", "03.000", "Alpha\nBeta")
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "summary.vtt"
+            for snippet, expected in [(track(first), "1 -> 1 cue, 0 lines removed"),
+                                      (track(first, second), "2 -> 2 cues, 1 line removed")]:
+                path.write_text(snippet, encoding="utf-8")
+                result = self.run_cli("clean", path, "--format", "txt", "--stdout")
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn(expected, result.stderr)
+
     def test_stdout_is_only_text_and_requires_explicit_format(self):
         result = self.run_cli("clean", EXAMPLE, "--format", "txt", "--stdout")
         self.assertEqual((result.returncode, result.stdout), (0, EXPECTED))
