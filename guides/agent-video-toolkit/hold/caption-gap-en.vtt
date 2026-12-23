@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+Same timings. Only the hold changes.
+
+00:00:04.000 --> 00:00:12.000
+At one-tenth speed, A clears at 1.600 s.
+B clears at 1.960 s. Both restart at 2 s.
+
+00:00:12.000 --> 00:00:15.000
+A minimum can be extended by a hold.
+
+00:00:15.000 --> 00:00:18.000
+At 80 ms, only the 40 ms gap is flagged.

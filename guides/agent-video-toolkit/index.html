@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-omE8x1AdlFRsa7TN+aprZ8raJvQd5vkYE6nfS5mN5R0='; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; img-src 'self'; style-src 'sha256-P4QolvQZdCWiM+RhBMtVue1rYslfDt7eyOh+xqGQQSg='; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0e1524">
 <title>Subtitle duration and gaps across four exports | Caption Pace</title>
@@ -112,6 +112,20 @@ footer{border-top:1px solid var(--line);padding-top:1rem;margin-top:2rem}
 @media(max-width:23rem){header{padding:.85rem}nav{font-size:.9rem;gap:.4rem}.sheet{padding:.8rem}.wrapper{grid-template-columns:1fr}.note{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.35rem;text-align:left}.note a{margin:0}.times{font-size:.82rem}}
 @media(forced-colors:active){.strip{border:1px solid CanvasText}.strip span{background:Highlight!important;forced-color-adjust:none}}
 
+#hold{scroll-margin-top:1.4rem;margin:2.4rem 0 1.9rem}
+#hold h2{margin:.25em 0 .5em}
+#hold-title{text-wrap:balance}
+#hold-title span{display:inline-block}
+#hold h1{font-size:clamp(1.6rem,6.4vw,3.25rem)}
+#hold video,#hold img{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--panel);border:1px solid var(--line);border-radius:.65rem}
+#hold video:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+#hold figure{margin:1rem 0 1.5rem}
+#hold figcaption{margin-top:.4rem}
+#hold .actions{margin:.82rem 0;row-gap:.35rem}
+#hold details{font-size:.97rem;margin:.9rem 0}
+#hold summary{color:var(--accent)}
+#hold .mono{overflow-wrap:anywhere}
+#hold pre{background:var(--panel)}
 </style>
 </head>
 <body>
@@ -120,7 +134,7 @@ footer{border-top:1px solid var(--line);padding-top:1rem;margin-top:2rem}
 <div class="kicker">SUBTITLE TIMING · SRT / WebVTT</div>
 <h1>Why did a 1.6 s minimum leave only 40 ms?</h1>
 <p class="lead">How long a cue stays visible and how long the screen stays clear are separate decisions. Compare a change to one word with an exporter setting.</p>
-<div class="actions"><a class="primary" href="./Caption-Pace-Timing-Lab.zip" download>Get all four examples</a><a href="https://jsksjosk199-lang.github.io/caption-pace/guides/subtitle-reading-speed/">Calculate your own timing →</a></div>
+<div class="actions"><a class="primary" href="./Caption-Pace-Timing-Lab.zip" download>Get all four examples</a><a href="#hold">Watch the 18 s replay</a><a href="https://jsksjosk199-lang.github.io/caption-pace/guides/subtitle-reading-speed/">Calculate your own timing →</a></div>
 <section class="sheet">
 <h2>Cue 2 starts at 2.000 s in every export</h2>
 <p class="tiny">The colored bar shows cue 1. The dark remainder is the blank interval. Each report covers both SRT and WebVTT.</p>
@@ -214,6 +228,37 @@ Then check playback.</code></pre>
   </details>
 </div>
 <div class="legend tiny">Checked at 18 characters per second, 650 ms minimum display time and an 80 ms minimum for positive gaps. Adjust these limits to your brief.</div>
+</section>
+<section id="hold" aria-labelledby="hold-title">
+<div class="kicker">18 S · SILENT · 0.1× REPLAY</div>
+<h2 id="hold-title">How did a 400 ms gap shrink to 40 ms?</h2>
+<p>Both tracks use the same seven word timings and a 1.6 s minimum. Only the extra hold changes.</p>
+<video controls playsinline preload="none" width="1920" height="1080" aria-label="How did a 400 ms gap shrink to 40 ms?" aria-describedby="hold-notes" poster="./hold/caption-gap-en.png" src="./hold/caption-gap-en.mp4"><track kind="subtitles" src="./hold/caption-gap-en.vtt" srclang="en" label="English"></video>
+<div class="actions"><a href="./hold/Caption-Pace-Hold.zip" download>Get the film and four hold examples</a><a id="hold-motion" href="./hold/caption-gap-en-motion.html">Play animated WebP</a><a href="./hold/caption-gap-en.mp4" download>Download MP4</a><a href="./hold/caption-gap-en.vtt" download>Subtitles</a><a href="https://jsksjosk199-lang.github.io/caption-pace/zh/guides/agent-video-toolkit/#hold" lang="zh-CN">中文</a></div>
+<p class="tiny">If MP4 playback is unavailable, play the animated WebP or inspect the three frames below. Source time 1.400–2.200 s plays at one-tenth speed.</p>
+<details id="hold-frames"><summary>Inspect three key frames</summary><figure><img loading="lazy" src="./hold/caption-gap-en-180.png" width="960" height="540" alt="A is clear. B still shows the first line."><figcaption><strong>6.0 s</strong> · A is clear. B still shows the first line.</figcaption></figure><figure><img loading="lazy" src="./hold/caption-gap-en-288.png" width="960" height="540" alt="Both tracks are clear."><figcaption><strong>9.6 s</strong> · Both tracks are clear.</figcaption></figure><figure><img loading="lazy" src="./hold/caption-gap-en-300.png" width="960" height="540" alt="Both show the second line."><figcaption><strong>10.0 s</strong> · Both show the second line.</figcaption></figure></details>
+<p id="hold-notes">At 6 seconds, the first line clears on A. B clears at 9.6 seconds. Both show the next line at 10 seconds. At source speed the blank intervals are <strong>400 ms</strong> and <strong>40 ms</strong>.</p>
+<p>With an 80 ms limit, <code>hold=0.320</code> leaves exactly 80 ms and passes. Add 1 ms and the 79 ms gap triggers a warning. Choose the limit for your own project.</p>
+<details id="hold-replay"><summary>Repeat all four exports with the same word timings</summary>
+<p>The Python function in Agent Video Toolkit v0.32.0 can hold a line for up to 0.9 s by default. Here the next cue caps the extra hold at 360 ms. The <code>hold</code> argument belongs to the function. The CLI option <code>--min-duration</code> sets the minimum.</p>
+<p class="mono">hold (s) → gap (ms)<br>0 → 400 · 0.320 → 80 · 0.321 → 79 · 0.900 → 40</p>
+<p>To repeat this in a configured v0.32.0 toolkit checkout, place the ZIP’s words.json in its root without replacing any existing file. Run this with the toolkit’s Python from that directory. It reads the example and prints SRT. No media or service key is needed.</p>
+<pre><code>import json
+import sys
+from pathlib import Path
+sys.path.insert(0, &quot;tools&quot;)
+from captions import export_subtitles
+
+words = json.loads(Path(&quot;words.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+for hold in (0, 0.320, 0.321, 0.900):
+    print(hold)
+    print(export_subtitles(
+        words, format=&quot;srt&quot;, style=&quot;reading&quot;,
+        min_duration=1.6, hold=hold
+    ))</code></pre>
+<p><a href="https://github.com/digitalsamba/agent-video-toolkit/blob/5643feb95b189c2a5cbf82e0f8653bd7a1fe8204/tools/captions.py#L327-L354">Timing source</a> · <a href="https://github.com/digitalsamba/agent-video-toolkit/blob/5643feb95b189c2a5cbf82e0f8653bd7a1fe8204/tools/cutdown_subtitles.py">Caption plate source</a></p>
+</details>
+<p class="tiny">Built by the Caption Pace maintainer with Codex and synthetic timings. Checked with <a href="https://github.com/jsksjosk199-lang/caption-pace/releases/tag/v0.10.1">Caption Pace v0.10.1</a>.</p>
 </section>
 <section class="copy">
 <h2>Where you set 1.6 matters</h2>

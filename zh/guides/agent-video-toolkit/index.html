@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-omE8x1AdlFRsa7TN+aprZ8raJvQd5vkYE6nfS5mN5R0='; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; img-src 'self'; style-src 'sha256-P4QolvQZdCWiM+RhBMtVue1rYslfDt7eyOh+xqGQQSg='; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0e1524">
 <title>字幕的最短时长与两句间隔 · 四次导出实测 | Caption Pace</title>
@@ -112,6 +112,20 @@ footer{border-top:1px solid var(--line);padding-top:1rem;margin-top:2rem}
 @media(max-width:23rem){header{padding:.85rem}nav{font-size:.9rem;gap:.4rem}.sheet{padding:.8rem}.wrapper{grid-template-columns:1fr}.note{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.35rem;text-align:left}.note a{margin:0}.times{font-size:.82rem}}
 @media(forced-colors:active){.strip{border:1px solid CanvasText}.strip span{background:Highlight!important;forced-color-adjust:none}}
 
+#hold{scroll-margin-top:1.4rem;margin:2.4rem 0 1.9rem}
+#hold h2{margin:.25em 0 .5em}
+#hold-title{text-wrap:balance}
+#hold-title span{display:inline-block}
+#hold h1{font-size:clamp(1.6rem,6.4vw,3.25rem)}
+#hold video,#hold img{display:block;width:100%;height:auto;aspect-ratio:16/9;background:var(--panel);border:1px solid var(--line);border-radius:.65rem}
+#hold video:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+#hold figure{margin:1rem 0 1.5rem}
+#hold figcaption{margin-top:.4rem}
+#hold .actions{margin:.82rem 0;row-gap:.35rem}
+#hold details{font-size:.97rem;margin:.9rem 0}
+#hold summary{color:var(--accent)}
+#hold .mono{overflow-wrap:anywhere}
+#hold pre{background:var(--panel)}
 </style>
 </head>
 <body>
@@ -120,7 +134,7 @@ footer{border-top:1px solid var(--line);padding-top:1rem;margin-top:2rem}
 <div class="kicker">字幕时间轴实测 · SRT / WebVTT</div>
 <h1><span>设了 1.6 秒，</span><span>为什么只剩 40 毫秒？</span></h1>
 <p class="lead">同样两句自编台词，对照手动改词尾和设置最短时长，看看两句之间还剩多少空白。</p>
-<div class="actions"><a class="primary" href="../../../guides/agent-video-toolkit/Caption-Pace-Timing-Lab.zip" download>下载四组练习文件</a><a href="https://jsksjosk199-lang.github.io/caption-pace/zh/guides/subtitle-reading-speed/">用自己的字幕算一遍 →</a></div>
+<div class="actions"><a class="primary" href="../../../guides/agent-video-toolkit/Caption-Pace-Timing-Lab.zip" download>下载四组练习文件</a><a href="#hold">看 18 秒慢放</a><a href="https://jsksjosk199-lang.github.io/caption-pace/zh/guides/subtitle-reading-speed/">用自己的字幕算一遍 →</a></div>
 <section class="sheet">
 <h2>第二句都从第 2 秒开始</h2>
 <p class="tiny">彩色条是第一句的显示时间，深色部分是两句之间的空白。报告为英文，含 SRT 和 VTT 两份结果。</p>
@@ -214,6 +228,37 @@ Then check playback.</code></pre>
   </details>
 </div>
 <div class="legend tiny">每秒最多 18 个字符，每句至少显示 650 毫秒。两句之间若有空白，至少留 80 毫秒。检查条件可以调整。</div>
+</section>
+<section id="hold" aria-labelledby="hold-title">
+<div class="kicker">18 秒无声演示 · 慢放 10 倍</div>
+<h2 id="hold-title"><span>400 毫秒的空白</span><span>怎么只剩 40 毫秒？</span></h2>
+<p>两条轨道用同一份词级时间，最短显示时间都设为 1.6 秒。只改句尾可以额外停留的时间。</p>
+<video controls playsinline preload="none" width="1920" height="1080" aria-label="400 毫秒的空白怎么只剩 40 毫秒？" aria-describedby="hold-notes" poster="../../../guides/agent-video-toolkit/hold/caption-gap-zh-CN.png" src="../../../guides/agent-video-toolkit/hold/caption-gap-zh-CN.mp4"><track kind="subtitles" src="../../../guides/agent-video-toolkit/hold/caption-gap-zh-CN.vtt" srclang="zh-CN" label="中文"></video>
+<div class="actions"><a href="../../../guides/agent-video-toolkit/hold/Caption-Pace-Hold.zip" download>下载视频和四组停留练习</a><a id="hold-motion" href="../../../guides/agent-video-toolkit/hold/caption-gap-zh-CN-motion.html">播放动图版</a><a href="../../../guides/agent-video-toolkit/hold/caption-gap-zh-CN.mp4" download>下载 MP4</a><a href="../../../guides/agent-video-toolkit/hold/caption-gap-zh-CN.vtt" download>下载字幕</a><a href="https://jsksjosk199-lang.github.io/caption-pace/guides/agent-video-toolkit/#hold" lang="en">English</a></div>
+<p class="tiny">如 MP4 无法播放，请点“播放动图版”或展开下方三帧。片中 1.400 至 2.200 秒的原时间轴按十分之一速度播放。</p>
+<details id="hold-frames"><summary>逐帧看三个关键时刻</summary><figure><img loading="lazy" src="../../../guides/agent-video-toolkit/hold/caption-gap-zh-CN-180.png" width="960" height="540" alt="A 空白，B 仍显示第一句。"><figcaption><strong>6.0 s</strong> · A 空白，B 仍显示第一句。</figcaption></figure><figure><img loading="lazy" src="../../../guides/agent-video-toolkit/hold/caption-gap-zh-CN-288.png" width="960" height="540" alt="两条轨道都已清屏。"><figcaption><strong>9.6 s</strong> · 两条轨道都已清屏。</figcaption></figure><figure><img loading="lazy" src="../../../guides/agent-video-toolkit/hold/caption-gap-zh-CN-300.png" width="960" height="540" alt="两条轨道同时显示第二句。"><figcaption><strong>10.0 s</strong> · 两条轨道同时显示第二句。</figcaption></figure></details>
+<p id="hold-notes">在视频第 6 秒，A 的第一句消失。B 到第 9.6 秒才消失。第 10 秒两条轨道同时显示第二句。放慢的只是画面，两句间的实际空白分别是 <strong>400 毫秒</strong>和 <strong>40 毫秒</strong>。</p>
+<p>以这里的 80 毫秒为例。把 <code>hold</code> 设为 0.320 秒，间隔刚好是 80 毫秒。再增加 1 毫秒，间隔变为 79 毫秒，出现短间隔提示。实际项目请按交付要求设置阈值。</p>
+<details id="hold-replay"><summary>用同一份词级时间重跑四次</summary>
+<p>例子调用 Agent Video Toolkit v0.32.0 的 Python 函数。默认最多延长 0.9 秒，在这个例子中受到下一句限制，实际只延长 360 毫秒。这里的 <code>hold</code> 是函数参数，命令行的 <code>--min-duration</code> 设置的是最短时长。</p>
+<p class="mono">hold (s) → 间隔 (ms)<br>0 → 400 · 0.320 → 80 · 0.321 → 79 · 0.900 → 40</p>
+<p>如需重跑，在已配置好的工具包 v0.32.0 根目录放入练习包里的 words.json，确认没有同名文件后再复制。用该环境的 Python 运行下方代码。只读取演示数据并打印 SRT，不需要媒体或服务密钥。</p>
+<pre><code>import json
+import sys
+from pathlib import Path
+sys.path.insert(0, &quot;tools&quot;)
+from captions import export_subtitles
+
+words = json.loads(Path(&quot;words.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+for hold in (0, 0.320, 0.321, 0.900):
+    print(hold)
+    print(export_subtitles(
+        words, format=&quot;srt&quot;, style=&quot;reading&quot;,
+        min_duration=1.6, hold=hold
+    ))</code></pre>
+<p><a href="https://github.com/digitalsamba/agent-video-toolkit/blob/5643feb95b189c2a5cbf82e0f8653bd7a1fe8204/tools/captions.py#L327-L354">时间计算</a> · <a href="https://github.com/digitalsamba/agent-video-toolkit/blob/5643feb95b189c2a5cbf82e0f8653bd7a1fe8204/tools/cutdown_subtitles.py">字幕条生成</a></p>
+</details>
+<p class="tiny">由 Caption Pace 维护方用自编数据和 Codex 制作。 检查结果由 <a href="https://github.com/jsksjosk199-lang/caption-pace/releases/tag/v0.10.1">Caption Pace v0.10.1</a> 生成。</p>
 </section>
 <section class="copy">
 <h2>同样写了 1.6，改动的位置不同</h2>
