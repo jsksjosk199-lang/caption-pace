@@ -1,0 +1,85 @@
+{
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.9,
+      "text": " Please close the door.",
+      "words": [
+        {
+          "word": " Please",
+          "start": 0.0,
+          "end": 0.8
+        },
+        {
+          "word": " close",
+          "start": 0.8,
+          "end": 1.16
+        },
+        {
+          "word": " the",
+          "start": 1.16,
+          "end": 2.9
+        },
+        {
+          "word": " door.",
+          "start": 2.9,
+          "end": 2.9
+        }
+      ]
+    },
+    {
+      "start": 2.9,
+      "end": 5.48,
+      "text": " Please close the door.",
+      "words": [
+        {
+          "word": " Please",
+          "start": 2.9,
+          "end": 3.38
+        },
+        {
+          "word": " close",
+          "start": 3.38,
+          "end": 3.78
+        },
+        {
+          "word": " the",
+          "start": 3.78,
+          "end": 5.48
+        },
+        {
+          "word": " door.",
+          "start": 5.48,
+          "end": 5.48
+        }
+      ]
+    },
+    {
+      "start": 5.5,
+      "end": 6.88,
+      "text": " The baby is sleeping.",
+      "words": [
+        {
+          "word": " The",
+          "start": 5.5,
+          "end": 5.98
+        },
+        {
+          "word": " baby",
+          "start": 5.98,
+          "end": 6.32
+        },
+        {
+          "word": " is",
+          "start": 6.32,
+          "end": 6.6
+        },
+        {
+          "word": " sleeping.",
+          "start": 6.6,
+          "end": 6.88
+        }
+      ]
+    }
+  ]
+}

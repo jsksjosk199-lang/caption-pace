@@ -151,10 +151,44 @@ def cleaner_pages(notice):
     return pages
 
 
+def highlight_pages(notice):
+    """Build the two self-contained Whisper pages from one bilingual template."""
+    script = bundle_script("whisper-view.js")
+    style = "\n" + (SITE / "whisper-view.css").read_text(encoding="utf-8").rstrip() + "\n"
+    if re.search(r"</style(?=[\s/>])", style, re.IGNORECASE):
+        raise ValueError("Highlight CSS cannot be embedded safely")
+    policy = (f"default-src 'none'; script-src 'sha256-{csp_hash(script)}'; "
+              f"style-src 'sha256-{csp_hash(style)}'; connect-src 'none'; base-uri 'none'; form-action 'none'")
+    template = (SITE / "whisper-highlights" / "index.html").read_text(encoding="utf-8")
+    pages = {}
+    for locale, prefix in (("en", ""), ("zh-CN", "zh/")):
+        filename = f"caption-pace-whisper.{locale}.html"
+        canonical = PUBLIC_SITE + prefix + "whisper-highlights/"
+        html = replace_once(template, r'<html lang="en">', lambda _: f'<html lang="{locale}">')
+        if locale == "zh-CN":
+            html = replace_once(html, r'<title>[^<]*</title>',
+                                lambda _: '<title>Whisper 逐词高亮转普通字幕 · Caption Pace</title>')
+            description = "把逐词高亮的 Whisper 字幕合成普通 SRT、WebVTT 或文稿。可逐组还原，保留说了两遍的话。无需上传字幕或音频。"
+            html = replace_once(html, r'<meta name="description" content="[^"]*">',
+                                lambda _: f'<meta name="description" content="{description}">')
+        html = replace_once(html, r'<link rel="canonical" href="[^"]*">',
+                            lambda _: f'<link rel="canonical" href="{canonical}">')
+        html = replace_once(html, r'download="caption-pace-whisper\.en\.html"', lambda _: f'download="{filename}"')
+        html = replace_once(html, r'<meta http-equiv="Content-Security-Policy" content="[^"]*">',
+                            lambda _: f'<meta http-equiv="Content-Security-Policy" content="{policy}">')
+        html = replace_once(html, r'<link rel="stylesheet" href="\.\./whisper-view\.css">',
+                            lambda _: f"<style>{style}</style>")
+        html = replace_once(html, r'<script type="module" src="\.\./whisper-view\.js"></script>',
+                            lambda _: f'<script type="module">{script}</script>')
+        pages[filename] = f"{html.rstrip()}\n<!--\n{notice}\n-->\n"
+    return pages
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True, help="folder for the English and Chinese HTML files")
     parser.add_argument("--with-cleaner", action="store_true", help="also build standalone subtitle cleaners")
+    parser.add_argument("--with-highlights", action="store_true", help="also build standalone Whisper highlight tools")
     args = parser.parse_args()
     script = bundle_script()
     style = "\n" + (SITE / "styles.css").read_text(encoding="utf-8").rstrip() + "\n"
@@ -165,6 +199,8 @@ def main():
              for locale, (_, filename, _) in OUTPUTS.items()}
     if args.with_cleaner:
         pages.update(cleaner_pages(notice))
+    if args.with_highlights:
+        pages.update(highlight_pages(notice))
     args.output.mkdir(parents=True, exist_ok=True)
     for filename, page in pages.items():
         (args.output / filename).write_text(page, encoding="utf-8", newline="\n")

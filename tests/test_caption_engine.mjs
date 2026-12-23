@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+import "./test_whisper_highlights.mjs";
 
 import { DEFAULTS, analyze, audit, parse, visibleText } from "../site/caption-engine.js";
 import { htmlReport } from "../site/report.js";

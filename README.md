@@ -69,7 +69,7 @@ Use it on editor exports, translated tracks, or caption files in a pull request.
 
 **Why did a 1.6 s minimum leave a 40 ms gap?** [Compare four exports](https://jsksjosk199-lang.github.io/caption-pace/guides/agent-video-toolkit/) · [Commands and practice files](docs/workflows/digital-samba-agent-video-toolkit.md). Caption Pace appears in [Agent Video Toolkit’s community add-ons](https://github.com/digitalsamba/agent-video-toolkit#community-add-ons) ([PR #301](https://github.com/digitalsamba/agent-video-toolkit/pull/301)). We ran the examples here. The [upstream maintainer](https://github.com/digitalsamba/agent-video-toolkit/issues/300#issuecomment-7510171959) confirmed the listing without reviewing the tool.
 
-[Review Whisper exports](docs/workflows/whisper.md) with its existing SRT and WebVTT writers, a saved synthetic result, and one HTML report.
+**One sentence repeated for each highlighted word?** [Turn 12 Whisper cues into 3](https://jsksjosk199-lang.github.io/caption-pace/whisper-highlights/) and keep the line spoken twice. Export SRT, VTT or TXT. [Reproduce the comparison and review timing](docs/workflows/whisper.md).
 
 [Review faster-whisper segments](docs/workflows/faster-whisper.md) with a helper that consumes the segment iterable once and exports both SRT and WebVTT.
 

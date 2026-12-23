@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Whisper word highlights to plain SRT or VTT · Caption Pace</title>
+  <meta name="description" content="Turn moving word underlines into regular subtitles or a transcript. Compare each pass locally, keep spoken repeats and export SRT or WebVTT without the audio.">
+  <link rel="canonical" href="https://jsksjosk199-lang.github.io/caption-pace/whisper-highlights/">
+  <link rel="alternate" hreflang="en" href="https://jsksjosk199-lang.github.io/caption-pace/whisper-highlights/">
+  <link rel="alternate" hreflang="zh-CN" href="https://jsksjosk199-lang.github.io/caption-pace/zh/whisper-highlights/">
+  <link rel="stylesheet" href="../whisper-view.css">
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="https://jsksjosk199-lang.github.io/caption-pace/" id="home" target="_blank" rel="noopener noreferrer">Caption Pace</a>
+      <nav>
+        <button type="button" id="language"><span class="en" lang="zh-CN">简体中文</span><span class="zh" lang="en">English</span></button>
+        <a href="https://github.com/jsksjosk199-lang/caption-pace" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <p class="kicker">WHISPER &nbsp; / &nbsp; SRT + WEBVTT</p>
+        <h1><span class="en">From word highlights to plain subtitles</span><span class="zh">把逐词高亮合回普通字幕</span></h1>
+        <p class="explain"><span class="en">One cue per sweep of the underline. If the speaker says a line twice, you keep both.</span><span class="zh">下划线走完一遍，合成一条。说两遍，就留两条。</span></p>
+      </div>
+      <a id="offline" href="./" download="caption-pace-whisper.en.html" hidden><span class="en">Save offline tool ↓</span><span class="zh">下载离线工具 ↓</span></a>
+    </div>
+    <noscript>Enable JavaScript to process the subtitles locally. 请启用 JavaScript 在本机处理字幕。</noscript>
+    <section class="source" id="source">
+      <div class="tools">
+        <input type="file" id="file" accept=".srt,.vtt,text/vtt" hidden>
+        <button type="button" id="open" class="solid"><span class="en">Open SRT or VTT</span><span class="zh">打开 SRT / VTT</span></button>
+        <button type="button" id="paste" aria-controls="editor" aria-expanded="false"><span class="en">Paste text</span><span class="zh">粘贴字幕</span></button>
+        <button type="button" id="example"><span class="en">Load example</span><span class="zh">载入示例</span></button>
+        <button type="button" id="clear" class="link"><span class="en">Clear</span><span class="zh">清空</span></button>
+        <span id="name" dir="auto"></span>
+      </div>
+      <p class="note" id="privacy"><span class="en">Or drop one UTF-8 file here. Up to 5 MiB and 20,000 cues. Files stay in this tab. No audio needed.</span><span class="zh">也可拖入一份 UTF-8 文件，最多 5 MiB、20,000 条。只在当前页面处理，无需音频。</span></p>
+      <div id="editor" hidden>
+        <label for="input"><span class="en">Paste SRT or WebVTT with timestamps</span><span class="zh">粘贴带时间码的 SRT 或 WebVTT</span></label>
+        <textarea id="input" rows="6" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" translate="no" dir="auto"></textarea>
+        <div class="tools">
+          <button id="analyze" type="button" class="solid"><span class="en">Review text</span><span class="zh">预览合并</span></button>
+          <button id="cancel" type="button"><span class="en">Cancel</span><span class="zh">取消</span></button>
+        </div>
+      </div>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section id="review" hidden>
+      <div class="summary">
+        <h2 id="change"></h2>
+        <p id="stats"></p>
+      </div>
+      <div class="compare" id="compare">
+        <section class="panel" id="frames">
+          <div class="heading">
+            <h3><span class="en">Original cues</span><span class="zh">原始高亮</span></h3>
+            <span id="range"></span>
+          </div>
+          <div id="original"></div>
+          <div class="switch">
+            <button type="button" id="prev"><span class="en">← Previous</span><span class="zh">← 上一组</span></button>
+            <span id="position"></span>
+            <button type="button" id="next"><span class="en">Next →</span><span class="zh">下一组 →</span></button>
+          </div>
+          <div id="jump" hidden>
+            <label for="number"><span class="en">Group</span><span class="zh">组号</span></label>
+            <input type="number" id="number" min="1" step="1" required inputmode="numeric">
+            <button type="button" id="go"><span class="en">Go</span><span class="zh">跳转</span></button>
+          </div>
+        </section>
+        <section class="panel" id="output">
+          <div class="heading">
+            <h3><span class="en">After merging</span><span class="zh">合并结果</span></h3>
+            <span id="timing"></span>
+          </div>
+          <div id="merged" aria-live="polite"></div>
+          <label class="choose">
+            <input type="checkbox" id="select">
+            <span class="en">Merge this group</span><span class="zh">合并这一组</span>
+          </label>
+          <p class="note" id="choice"></p>
+          <div class="tools pick">
+            <button type="button" id="keep"><span class="en">Keep originals</span><span class="zh">全部还原</span></button>
+            <button type="button" id="all"><span class="en">Merge all matches</span><span class="zh">合并所有匹配项</span></button>
+          </div>
+        </section>
+      </div>
+      <div id="preview" class="panel">
+        <div class="heading">
+          <h3 id="heading"><span class="en">Transcript</span><span class="zh">完整文稿</span></h3>
+          <button type="button" id="raw" class="link" aria-pressed="false"></button>
+        </div>
+        <pre id="text" tabindex="0" translate="no" dir="auto"></pre>
+        <p id="warn" class="note" hidden></p>
+        <div class="tools download">
+          <button type="button" id="save" class="solid"></button>
+          <button type="button" id="txt"><span class="en">Save TXT</span><span class="zh">下载 TXT</span></button>
+          <button type="button" id="copy"><span class="en">Copy transcript</span><span class="zh">复制文稿</span></button>
+          <span role="status" id="copied"></span>
+        </div>
+      </div>
+      <p class="note" id="sample-note"><span class="en">This example uses a local Whisper tiny.en transcription of synthetic speech. The two “Please close the door.” lines have different timecodes. The 20 ms gap before the last line is unchanged.</span><span class="zh">示例由 Whisper tiny.en 在本机识别合成语音得到。两遍 “Please close the door.” 各有自己的时间码。第三句前的 20 毫秒间隔保持原样。</span></p>
+    </section>
+    <section class="help">
+      <h2><span class="en">When to use this</span><span class="zh">哪些字幕适合合并</span></h2>
+      <p><span class="en">Use this on Whisper exports made with <code>--word_timestamps True</code> <code>--highlight_words True</code>. If you still have the JSON, you can write plain subtitles directly with <code>highlight_words=False</code>.</span><span class="zh">适用于用 <code>--word_timestamps True</code> <code>--highlight_words True</code> 导出的 Whisper 字幕。若还留着原始 JSON，也可以直接用 <code>highlight_words=False</code> 重新导出。</span></p>
+      <p><span class="en">For each match the visible text must stay the same, the time ranges must touch, and a single <code>&lt;u&gt;</code> must move across the whole text. A plain cue may fill a pause between highlights. Check each match before saving. Unmatched cues remain, including their styles in the timed copy.</span><span class="zh">只有整句文字一致、时间连续，且一个 <code>&lt;u&gt;</code> 下划线依次走完整句时才建议合并。两次高亮之间可有一条无高亮的停顿。下载前请逐组核对。未匹配的字幕照原样保留，带时间码的副本也会保留它们的样式。</span></p>
+      <p><span class="en">The first start and last end set each merged time span. This won't correct recognition or alignment. Save a new copy and keep your source.</span><span class="zh">合并后沿用第一条的开始时间和最后一条的结束时间。识别错误和音画同步仍需人工检查。请另存副本并保留原件。</span></p>
+    </section>
+    <footer>
+      <a target="_blank" rel="noopener noreferrer" id="guide" href="https://github.com/jsksjosk199-lang/caption-pace/blob/main/docs/workflows/whisper.md"><span class="en">Reproduce the example ↗</span><span class="zh">复现实测 ↗</span></a>
+      <a target="_blank" rel="noopener noreferrer" id="check" href="https://jsksjosk199-lang.github.io/caption-pace/"><span class="en">Check timing ↗</span><span class="zh">检查时间轴 ↗</span></a>
+      <a target="_blank" rel="noopener noreferrer" id="rolling" href="https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/"><span class="en">Clean rolling captions ↗</span><span class="zh">滚动字幕去重 ↗</span></a>
+    </footer>
+  </main>
+  <script type="module" src="../whisper-view.js"></script>
+</body>
+</html>

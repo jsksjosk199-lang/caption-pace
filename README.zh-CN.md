@@ -99,7 +99,7 @@ python -m caption_pace examples/field-notes.vtt --profile zh-hans --format html 
 
 **设了 1.6 秒，为什么只剩 40 毫秒？** [对照四次字幕导出](https://jsksjosk199-lang.github.io/caption-pace/zh/guides/agent-video-toolkit/) · [命令与练习文件](docs/workflows/digital-samba-agent-video-toolkit.zh-CN.md)。Caption Pace 已列入 [Agent Video Toolkit 的社区扩展](https://github.com/digitalsamba/agent-video-toolkit#community-add-ons)（[PR #301](https://github.com/digitalsamba/agent-video-toolkit/pull/301)）。案例由本项目维护方实测，对方[未评测此工具](https://github.com/digitalsamba/agent-video-toolkit/issues/300#issuecomment-7510171959)。
 
-使用 Whisper 的 SRT 或 WebVTT 导出文件时，可以按[Whisper 字幕审阅教程](docs/workflows/whisper.md)检查读速与重叠，并生成一份 HTML 报告。
+**Whisper 逐词高亮让一句话重复了四次？** [打开 12 条合成 3 条的例子](https://jsksjosk199-lang.github.io/caption-pace/zh/whisper-highlights/)。保留说过两遍的原话，另存 SRT、VTT 或 TXT。[用原始 JSON 重跑](docs/workflows/whisper.zh-CN.md) · [检查读速和重叠](docs/workflows/whisper.md)。
 
 使用 faster-whisper 时，可以按[字幕段导出教程](docs/workflows/faster-whisper.md)一次读取结果，同时生成 SRT 和 WebVTT 后审阅。
 
