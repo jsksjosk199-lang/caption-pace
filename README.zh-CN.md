@@ -2,7 +2,11 @@
 
 **把重复的自动字幕整理成文稿，发布前再查一遍时间轴和读速。** 在浏览器本地处理 SRT 和 WebVTT，无需注册或上传文件。
 
-[**自动字幕去重**](https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/) · [**字幕时间轴检查**](https://jsksjosk199-lang.github.io/caption-pace/zh/) · [English](README.md)
+[**试用两份字幕**](https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/?example=batch) · [**单份去重**](https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/) · [**时间轴检查**](https://jsksjosk199-lang.github.io/caption-pace/zh/) · [English](README.md)
+
+[![滚动字幕从 6 行整理成 3 行，连续说两遍的“等等！”两句都保留。点击打开示例。](docs/batch-preview-zh.png)](https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/?example=batch)
+
+**一批字幕，一个 ZIP。** 一次拖入最多 20 份 UTF-8 字幕（单份不超过 5 MiB，合计不超过 10 MiB）。每份可读取的文件生成 TXT、SRT、VTT 三种副本。下载前能预览开头几行，也能看到哪些文件被跳过。批量处理会应用全部去重建议，需要逐行确认时请单独打开该文件。
 
 ## 自动字幕转文稿
 
@@ -12,7 +16,7 @@
 
 **不用下载再导入，就能查去重后的字幕。** 展开「检查时间轴和读速」，在示例里恢复 **00:00:04.000** 那行「等云散开。」。这条字幕只显示 10 毫秒，页面会提示读速过快、显示时间过短。点问题旁的时间码可定位到原文，再点「去掉」，两项提醒就会消失。可下载独立 HTML 报告交给剪辑师，报告中包含去重后的完整字幕。
 
-[下载中文去重工具](https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.2.0/caption-pace-cleaner.zh-CN.html) · [English offline HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.2.0/caption-pace-cleaner.en.html) · [预览版说明和校验值](https://github.com/jsksjosk199-lang/caption-pace/releases/tag/cleaner-v0.2.0)。下载后用浏览器打开单个 HTML 文件即可。
+[下载中文去重工具](https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.3.0/caption-pace-cleaner.zh-CN.html) · [English offline HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.3.0/caption-pace-cleaner.en.html) · [预览版说明和校验值](https://github.com/jsksjosk199-lang/caption-pace/releases/tag/cleaner-v0.3.0)。下载后用浏览器打开单个 HTML 文件即可。
 
 本地脚本可在项目根目录用 Node.js 22 或更新版本运行，无需安装 npm 依赖。
 

@@ -11,6 +11,14 @@ A rolling display carries a line from the previous screen into the next. A trans
 | 4.000–4.010 | B | Previous B extended to 4.010 |
 | 4.010–6.500 | B and C | C |
 
+## Test two different kinds of repetition
+
+[Run the two-file example](https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/?example=batch). Both tracks are synthetic. The four cues above turn into three timed cues. The other file has two consecutive one-second cues that each say **Wait!**. Both stay in the transcript.
+
+Choose **Download ZIP** to inspect all six files. Each track has a plain transcript and two timed versions. Filenames start with the input's position in the batch, so matching names stay distinct. Punctuation in names may change. The archive contains only the derived files. Keep the originals.
+
+The batch accepts up to 20 UTF-8 SRT or VTT files, 5 MiB per file and 10 MiB total. Invalid tracks are listed separately and skipped. If every track fails, download stays disabled. The preview shows up to five lines per file. Batch processing applies all matches, independent of edits in the single-file view. Open one file on its own to restore a line or check timing.
+
 ## What the cleaner considers a repeat
 
 - Compare consecutive original cues with increasing start times, nondecreasing end times and a gap or overlap of at most 250 ms. Skip pairs containing explicit WebVTT voice markup.

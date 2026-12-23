@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { inspectTrack, cleanTrack, renderTrack, clock, LIMIT, checkExport } from "../site/cleaner.js";
 import { audit, PROFILES } from "../site/caption-engine.js";
+import { batchLimit, batchZip, prepareFile } from "../site/batch.js";
 
 const cue = (start, end, text) => clock(start) + " --> " + clock(end) + "\n" + text;
 const track = (...cues) => "WEBVTT\n\n" + cues.join("\n\n") + "\n";
@@ -98,6 +99,52 @@ test("rejects empty, malformed, oversize and out-of-order tracks without partial
 
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+
+test("the browser entry point parses before bundling", () => {
+  const ui = fileURLToPath(new URL("../site/cleaner-ui.js", import.meta.url));
+  const result = spawnSync(process.execPath, ["--check", ui], {encoding: "utf8"});
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test("batch outputs use flat, unique names and preserve real repeats", async () => {
+  const bytes = new TextEncoder();
+  const twice = track(cue(0, 1000, "Wait!"), cue(1000, 2000, "Wait!"));
+  const batch = [input, twice].map((source, i) =>
+    prepareFile({name: "../../CON/窗口.vtt"}, i, bytes.encode(source)));
+  assert.deepEqual(batch.map(r => [r.sourceLines, r.removed]), [[6, 3], [2, 0]]);
+  const blob = batchZip(batch);
+  assert.equal(blob.type, "application/zip");
+  const python = process.env.PYTHON ?? (process.platform === "win32" ? "python" : "python3");
+  const verify = [
+    "import io, sys, zipfile",
+    "z = zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read()))",
+    "assert z.testzip() is None",
+    "names = z.namelist()",
+    "assert len(set(names)) == len(names) == 6",
+    "assert all('/' not in n and '..' not in n for n in names)",
+    "assert names[0].startswith('01-') and names[3].startswith('02-')",
+    "assert all('\\u7a97\\u53e3' in n for n in names)",
+    "assert z.read(names[0]) == b'A\\nB\\nC\\n'",
+    "assert z.read(names[3]) == b'Wait!\\nWait!\\n'",
+    "assert b'00:00:04,010' in z.read(names[1])",
+    "assert z.read(names[2]).startswith(b'WEBVTT\\n\\n')",
+  ].join("\n");
+  const result = spawnSync(python, ["-c", verify], {input: Buffer.from(await blob.arrayBuffer())});
+  assert.equal(result.status, 0, result.stderr?.toString());
+});
+
+test("batch limits and parse errors cannot yield an empty or partial track", () => {
+  assert.equal(batchLimit(Array(20).fill({size: 1})), null);
+  assert.equal(batchLimit(Array(21).fill({size: 1})), "many");
+  assert.equal(batchLimit([{size: LIMIT}, {size: LIMIT}]), null);
+  assert.equal(batchLimit([{size: LIMIT}, {size: LIMIT + 1}]), "total");
+  assert.throws(() => batchZip([]), RangeError);
+  const prepare = (buffer, name = "x.vtt") => prepareFile({name}, 0, buffer);
+  assert.throws(() => prepare(new Uint8Array([0xff])), /encoding/);
+  assert.throws(() => prepare(new Uint8Array(LIMIT + 1)), /size/);
+  assert.throws(() => prepare(new Uint8Array(), "wrong.txt"), /extension/);
+  assert.throws(() => prepare(new TextEncoder().encode(input + "\ninvalid")), {code: "format"});
+});
 
 test("the CLI writes only clean dialogue to stdout, with counts on stderr", () => {
   const cli = fileURLToPath(new URL("../tools/clean-captions.mjs", import.meta.url));

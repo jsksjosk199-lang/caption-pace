@@ -2,9 +2,11 @@
 
 **Clean up rolling subtitles and catch timing mistakes before you publish.** Work locally in your browser with SRT or WebVTT. No account or upload.
 
-[**Remove repeated lines**](https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/) · [**Check timing and reading speed**](https://jsksjosk199-lang.github.io/caption-pace/) · [中文工具](https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/) · [中文说明](README.zh-CN.md)
+[**Try two files**](https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/?example=batch) · [**Review one file**](https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/) · [**Check timing**](https://jsksjosk199-lang.github.io/caption-pace/) · [中文工具](https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/?example=batch) · [中文说明](README.zh-CN.md)
 
-[![Three lines of dialogue repeated across four rolling cues become three clean lines. Open the hands-on example.](site/cleaner-card.png)](https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/)
+[![Two subtitle files. The rolling display goes from six lines to three. Both separate calls of “Wait!” remain. Try it in your browser.](docs/batch-preview.png)](https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/?example=batch)
+
+**Up to 20 subtitle files in one ZIP.** Drop UTF-8 files together (5 MiB each, 10 MiB total). Each readable track gets TXT, SRT and VTT copies. Preview the first lines and check which files were skipped before downloading. Batch mode applies all suggested cuts. For line-by-line control, open the file on its own.
 
 ## Turn YouTube auto-captions into a transcript
 
@@ -12,7 +14,7 @@ If a line keeps coming back at the top of the next caption, [open the working ex
 
 **Check the result before downloading.** Expand **Check timing and reading speed**, then restore the sample line at **00:00:04.000**. The restored cue lasts just 10 ms. Select its timestamp to find it in the original, or remove it again and watch the warnings clear. Save a standalone HTML report for your editor. It includes the cleaned subtitles.
 
-[Download the standalone English cleaner](https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.2.0/caption-pace-cleaner.en.html) · [中文离线版](https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.2.0/caption-pace-cleaner.zh-CN.html) · [Preview release and checksums](https://github.com/jsksjosk199-lang/caption-pace/releases/tag/cleaner-v0.2.0). Open either HTML file directly in your browser.
+[Download the standalone English cleaner](https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.3.0/caption-pace-cleaner.en.html) · [中文离线版](https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.3.0/caption-pace-cleaner.zh-CN.html) · [Preview release and checksums](https://github.com/jsksjosk199-lang/caption-pace/releases/tag/cleaner-v0.3.0). Open either HTML file directly in your browser.
 
 For scripts, run the same cleanup from a checkout with Node.js 22+ and no npm install.
 

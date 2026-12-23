@@ -2,6 +2,7 @@ import { inspectTrack, cleanTrack, renderTrack, checkExport, clock, LIMIT } from
 import { RULE_LABELS } from "./caption-engine.js";
 import { findingLabels, findingMessage } from "./zh.js";
 import { htmlReport } from "./report.js";
+import { batchLimit, prepareFile, batchZip } from "./batch.js";
 
 const zh = document.documentElement.lang === "zh-CN";
 const tr = (en, cn) => zh ? cn : en;
@@ -170,6 +171,7 @@ function review() {
 }
 function reset() {
   clearTimeout(timer);
+  el("thanks").hidden = true;
   revision++;
   page = 0;
   keep.clear();
@@ -212,15 +214,17 @@ function setSource(text, name) {
   input.scrollTop = 0;
   process();
 }
-function sample() {
+function sampleText() {
   const [a,b,c] = zh ? ["把相机放在窗边。","等云散开。","现在，按下快门。"] :
     ["Set the camera by the window.", "Wait for the clouds to part.", "Now take the shot."];
-  setSource(["WEBVTT", "00:00.000 --> 00:02.000\n" + a,
+  return ["WEBVTT", "00:00.000 --> 00:02.000\n" + a,
     "00:02.000 --> 00:04.000\n" + a + "\n" + b,
     "00:04.000 --> 00:04.010\n" + b,
-    "00:04.010 --> 00:06.500\n" + b + "\n" + c].join("\n\n"), "sample");
+    "00:04.010 --> 00:06.500\n" + b + "\n" + c].join("\n\n");
 }
+function sample() { setSource(sampleText(), "sample"); }
 async function openFile(files) {
+  if (files.length > 1) return openBatch(files);
   previousReview = null;
   reset();
   const id = revision;
@@ -270,22 +274,30 @@ for (const type of ["dragover","drop"]) {
     if (!Array.from(event.dataTransfer.types).includes("Files")) return;
     event.preventDefault();
     panel.classList.toggle("dragging", type === "dragover");
-    if (type === "drop") openFile(event.dataTransfer.files);
+    if (type === "drop") {
+      const files = event.dataTransfer.files;
+      if (files.length && event.composedPath().includes(el("batch"))) openBatch(files);
+      else if (files.length) openFile(files);
+    }
   });
 }
 window.addEventListener("dragleave", event => {
   if (!event.relatedTarget) panel.classList.remove("dragging");
 });
-function download(contents, format, type = "text/plain") {
-  const data = new Blob([contents], {type: type + ";charset=utf-8"});
+function saveBlob(data, name) {
   const link = document.createElement("a");
   link.href = URL.createObjectURL(data);
-  link.download = filename + ".clean." + format;
+  link.download = name;
   document.body.append(link);
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(link.href), 30000);
-  el("notice").textContent = tr("Download requested · ", "已请求下载 · ") + link.download;
+}
+function download(contents, format, type = "text/plain") {
+  const name = filename + ".clean." + format;
+  saveBlob(new Blob([contents], {type: type + ";charset=utf-8"}), name);
+  el("notice").textContent = tr("Download requested · ", "已请求下载 · ") + name;
+  el("thanks").hidden = false;
 }
 for (const format of ["txt","srt","vtt"]) {
   el(format).onclick = () => { if (cues.length) download(renderTrack(cues, format), format); };
@@ -294,17 +306,22 @@ el("report").onclick = () => {
   if (checked) download(htmlReport(checked, zh ? "zh-CN" : "en"), "review.html", "text/html");
 };
 async function copyText(value, link) {
+  const id = revision;
   try {
     await navigator.clipboard.writeText(value);
+    if (id !== revision) return;
+    if (!link) el("thanks").hidden = false;
     el("notice").textContent = link ? tr("Demo link copied. It contains no subtitles.", "已复制演示链接，不含你的字幕。") :
       tr("Transcript copied.", "已复制文稿。");
   } catch {
+    if (id !== revision) return;
     if (!link) { output.focus(); output.select(); }
     el("notice").textContent = link ? value : tr("Copy the selected text manually.", "请手动复制选中的文稿。");
   }
 }
 el("copy").onclick = () => copyText(output.value, false);
-el("share").onclick = () => copyText(document.querySelector('link[rel="canonical"]').href, true);
+el("share").onclick = () => copyText(document.querySelector('link[rel="canonical"]').href +
+  (el("batch").open ? "?example=batch" : ""), true);
 sample();
 
 // A first paste replaces the example, even if the cursor is in the middle.
@@ -312,3 +329,102 @@ input.addEventListener("paste", () => {
   if (filename === "sample" && input.value === initialSample) input.select();
 });
 const initialSample = input.value;
+
+// Batch processing is independent of the editor. A drop, cancellation or
+// failed file must never clear a manual restore in the single-file view.
+let batchRevision = 0, ready = [];
+const batchStatus = el("batch-status");
+const batchErrors = {
+  ...messages,
+  many: tr("Choose up to 20 files at a time.", "每批最多 20 份文件。"),
+  total: tr("Choose up to 10 MiB in total.", "每批文件合计不能超过 10 MiB。"),
+  extension: tr("Use SRT or VTT.", "仅支持 SRT 或 VTT。"),
+};
+function resetBatch() {
+  batchRevision++;
+  ready = [];
+  el("batch-result").hidden = true;
+  el("batch-thanks").hidden = true;
+  el("batch-list").replaceChildren();
+  el("batch-download").disabled = true;
+  batchStatus.textContent = "";
+  batchStatus.className = "";
+}
+async function openBatch(selected, demo = false) {
+  const files = Array.from(selected);
+  resetBatch();
+  const id = batchRevision;
+  el("batch").open = true;
+  el("batch-result").hidden = false;
+  el("batch").scrollIntoView({block: "nearest"});
+  const limit = batchLimit(files);
+  if (limit) {
+    batchStatus.textContent = batchErrors[limit];
+    batchStatus.className = "skipped";
+    return;
+  }
+  let removed = 0;
+  for (const [index, file] of files.entries()) {
+    batchStatus.textContent = tr("Reading ", "正在读取 ") + (index + 1) + " / " + files.length;
+    const row = document.createElement("li");
+    const name = document.createElement("bdi");
+    const status = document.createElement("span");
+    name.textContent = String(index + 1).padStart(2, "0") + " · " + file.name;
+    try {
+      if (file.size > LIMIT) throw new Error("size");
+      const bytes = await file.arrayBuffer();
+      if (id !== batchRevision) return;
+      const result = prepareFile(file, index, bytes);
+      ready.push(result);
+      removed += result.removed;
+      const count = result.sourceLines - result.removed;
+      status.textContent = result.sourceLines + " → " + count + (zh ? " 行" : count === 1 ? " line" : " lines");
+      const details = document.createElement("details");
+      const summary = document.createElement("summary");
+      const preview = document.createElement("p");
+      summary.textContent = tr("Transcript preview", "预览文稿");
+      preview.dir = "auto";
+      const transcript = result.entries[0].bytes;
+      const start = new TextDecoder().decode(transcript.subarray(0, 2048), {stream: true}).trimEnd();
+      const snippet = start.split("\n").slice(0, 5).join("\n");
+      preview.textContent = snippet + (snippet !== start || transcript.length > 2048 ? "…" : "");
+      details.append(summary, preview);
+      details.open = demo;
+      row.append(name, status, details);
+    } catch (error) {
+      if (id !== batchRevision) return;
+      const code = error.code ?? error.message;
+      const line = ["format", "time", "payload"].includes(code) ? error.line + tr(".", " 行。") : "";
+      status.textContent = tr("Skipped · ", "已跳过 · ") + (Object.hasOwn(batchErrors, code) ? batchErrors[code] : messages.read) + line;
+      status.className = "skipped";
+      row.append(name, status);
+    }
+    el("batch-list").append(row);
+  }
+  batchStatus.className = ready.length === files.length ? "" : "skipped";
+  batchStatus.textContent = ready.length + " / " + files.length + (zh
+    ? " 份已就绪 · 合计去掉 " + removed + " 行"
+    : " ready · " + removed + " lines removed in total");
+  el("batch-download").disabled = !ready.length;
+}
+function sampleBatch() {
+  const phrase = tr("Wait!", "等等！");
+  const two = "1\n00:00:00,000 --> 00:00:01,000\n" + phrase +
+    "\n\n2\n00:00:01,000 --> 00:00:02,000\n" + phrase + "\n";
+  openBatch([new File([sampleText()], tr("rolling.vtt", "滚动字幕.vtt")),
+    new File([two], tr("said-twice.srt", "连说两遍.srt"))], true);
+}
+el("batch-choose").onclick = () => el("batch-input").click();
+el("batch-input").onchange = event => {
+  if (event.target.files.length) openBatch(event.target.files);
+  event.target.value = "";
+};
+el("batch-clear").onclick = () => { resetBatch(); el("batch-choose").focus(); };
+el("batch-example").onclick = sampleBatch;
+el("batch-download").onclick = () => {
+  if (ready.length && !el("batch-download").disabled) {
+    saveBlob(batchZip(ready), "caption-pace.zip");
+    el("batch-thanks").hidden = false;
+  }
+};
+if (new URLSearchParams(location.search).get("example") === "batch") sampleBatch();
