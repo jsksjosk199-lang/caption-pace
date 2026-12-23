@@ -17,3 +17,5 @@
 - [自动字幕去重和文稿导出](https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/)
 - [Two caption files and six expected outputs](https://jsksjosk199-lang.github.io/caption-pace/demo/cleaner/)
 - [字幕去重演示、两份原件和六份对照结果](https://jsksjosk199-lang.github.io/caption-pace/zh/demo/cleaner/)
+- [Clean local tracks with Python or a yt-dlp postprocessor](https://github.com/jsksjosk199-lang/caption-pace/blob/v0.10.0/docs/yt-dlp.md)
+- [命令行与 yt-dlp 插件说明](https://github.com/jsksjosk199-lang/caption-pace/blob/v0.10.0/docs/yt-dlp.zh-CN.md)
