@@ -1,3 +1,4 @@
+import { inspectHighlights } from "./whisper-highlights.js";
 import { inspectTrack, cleanTrack, renderTrack, checkExport, clock, LIMIT } from "./cleaner.js";
 import { RULE_LABELS } from "./caption-engine.js";
 import { findingLabels, findingMessage } from "./zh.js";
@@ -232,6 +233,25 @@ function reset(keepRepair = false) {
   el("notice").textContent = "";
   output.value = "";
 }
+function highlightHint() {
+  // A zero-length highlighted word can make this cleaner reject a complete
+  // Whisper pass. Offer a separate review without putting the input in a URL.
+  const source = input.value;
+  if (source.length > LIMIT || source.indexOf("<u>") === source.lastIndexOf("<u>")) return;
+  try {
+    if (!inspectHighlights(source).groups.length) return;
+  } catch {
+    return; // Keep the cleaner's own error message for unsupported inputs.
+  }
+  const a = document.createElement("a");
+  a.href = "https://jsksjosk199-lang.github.io/caption-pace/" + (zh ? "zh/" : "") + "whisper-highlights/";
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+  a.textContent = tr("Review Whisper word highlights ↗", "合并 Whisper 逐词高亮 ↗");
+  el("notice").append(" ", a, tr(". Open your file again there. No subtitles are sent.",
+    "。请在新页面重新打开文件。此链接不携带字幕。"));
+}
+
 function process(original = input.value, keepRepair = false) {
   reset(keepRepair);
   try {
@@ -261,6 +281,7 @@ function process(original = input.value, keepRepair = false) {
       }));
     }
   }
+  highlightHint();
 }
 function setSource(text, name) {
   previousReview = null;
