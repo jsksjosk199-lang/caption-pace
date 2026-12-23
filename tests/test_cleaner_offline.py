@@ -25,6 +25,8 @@ class OfflineCleanerTests(unittest.TestCase):
                 self.assertIn('rel="canonical"', html)
                 self.assertIn("function inspectTrack(", html)
                 self.assertIn("function batchZip(", html)
+                self.assertIn("function suggestSeparator(", html)
+                self.assertIn('id="repair"', html)
                 self.assertIn('id="batch-download"', html)
                 self.assertIn('id="batch-example"', html)
                 self.assertIn("function cleanTrack(", html)

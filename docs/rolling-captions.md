@@ -26,6 +26,18 @@ The batch accepts up to 20 UTF-8 SRT or VTT files, 5 MiB per file and 10 MiB tot
 - Drop the longest matching prefix when new lines follow it. Keep adjacent identical standalone sentences. An unchanged cue between two matching windows can be merged into its predecessor if it lasts at most 250 ms or follows a longer window that has shed a line.
 - Review the highlighted cuts before publishing. **Restore** puts an original line group back. **Keep all lines** disables deduplication while retaining plain-text conversion. Editing only timestamps preserves restorations for matching cuts. Loading another file or changing the sequence of caption text starts a new review.
 
+## Review a skipped file
+
+[Try a broken SRT with a second, valid track](https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/?example=repair). An extra blank line after the first timestamp separates it from the word “Wait!”. Check the two neighboring lines, then select **Remove one blank line**. The ZIP now includes both tracks. **Undo repair** excludes the broken file again without renumbering the other track. Individual files work too.
+
+The browser preview offers a change only when it finds a single likely boundary and can read the whole result. A missing separator may need to go before the next timestamp or before its SRT cue number. Check the preview, especially when a line of dialogue might be a cue identifier. Multiple errors, uncertain boundaries and invalid times may require a text editor. Typing or loading a new file clears the previous suggestion.
+
+- **Save repaired SRT** or **Save repaired VTT** keeps the source timings, tags, positions and repeats. On a file import, it also keeps the UTF-8 BOM and line endings. A browser may normalize line endings when you paste.
+- **Download ZIP** includes the cleaned TXT, SRT and VTT copies only. Check the result with the original video. A readable file can still have timing or reading-speed warnings.
+- The Python CLI, yt-dlp plugin and Node command skip malformed tracks. Review or repair the source separately before running them again.
+
+[Replay a 20-track check](https://jsksjosk199-lang.github.io/caption-pace/guides/subtitle-blank-lines/). The first run produced 57 outputs. Removing one empty line in a copy of one German SRT added three more while leaving the first 57 unchanged. All 802 cues in this sample had zero rolling-line cuts. This checks parsing and export consistency. The separate two-file example above tests rolling lines and intentional repetition. Running the public replay contacts GitHub for the pinned source files only after you choose it.
+
 ## Check the cleaned subtitles
 
 Expand **Check timing and reading speed** to run the checker on the current cleaned export. Choose the reading profile that matches the dialogue. General, English (US) and Simplified Chinese use the same thresholds as the full checker. Treat the limits as prompts for human review. The profile stays selected when you load another file in the same tab.

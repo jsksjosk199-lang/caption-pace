@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { inspectTrack, cleanTrack, renderTrack, clock, LIMIT, checkExport } from "../site/cleaner.js";
 import { audit, PROFILES } from "../site/caption-engine.js";
 import { batchLimit, batchZip, prepareFile } from "../site/batch.js";
+import { suggestSeparator } from "../site/separator.js";
 
 const cue = (start, end, text) => clock(start) + " --> " + clock(end) + "\n" + text;
 const track = (...cues) => "WEBVTT\n\n" + cues.join("\n\n") + "\n";
@@ -171,6 +172,54 @@ test("batch limits and parse errors cannot yield an empty or partial track", () 
   assert.throws(() => prepare(new Uint8Array(LIMIT + 1)), /size/);
   assert.throws(() => prepare(new Uint8Array(), "wrong.txt"), /extension/);
   assert.throws(() => prepare(new TextEncoder().encode(input + "\ninvalid")), {code: "format"});
+});
+
+test("a separator suggestion preserves BOM, mixed line endings, dialogue and style", () => {
+  const first = "\uFEFF1\r\n00:00:00,000 --> 00:00:01,000\r\n";
+  const rest = "<i>Wait!</i>\n你好。\r\n\r\n2\r\n00:00:01,000 --> 00:00:02,000\r\nWait!";
+  const original = first + "\r\n" + rest;
+  const edit = suggestSeparator(original);
+  assert.deepEqual([edit.line, edit.insert, edit.ext], [3, false, "srt"]);
+  assert.equal(edit.fixed, first + rest);
+  assert.equal(txt(edit.fixed), "Wait!\n你好。\nWait!\n");
+  assert.throws(() => inspectTrack(original), {code:"format"});
+  assert.equal(suggestSeparator(edit.fixed), null);
+});
+
+test("a missing WebVTT separator goes before the timing line and keeps settings", () => {
+  const first = "\uFEFFWEBVTT\nLanguage: fr\n\n00:00.000 --> 00:02.000\nA\nB\n";
+  const second = "00:02.010 --> 00:04.000 align:start position:10%\nC\n";
+  for (const eol of ["\n", "\r\n", "\r"]) {
+    const convert = s => s.replaceAll("\n", eol);
+    const edit = suggestSeparator(convert(first + second));
+    assert.deepEqual([edit.line, edit.insert, edit.before, edit.ext], [7, true, "B", "vtt"]);
+    assert.equal(edit.fixed, convert(first + "\n" + second));
+    assert.equal(txt(edit.fixed), "A\nB\nC\n");
+  }
+});
+
+test("missing separators in numbered SRT keep cue numbers out of the dialogue", () => {
+  const first = "1\n00:00:00,000 --> 00:00:01,000\nHello.\n";
+  const second = "2\n00:00:01,000 --> 00:00:02,000\nGoodbye.\n";
+  const edit = suggestSeparator(first + second);
+  assert.equal(edit.line, 4);
+  assert.equal(edit.fixed, first + "\n" + second);
+  assert.equal(txt(edit.fixed), "Hello.\nGoodbye.\n");
+  assert.equal(suggestSeparator(first + second.replace(/^2/, "4")), null);
+});
+
+test("valid, invalid or ambiguous boundaries never silently change a track", () => {
+  const start = "WEBVTT\n\n00:00.000 --> 00:01.000\n";
+  const next = "00:01.000 --> 00:02.000\nB\n";
+  for (const s of [
+    "", input, start + "A\n\n" + next, start + "\n" + next, start + "A --> B\n",
+    start + "\n\nA\n", start + "\nNOTE text\n", start + "\n2\n",
+    start + "A\n42\n" + next, start + "A\n" + next + next,
+    start + "\nA\n\n" + next.replace("\n", "\n\n"),
+    start + "A\n00:02.000 --> 00:01.000\nB\n",
+    start.replace("\n\n", "\n\nnamed\n") + "A\nother\n" + next,
+    start + "\nA\u0000\n", start + "\n" + "X".repeat(LIMIT)
+  ]) assert.equal(suggestSeparator(s), null);
 });
 
 test("the CLI writes only clean dialogue to stdout, with counts on stderr", () => {

@@ -10,6 +10,8 @@
 
 **一批字幕，一个 ZIP。** 一次拖入最多 20 份 UTF-8 字幕（单份不超过 5 MiB，合计不超过 10 MiB）。每份可读取的文件生成 TXT、SRT、VTT 三种副本。下载前能预览开头几行，也能看到哪些文件被跳过。批量处理会应用全部去重建议，需要逐行确认时请单独打开该文件。
 
+**有一份被跳过了？** [试着改一行](https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/?example=repair)。核对空行位置后可以确认、撤销，或另存保留样式的修正版。[重跑 20 份公开字幕](https://jsksjosk199-lang.github.io/caption-pace/zh/guides/subtitle-blank-lines/)，看看为什么只删一个空行，就能从 19 份导出到 20 份。
+
 ## 自动字幕转文稿
 
 从 YouTube 导出的字幕，上一句经常又出现在下一条的开头。[打开中文示例](https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/)，看看 6 行滚动字幕如何整理成 3 句话。
@@ -18,7 +20,7 @@
 
 **不用下载再导入，就能查去重后的字幕。** 展开「检查时间轴和读速」，在示例里恢复 **00:00:04.000** 那行「等云散开。」。这条字幕只显示 10 毫秒，页面会提示读速过快、显示时间过短。点问题旁的时间码可定位到原文，再点「去掉」，两项提醒就会消失。可下载独立 HTML 报告交给剪辑师，报告中包含去重后的完整字幕。
 
-[下载中文去重工具](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace-cleaner.zh-CN.html) · [English offline HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace-cleaner.en.html) · [版本说明和校验值](https://github.com/jsksjosk199-lang/caption-pace/releases/tag/v0.10.0)。下载后用浏览器打开单个 HTML 文件即可。
+[下载中文去重工具](https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.4.0/caption-pace-cleaner.zh-CN.html) · [English offline HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.4.0/caption-pace-cleaner.en.html) · [浏览器预览版说明和校验值](https://github.com/jsksjosk199-lang/caption-pace/releases/tag/cleaner-v0.4.0)。下载后用浏览器打开单个 HTML 文件即可。[正式版和 Python 工具](https://github.com/jsksjosk199-lang/caption-pace/releases/tag/v0.10.0)。
 
 ## 从字幕摘一句原话
 

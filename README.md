@@ -10,13 +10,15 @@
 
 **Up to 20 subtitle files in one ZIP.** Drop UTF-8 files together (5 MiB each, 10 MiB total). Each readable track gets TXT, SRT and VTT copies. Preview the first lines and check which files were skipped before downloading. Batch mode applies all suggested cuts. For line-by-line control, open the file on its own.
 
+**One file was skipped?** [Check the blank line in a two-file example](https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/?example=repair). Accept or undo a single edit. Save a separate repaired copy to keep styles. [Replay the public example](https://jsksjosk199-lang.github.io/caption-pace/guides/subtitle-blank-lines/) where removing one blank line took a batch from 19 to 20 readable tracks.
+
 ## Turn YouTube auto-captions into a transcript
 
 If a line keeps coming back at the top of the next caption, [open the working example](https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/). The [sample](examples/rolling.vtt) has six displayed lines but only three lines of speech. Drop your own UTF-8 file (up to 5 MiB) or paste over the sample, review the crossed-out lines and restore any intentional repeats. Copy the transcript or download TXT, SRT or VTT.
 
 **Check the result before downloading.** Expand **Check timing and reading speed**, then restore the sample line at **00:00:04.000**. The restored cue lasts just 10 ms. Select its timestamp to find it in the original, or remove it again and watch the warnings clear. Save a standalone HTML report for your editor. It includes the cleaned subtitles.
 
-[Download the standalone English cleaner](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace-cleaner.en.html) · [中文离线版](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace-cleaner.zh-CN.html) · [Release notes and checksums](https://github.com/jsksjosk199-lang/caption-pace/releases/tag/v0.10.0). Open either HTML file directly in your browser.
+[Download the English cleaner](https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.4.0/caption-pace-cleaner.en.html) · [中文离线版](https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.4.0/caption-pace-cleaner.zh-CN.html) · [Browser preview notes and checksums](https://github.com/jsksjosk199-lang/caption-pace/releases/tag/cleaner-v0.4.0). Open either HTML file directly in your browser. [Stable release with the Python tools](https://github.com/jsksjosk199-lang/caption-pace/releases/tag/v0.10.0).
 
 ## Save a quote or find it again later
 

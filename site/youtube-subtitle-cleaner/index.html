@@ -134,10 +134,11 @@
       <div class="subline">
         <span>Processed on this device · No uploads</span>
         <span id="total"></span>
-        <a href="https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.3.0/caption-pace-cleaner.en.html">Download offline HTML (preview) ↗</a>
+        <a href="https://github.com/jsksjosk199-lang/caption-pace/releases/download/cleaner-v0.4.0/caption-pace-cleaner.en.html">Download offline HTML (preview) ↗</a>
         <button class="minor" id="share">Copy demo link</button>
       </div>
       <div id="notice" role="status"></div>
+      <div id="repair"></div>
       <p id="thanks" hidden>Keep this tool handy. <a href="https://github.com/jsksjosk199-lang/caption-pace" target="_blank" rel="noopener noreferrer">Star Caption Pace on GitHub ↗</a></p>
     </section>
     <section id="review" hidden>
@@ -155,6 +156,9 @@
     <section class="guide">
       <h2>How rolling captions work</h2>
       <p>YouTube auto-captions can keep an old line on screen while a new one appears underneath. In a plain transcript you read both lines twice. Caption Pace looks for matching whole lines at the boundary between two nearby cues. The sample turns six displayed lines into three lines of dialogue.</p>
+      <details><summary>Why was a file skipped?</summary>
+        <p>A blank line can separate dialogue from its timestamp. If the tool finds a single likely fix, check the surrounding lines before accepting. Undo removes that change. Save the repaired file separately to keep timing settings and styles. The cleaned versions in the ZIP use plain text. <a href="https://jsksjosk199-lang.github.io/caption-pace/guides/subtitle-blank-lines/" target="_blank" rel="noopener noreferrer">See both kinds of blank line errors ↗</a></p>
+      </details>
       <details><summary>Will it remove words I said twice?</summary>
         <p>Two identical single-line cues stay separate. A carried line can still be an intentional repeat, so check the crossed-out lines and restore any you want. Cuts only apply across cue boundaries within 250 ms. Partial sentences and explicit WebVTT voice cues are left separate.</p>
       </details>

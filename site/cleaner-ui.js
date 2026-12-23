@@ -3,6 +3,7 @@ import { RULE_LABELS } from "./caption-engine.js";
 import { findingLabels, findingMessage } from "./zh.js";
 import { htmlReport } from "./report.js";
 import { batchLimit, prepareFile, batchZip } from "./batch.js";
+import { suggestSeparator } from "./separator.js";
 
 const zh = document.documentElement.lang === "zh-CN";
 const tr = (en, cn) => zh ? cn : en;
@@ -169,8 +170,54 @@ function review() {
     list.append(row);
   }
 }
-function reset() {
+// Each proposal belongs to exactly one file. A new file or edit drops the
+// controls, including the old download and undo action.
+function repairControls(change, stem, toggle) {
+  const box = document.createElement("section");
+  const title = document.createElement("strong");
+  const excerpt = document.createElement("pre");
+  const action = document.createElement("button");
+  const download = document.createElement("button");
+  const note = document.createElement("div");
+  const line = zh ? "第 " + change.line + " 行" : "Line " + change.line;
+  const add = change.insert;
+  let applied = false;
+  box.className = "repair";
+  title.setAttribute("role", "status");
+  action.type = download.type = "button";
+  action.className = "toggle-fix";
+  download.className = "save-fix";
+  download.textContent = tr("Save repaired " + change.ext.toUpperCase(), "另存修正后的 " + change.ext.toUpperCase());
+  download.onclick = () => saveBlob(new Blob([change.fixed], {type: "text/plain;charset=utf-8"}),
+    stem + ".repaired." + change.ext);
+  function render() {
+    title.textContent = line + " · " + (applied ? tr("Copy repaired", "已修正副本") :
+      add ? tr("Missing blank line?", "此处可能缺少空行") : tr("Extra blank line?", "此处可能多了空行"));
+    const blank = tr("[blank line]", "〔空行〕");
+    const middle = applied ? (add ? blank + "\n" : "") : (add ? "+ " : "− ") + blank + "\n";
+    excerpt.textContent = change.before + "\n" + middle + change.after;
+    action.textContent = applied ? tr("Undo repair", "撤销修正") :
+      add ? tr("Insert a blank line", "插入一个空行") : tr("Remove one blank line", "删除一个空行");
+    action.setAttribute("aria-label", action.textContent + " · " + line + " · " + stem);
+    download.hidden = !applied;
+    note.textContent = applied ?
+      tr("The repaired file keeps styles and timings. Check timing and reading speed separately.",
+        "另存的修正版保留样式和时间码，仍需检查时间轴和读速。") :
+      tr("Check the two lines first. Your original stays on disk.", "先核对上下两行。不会改动磁盘上的原件。");
+  }
+  action.onclick = () => {
+    applied = !applied;
+    toggle(applied);
+    render();
+  };
+  render();
+  box.append(title, excerpt, action, download, note);
+  return box;
+}
+
+function reset(keepRepair = false) {
   clearTimeout(timer);
+  if (!keepRepair) el("repair").replaceChildren();
   el("thanks").hidden = true;
   revision++;
   page = 0;
@@ -185,8 +232,8 @@ function reset() {
   el("notice").textContent = "";
   output.value = "";
 }
-function process() {
-  reset();
+function process(original = input.value, keepRepair = false) {
+  reset(keepRepair);
   try {
     blocks = inspectTrack(input.value);
     edits = blocks.filter(b => b.cut);
@@ -205,14 +252,22 @@ function process() {
     const line = ["format", "time", "payload"].includes(error.code) ?
       error.line + tr(".", " 行。") : "";
     el("notice").textContent = (messages[error.code] ?? messages.read) + line;
+    if (error.code === "format" && !keepRepair) {
+      const change = suggestSeparator(original);
+      if (change) el("repair").append(repairControls(change, filename, applied => {
+        const text = applied ? change.fixed : original;
+        input.value = text.replace(/^\uFEFF/, "");
+        process(text, true);
+      }));
+    }
   }
 }
 function setSource(text, name) {
   previousReview = null;
   filename = name;
-  input.value = text;
+  input.value = text.replace(/^\uFEFF/, "");
   input.scrollTop = 0;
-  process();
+  process(text);
 }
 function sampleText() {
   const [a,b,c] = zh ? ["把相机放在窗边。","等云散开。","现在，按下快门。"] :
@@ -240,7 +295,7 @@ async function openFile(files) {
   try {
     const bytes = await file.arrayBuffer();
     if (id !== revision) return;
-    setSource(new TextDecoder("utf-8",{fatal:true}).decode(bytes), file.name.slice(0,-4) || "captions");
+    setSource(new TextDecoder("utf-8",{fatal:true, ignoreBOM:true}).decode(bytes), file.name.slice(0,-4) || "captions");
   } catch (error) {
     if (id === revision) el("notice").textContent = error instanceof TypeError ? messages.encoding : messages.read;
   }
@@ -321,7 +376,7 @@ async function copyText(value, link) {
 }
 el("copy").onclick = () => copyText(output.value, false);
 el("share").onclick = () => copyText(document.querySelector('link[rel="canonical"]').href +
-  (el("batch").open ? "?example=batch" : ""), true);
+  (el("batch").open ? repairDemo ? "?example=repair" : "?example=batch" : ""), true);
 sample();
 
 // A first paste replaces the example, even if the cursor is in the middle.
@@ -332,7 +387,7 @@ const initialSample = input.value;
 
 // Batch processing is independent of the editor. A drop, cancellation or
 // failed file must never clear a manual restore in the single-file view.
-let batchRevision = 0, ready = [];
+let batchRevision = 0, ready = [], repairDemo = false;
 const batchStatus = el("batch-status");
 const batchErrors = {
   ...messages,
@@ -342,6 +397,7 @@ const batchErrors = {
 };
 function resetBatch() {
   batchRevision++;
+  repairDemo = false;
   ready = [];
   el("batch-result").hidden = true;
   el("batch-thanks").hidden = true;
@@ -350,9 +406,24 @@ function resetBatch() {
   batchStatus.textContent = "";
   batchStatus.className = "";
 }
-async function openBatch(selected, demo = false) {
+function previewTranscript(result, open) {
+  const details = document.createElement("details");
+  const summary = document.createElement("summary");
+  const preview = document.createElement("p");
+  summary.textContent = tr("Transcript preview", "预览文稿");
+  preview.dir = "auto";
+  const transcript = result.entries[0].bytes;
+  const start = new TextDecoder().decode(transcript.subarray(0, 2048), {stream: true}).trimEnd();
+  const snippet = start.split("\n").slice(0, 5).join("\n");
+  preview.textContent = snippet + (snippet !== start || transcript.length > 2048 ? "…" : "");
+  details.append(summary, preview);
+  details.open = open;
+  return details;
+}
+async function openBatch(selected, demo = false, repair = false) {
   const files = Array.from(selected);
   resetBatch();
+  repairDemo = repair;
   const id = batchRevision;
   el("batch").open = true;
   el("batch-result").hidden = false;
@@ -363,56 +434,74 @@ async function openBatch(selected, demo = false) {
     batchStatus.className = "skipped";
     return;
   }
-  let removed = 0;
+  const rows = document.createDocumentFragment();
+  const results = new Array(files.length);
+  function refresh() {
+    if (id !== batchRevision) return;
+    // Never renumber a later entry when a skipped file joins or leaves the ZIP.
+    ready = results.filter(Boolean);
+    const removed = ready.reduce((sum, result) => sum + result.removed, 0);
+    batchStatus.className = ready.length === files.length ? "" : "skipped";
+    batchStatus.textContent = ready.length + " / " + files.length + (zh
+      ? " 份已就绪 · 合计去掉 " + removed + " 行"
+      : " ready · " + removed + " lines removed in total");
+    el("batch-download").disabled = !ready.length;
+    el("batch-thanks").hidden = true;
+  }
   for (const [index, file] of files.entries()) {
     batchStatus.textContent = tr("Reading ", "正在读取 ") + (index + 1) + " / " + files.length;
     const row = document.createElement("li");
     const name = document.createElement("bdi");
     const status = document.createElement("span");
     name.textContent = String(index + 1).padStart(2, "0") + " · " + file.name;
-    try {
-      if (file.size > LIMIT) throw new Error("size");
-      const bytes = await file.arrayBuffer();
-      if (id !== batchRevision) return;
-      const result = prepareFile(file, index, bytes);
-      ready.push(result);
-      removed += result.removed;
+    row.append(name, status);
+    function show(result) {
+      results[index] = result;
       const count = result.sourceLines - result.removed;
       status.textContent = result.sourceLines + " → " + count + (zh ? " 行" : count === 1 ? " line" : " lines");
-      const details = document.createElement("details");
-      const summary = document.createElement("summary");
-      const preview = document.createElement("p");
-      summary.textContent = tr("Transcript preview", "预览文稿");
-      preview.dir = "auto";
-      const transcript = result.entries[0].bytes;
-      const start = new TextDecoder().decode(transcript.subarray(0, 2048), {stream: true}).trimEnd();
-      const snippet = start.split("\n").slice(0, 5).join("\n");
-      preview.textContent = snippet + (snippet !== start || transcript.length > 2048 ? "…" : "");
-      details.append(summary, preview);
-      details.open = demo;
-      row.append(name, status, details);
+      status.className = "";
+      status.after(previewTranscript(result, demo));
+    }
+    let bytes;
+    try {
+      if (file.size > LIMIT) throw new Error("size");
+      bytes = await file.arrayBuffer();
+      if (id !== batchRevision) return;
+      show(prepareFile(file, index, bytes));
     } catch (error) {
       if (id !== batchRevision) return;
       const code = error.code ?? error.message;
       const line = ["format", "time", "payload"].includes(code) ? error.line + tr(".", " 行。") : "";
-      status.textContent = tr("Skipped · ", "已跳过 · ") + (Object.hasOwn(batchErrors, code) ? batchErrors[code] : messages.read) + line;
+      const change = code === "format" && suggestSeparator(new TextDecoder("utf-8", {ignoreBOM:true}).decode(bytes));
+      const reason = change ? tr("Skipped · Review one blank line below.", "已跳过 · 请核对下方的空行。") :
+        tr("Skipped · ", "已跳过 · ") + (Object.hasOwn(batchErrors, code) ? batchErrors[code] : messages.read) + line;
+      status.textContent = reason;
       status.className = "skipped";
-      row.append(name, status);
+      if (change) row.append(repairControls(change, file.name.slice(0,-4) || "captions", applied => {
+        if (id !== batchRevision) return;
+        if (applied) {
+          show(prepareFile(file, index, new TextEncoder().encode(change.fixed)));
+        } else {
+          results[index] = null;
+          row.querySelector("details").remove();
+          status.className = "skipped";
+          status.textContent = reason;
+        }
+        refresh();
+      }));
     }
-    el("batch-list").append(row);
+    rows.append(row);
   }
-  batchStatus.className = ready.length === files.length ? "" : "skipped";
-  batchStatus.textContent = ready.length + " / " + files.length + (zh
-    ? " 份已就绪 · 合计去掉 " + removed + " 行"
-    : " ready · " + removed + " lines removed in total");
-  el("batch-download").disabled = !ready.length;
+  el("batch-list").append(rows);
+  refresh();
 }
-function sampleBatch() {
+function sampleBatch(repair = false) {
   const phrase = tr("Wait!", "等等！");
-  const two = "1\n00:00:00,000 --> 00:00:01,000\n" + phrase +
+  const two = "1\n00:00:00,000 --> 00:00:01,000\n" + (repair ? "\n" : "") + phrase +
     "\n\n2\n00:00:01,000 --> 00:00:02,000\n" + phrase + "\n";
-  openBatch([new File([sampleText()], tr("rolling.vtt", "滚动字幕.vtt")),
-    new File([two], tr("said-twice.srt", "连说两遍.srt"))], true);
+  const samples = [new File([sampleText()], tr("rolling.vtt", "滚动字幕.vtt")),
+    new File([two], tr("said-twice.srt", "连说两遍.srt"))];
+  openBatch(repair ? samples.reverse() : samples, true, repair);
 }
 el("batch-choose").onclick = () => el("batch-input").click();
 el("batch-input").onchange = event => {
@@ -420,11 +509,12 @@ el("batch-input").onchange = event => {
   event.target.value = "";
 };
 el("batch-clear").onclick = () => { resetBatch(); el("batch-choose").focus(); };
-el("batch-example").onclick = sampleBatch;
+el("batch-example").onclick = () => sampleBatch();
 el("batch-download").onclick = () => {
   if (ready.length && !el("batch-download").disabled) {
     saveBlob(batchZip(ready), "caption-pace.zip");
     el("batch-thanks").hidden = false;
   }
 };
-if (new URLSearchParams(location.search).get("example") === "batch") sampleBatch();
+const example = new URLSearchParams(location.search).get("example");
+if (example === "batch" || example === "repair") sampleBatch(example === "repair");
