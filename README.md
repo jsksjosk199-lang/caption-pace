@@ -2,7 +2,7 @@
 
 **Clean up rolling subtitles and catch timing mistakes before you publish.** Work locally in your browser with SRT or WebVTT. No account or upload.
 
-[**Try two files**](https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/?example=batch) · [**Review one file**](https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/) · [**Check timing**](https://jsksjosk199-lang.github.io/caption-pace/) · [中文工具](https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/?example=batch) · [中文说明](README.zh-CN.md)
+[**Try two files**](https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/?example=batch) · [**Review one file**](https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/) · [**Check timing**](https://jsksjosk199-lang.github.io/caption-pace/) · [**Quote cards & notes**](https://jsksjosk199-lang.github.io/caption-pace/notes/?lang=en) · [中文工具](https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/?example=batch) · [中文说明](README.zh-CN.md)
 
 [![Two subtitle files. The rolling display goes from six lines to three. Both separate calls of “Wait!” remain. Try it in your browser.](docs/batch-preview.png)](https://jsksjosk199-lang.github.io/caption-pace/youtube-subtitle-cleaner/?example=batch)
 
@@ -17,6 +17,14 @@ If a line keeps coming back at the top of the next caption, [open the working ex
 **Check the result before downloading.** Expand **Check timing and reading speed**, then restore the sample line at **00:00:04.000**. The restored cue lasts just 10 ms. Select its timestamp to find it in the original, or remove it again and watch the warnings clear. Save a standalone HTML report for your editor. It includes the cleaned subtitles.
 
 [Download the standalone English cleaner](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace-cleaner.en.html) · [中文离线版](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace-cleaner.zh-CN.html) · [Release notes and checksums](https://github.com/jsksjosk199-lang/caption-pace/releases/tag/v0.10.0). Open either HTML file directly in your browser.
+
+## Save a quote or find it again later
+
+[Try the two calls of “Wait!”](https://jsksjosk199-lang.github.io/caption-pace/notes/?lang=en&example=train) Restore the crossed-out line in cue 2 to see why “We missed the train” appears twice. The two calls of “Wait!” at 00:06 and 00:08 keep their own timestamps.
+
+[Make a quote card or take notes](https://jsksjosk199-lang.github.io/caption-pace/notes/?lang=en). Open one UTF-8 SRT or WebVTT file (up to 5 MiB and 20,000 cues). Search for a phrase and select lines. Save one quote as a PNG, or export the selection in file order as Markdown or plain text. Add the matching YouTube URL for links back to those moments.
+
+**Share demo** only copies a link to the built-in sample. For offline use, expand **Formats, repeated lines and privacy** and download the HTML. [Single-file source](site/notes/index.html)
 
 ## Clean files with Python or yt-dlp
 

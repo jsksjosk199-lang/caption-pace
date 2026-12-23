@@ -10,6 +10,7 @@ body:
       label: Where did you try Caption Pace?
       options:
         - Browser
+        - Quote cards and timestamped notes
         - Batch ZIP export
         - Python CLI
         - yt-dlp postprocessor

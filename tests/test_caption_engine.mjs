@@ -201,3 +201,4 @@ test("Chinese offline reports translate controls and evidence without changing d
 
 // Run the browser cleaner tests in the existing CI entry point.
 import "./cleaner.mjs";
+import "./test_notes.mjs";

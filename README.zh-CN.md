@@ -2,7 +2,7 @@
 
 **把重复的自动字幕整理成文稿，发布前再查一遍时间轴和读速。** 在浏览器本地处理 SRT 和 WebVTT，无需注册或上传文件。
 
-[**试用两份字幕**](https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/?example=batch) · [**单份去重**](https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/) · [**时间轴检查**](https://jsksjosk199-lang.github.io/caption-pace/zh/) · [English](README.md)
+[**试用两份字幕**](https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/?example=batch) · [**单份去重**](https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/) · [**时间轴检查**](https://jsksjosk199-lang.github.io/caption-pace/zh/) · [**字幕摘录**](https://jsksjosk199-lang.github.io/caption-pace/notes/?lang=zh) · [English](README.md)
 
 [![滚动字幕从 6 行整理成 3 行，连续说两遍的“等等！”两句都保留。点击打开示例。](docs/batch-preview-zh.png)](https://jsksjosk199-lang.github.io/caption-pace/zh/youtube-subtitle-cleaner/?example=batch)
 
@@ -19,6 +19,14 @@
 **不用下载再导入，就能查去重后的字幕。** 展开「检查时间轴和读速」，在示例里恢复 **00:00:04.000** 那行「等云散开。」。这条字幕只显示 10 毫秒，页面会提示读速过快、显示时间过短。点问题旁的时间码可定位到原文，再点「去掉」，两项提醒就会消失。可下载独立 HTML 报告交给剪辑师，报告中包含去重后的完整字幕。
 
 [下载中文去重工具](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace-cleaner.zh-CN.html) · [English offline HTML](https://github.com/jsksjosk199-lang/caption-pace/releases/download/v0.10.0/caption-pace-cleaner.en.html) · [版本说明和校验值](https://github.com/jsksjosk199-lang/caption-pace/releases/tag/v0.10.0)。下载后用浏览器打开单个 HTML 文件即可。
+
+## 从字幕摘一句原话
+
+[试试两声「等等！」](https://jsksjosk199-lang.github.io/caption-pace/notes/?lang=zh&example=train)。点第 2 条的「恢复」，就能看到上一句「我们没赶上火车」又出现了。第 6 秒和第 8 秒的两声「等等！」各自占一条，都保留。
+
+[制作台词卡或笔记](https://jsksjosk199-lang.github.io/caption-pace/notes/?lang=zh)。导入一份 UTF-8 的 SRT 或 WebVTT（最多 5 MiB、20,000 条），搜索并勾选原话。单句可另存 PNG，勾选多句可以按原顺序导出带时间戳的 Markdown 或 TXT。填入对应的 YouTube 链接，就能从笔记跳回原片。
+
+页面上的「分享试用」只复制内置示例链接。要离线使用，展开页面底部的文件说明，下载 HTML 后直接打开。[查看单文件源码](site/notes/index.html)
 
 ## 用 Python 或 yt-dlp 处理字幕
 
